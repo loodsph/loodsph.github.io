@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dose</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --surface: #fcfcfb; --raised: #ffffff; --border: #e6e5e0;
+  --text-1: #0b0b0b; --text-2: #52514e; --text-3: #7a7975;
+  --grid: #ebeae5; --axis: #a3a29c; --ref: #7a7975;
+  --accent: #2a78d6; --accent-soft: #9ec5f4;
+  --neutral: #c9c8c0; --neutral-strong: #8f8e88;
+  --r1: #86b6ef; --r2: #3987e5; --r3: #1c5cab;
+  --hl: #cde2fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface: #1a1a19; --raised: #262624; --border: #383835;
+    --text-1: #f0efec; --text-2: #c3c2b7; --text-3: #94938b;
+    --grid: #2c2c2a; --axis: #5f5e59; --ref: #94938b;
+    --accent: #3987e5; --accent-soft: #285a96;
+    --neutral: #4d4c48; --neutral-strong: #8f8e88;
+    --r1: #2a5f9e; --r2: #3987e5; --r3: #9ec5f4;
+    --hl: #1f4170;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1a1a19; --raised: #262624; --border: #383835;
+  --text-1: #f0efec; --text-2: #c3c2b7; --text-3: #94938b;
+  --grid: #2c2c2a; --axis: #5f5e59; --ref: #94938b;
+  --accent: #3987e5; --accent-soft: #285a96;
+  --neutral: #4d4c48; --neutral-strong: #8f8e88;
+  --r1: #2a5f9e; --r2: #3987e5; --r3: #9ec5f4;
+  --hl: #1f4170;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--surface); color: var(--text-1); }
+body { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.viz { margin: 0; padding: 16px; max-width: 820px; }
+.viz h2 { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 0 0 4px; }
+.viz .sub { font-size: 12.5px; color: var(--text-2); margin: 0 0 10px; line-height: 1.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--text-2); margin: 0 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.legend i.line { height: 3px; border-radius: 1px; }
+.legend i.dot { border-radius: 50%; }
+.chart { position: relative; }
+.scroll { overflow-x: auto; overflow-y: hidden; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.chart svg text { fill: var(--text-2); font-size: 12px; }
+.chart svg text.strong { fill: var(--text-1); }
+.chart svg text.muted { fill: var(--text-3); }
+.tip { position: absolute; pointer-events: none; z-index: 2; max-width: 300px;
+  background: var(--raised); border: 1px solid var(--border); border-radius: 6px;
+  padding: 7px 9px; font-size: 12px; line-height: 1.45; color: var(--text-1);
+  box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.tip b { font-weight: 600; }
+.tip .k { color: var(--text-2); }
+figcaption { font-size: 11px; color: var(--text-3); margin-top: 8px; line-height: 1.5; }
+details { margin-top: 8px; font-size: 12px; color: var(--text-2); }
+summary { cursor: pointer; }
+table { border-collapse: collapse; margin-top: 8px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 3px 10px 3px 0; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-1); font-weight: 600; }
+.wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<figure class="viz">
+  <h2>The more the board resembles the players’ cards, the smaller its advantage</h2>
+  <p class="sub">Board advantage in percentage points versus shared pairs with a player. The board is shuffled through an increasing number of number swaps. 5 participants.</p>
+  <div class="legend" id="legend"></div>
+  <div class="chart">
+    <div class="scroll"><svg id="svg" viewBox="0 0 760 330" style="max-width:760px;min-width:592px" role="img" aria-label="Board advantage as a function of shared pairs with a player"></svg></div>
+    <div id="tip" class="tip" hidden></div>
+  </div>
+  <figcaption>Vectorized engine using the rules of tombola.py · 4,000,000 games per point · standard error 0.02 pp · dashed lines: regression lines extended to 9.2</figcaption>
+  <details><summary>Show data</summary><div id="table"></div></details>
+</figure>
+<script>
+
+const NS = 'http://www.w3.org/2000/svg';
+const STYLE_KEYS = new Set(['fill', 'stroke', 'fill-opacity', 'stroke-opacity', 'stroke-width',
+  'stroke-dasharray', 'opacity', 'stroke-linecap', 'stroke-linejoin']);
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null) continue;
+    if (STYLE_KEYS.has(k)) e.style.setProperty(k, v); else e.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function T(parent, x, y, txt, attrs) {
+  const e = S('text', Object.assign({ x, y }, attrs || {}), parent);
+  e.textContent = txt;
+  return e;
+}
+const nf = d => v => v.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+const f0 = nf(0), f1 = nf(1), f2 = nf(2), f3 = nf(3);
+const sg = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v));
+const svg = document.getElementById('svg');
+const tip = document.getElementById('tip');
+const chartBox = svg.parentNode.parentNode;
+function hover(el, html, onEnter, onLeave) {
+  el.addEventListener('pointerenter', () => { if (onEnter) onEnter(); });
+  el.addEventListener('pointermove', ev => {
+    tip.innerHTML = typeof html === 'function' ? html() : html;
+    tip.hidden = false;
+    const r = chartBox.getBoundingClientRect();
+    let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > r.width) x = ev.clientX - r.left - w - 14;
+    if (x < 0) x = 0;
+    if (y + h > r.height + 40) y = ev.clientY - r.top - h - 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+  el.addEventListener('pointerleave', () => { tip.hidden = true; if (onLeave) onLeave(); });
+}
+function legend(items) {
+  const box = document.getElementById('legend');
+  for (const it of items) {
+    const s = document.createElement('span');
+    const i = document.createElement('i');
+    if (it.kind) i.className = it.kind;
+    i.style.background = it.color;
+    if (it.opacity !== undefined) i.style.opacity = it.opacity;
+    s.appendChild(i);
+    s.appendChild(document.createTextNode(it.label));
+    box.appendChild(s);
+  }
+}
+function table(head, rows) {
+  const t = document.createElement('table');
+  const tr = t.insertRow();
+  for (const h of head) { const th = document.createElement('th'); th.textContent = h; tr.appendChild(th); }
+  for (const r of rows) { const row = t.insertRow(); for (const c of r) row.insertCell().textContent = c; }
+  const w = document.createElement('div'); w.className = 'wrap'; w.appendChild(t);
+  document.getElementById('table').appendChild(w);
+}
+function gridY(ticks, y, x0, x1, label) {
+  for (const t of ticks) {
+    S('line', { x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: t === 0 ? 'var(--axis)' : 'var(--grid)' }, svg);
+    T(svg, x0 - 8, y(t) + 4, label(t), { 'text-anchor': 'end' });
+  }
+}
+
+
+const D = {"righe": [{"nome": "board", "x": 1.23, "ambo": 1.053, "terno": 0.613}, {"nome": "2 swaps", "x": 1.81, "ambo": 0.952, "terno": 0.592}, {"nome": "5 swaps", "x": 2.62, "ambo": 0.865, "terno": 0.574}, {"nome": "10 swaps", "x": 3.7, "ambo": 0.742, "terno": 0.398}, {"nome": "20 swaps", "x": 5.32, "ambo": 0.485, "terno": 0.33}, {"nome": "40 swaps", "x": 6.99, "ambo": 0.28, "terno": 0.125}, {"nome": "fully shuffled", "x": 8.14, "ambo": 0.178, "terno": 0.085}]};
+const X0 = 70, Y0 = 16, W = 640, H = 250, XMAX = 10, YMIN = -0.1, YMAX = 1.2;
+const sx = v => X0 + v / XMAX * W, sy = v => Y0 + H - (v - YMIN) / (YMAX - YMIN) * H;
+gridY([0, 0.5, 1.0], sy, X0, X0 + W, t => t === 0 ? '0' : '+' + f1(t));
+[0, 2, 4, 6, 8, 10].forEach(t => T(svg, sx(t), Y0 + H + 18, t, { 'text-anchor': 'middle' }));
+T(svg, X0 + W / 2, Y0 + H + 40, 'shared pairs with a player', { 'text-anchor': 'middle' });
+const XG = 9.15;
+S('line', { x1: sx(XG), x2: sx(XG), y1: Y0, y2: Y0 + H, stroke: 'var(--ref)', 'stroke-dasharray': '4 4' }, svg);
+T(svg, sx(XG) - 6, Y0 + 12, 'two players compared: 9.2', { 'text-anchor': 'end' });
+const SER = [{ k: 'terno', col: 'var(--accent-soft)', a: 0.739, b: -0.0824 }, { k: 'ambo', col: 'var(--accent)', a: 1.198, b: -0.1286 }];
+SER.forEach(s => {
+  S('line', { x1: sx(1), y1: sy(s.a + s.b), x2: sx(XG), y2: sy(s.a + s.b * XG), stroke: s.col, 'stroke-dasharray': '3 3', 'stroke-width': 1.5 }, svg);
+  D.righe.forEach(r => {
+    const v = r[s.k];
+    const c = S('circle', { cx: sx(r.x), cy: sy(v), r: 5.5, fill: s.col, stroke: 'var(--surface)', 'stroke-width': 1.5 }, svg);
+    const hit = S('circle', { cx: sx(r.x), cy: sy(v), r: 11, fill: 'transparent' }, svg);
+    hover(hit, `<b>${r.nome}</b> · ${s.k}<br>${f1(r.x)} shared pairs with a player<br>advantage ${sg(v, f2)} pp`,
+      () => c.setAttribute('r', 7), () => c.setAttribute('r', 5.5));
+  });
+});
+const a = D.righe[0], z = D.righe[D.righe.length - 1];
+T(svg, sx(a.x) + 10, sy(a.ambo) - 8, 'board', { class: 'strong' });
+S('line', { x1: sx(z.x), y1: sy(z.ambo) - 8, x2: sx(7.95), y2: sy(0.42) + 5, stroke: 'var(--ref)' }, svg);
+T(svg, sx(7.9), sy(0.42), 'fully shuffled', { 'text-anchor': 'middle', class: 'strong' });
+legend([{ label: 'ambo', color: 'var(--accent)', kind: 'dot' }, { label: 'terno', color: 'var(--accent-soft)', kind: 'dot' }]);
+table(['board', 'shared pairs', 'ambo (pp)', 'terno (pp)'], D.righe.map(r => [r.nome, f1(r.x), sg(r.ambo, f3), sg(r.terno, f3)]));
+
+
+(function () {
+  const q = new URLSearchParams(location.search).get('tema');
+  if (q === 'scuro' || q === 'dark') document.documentElement.dataset.theme = 'dark';
+  if (q === 'chiaro' || q === 'light') document.documentElement.dataset.theme = 'light';
+  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: document.documentElement.scrollHeight }, '*');
+  addEventListener('load', invia);
+  new ResizeObserver(invia).observe(document.body);
+  document.querySelector('details').addEventListener('toggle', invia);
+})();
+
+</script>
+</body>
+</html>

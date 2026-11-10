@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colonne bilanciate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --surface: #fcfcfb; --raised: #ffffff; --border: #e6e5e0;
+  --text-1: #0b0b0b; --text-2: #52514e; --text-3: #7a7975;
+  --grid: #ebeae5; --axis: #a3a29c; --ref: #7a7975;
+  --accent: #2a78d6; --accent-soft: #9ec5f4;
+  --neutral: #c9c8c0; --neutral-strong: #8f8e88;
+  --r1: #86b6ef; --r2: #3987e5; --r3: #1c5cab;
+  --hl: #cde2fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface: #1a1a19; --raised: #262624; --border: #383835;
+    --text-1: #f0efec; --text-2: #c3c2b7; --text-3: #94938b;
+    --grid: #2c2c2a; --axis: #5f5e59; --ref: #94938b;
+    --accent: #3987e5; --accent-soft: #285a96;
+    --neutral: #4d4c48; --neutral-strong: #8f8e88;
+    --r1: #2a5f9e; --r2: #3987e5; --r3: #9ec5f4;
+    --hl: #1f4170;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1a1a19; --raised: #262624; --border: #383835;
+  --text-1: #f0efec; --text-2: #c3c2b7; --text-3: #94938b;
+  --grid: #2c2c2a; --axis: #5f5e59; --ref: #94938b;
+  --accent: #3987e5; --accent-soft: #285a96;
+  --neutral: #4d4c48; --neutral-strong: #8f8e88;
+  --r1: #2a5f9e; --r2: #3987e5; --r3: #9ec5f4;
+  --hl: #1f4170;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--surface); color: var(--text-1); }
+body { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.viz { margin: 0; padding: 16px; max-width: 820px; }
+.viz h2 { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 0 0 4px; }
+.viz .sub { font-size: 12.5px; color: var(--text-2); margin: 0 0 10px; line-height: 1.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--text-2); margin: 0 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.legend i.line { height: 3px; border-radius: 1px; }
+.legend i.dot { border-radius: 50%; }
+.chart { position: relative; }
+.scroll { overflow-x: auto; overflow-y: hidden; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.chart svg text { fill: var(--text-2); font-size: 12px; }
+.chart svg text.strong { fill: var(--text-1); }
+.chart svg text.muted { fill: var(--text-3); }
+.tip { position: absolute; pointer-events: none; z-index: 2; max-width: 300px;
+  background: var(--raised); border: 1px solid var(--border); border-radius: 6px;
+  padding: 7px 9px; font-size: 12px; line-height: 1.45; color: var(--text-1);
+  box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.tip b { font-weight: 600; }
+.tip .k { color: var(--text-2); }
+figcaption { font-size: 11px; color: var(--text-3); margin-top: 8px; line-height: 1.5; }
+details { margin-top: 8px; font-size: 12px; color: var(--text-2); }
+summary { cursor: pointer; }
+table { border-collapse: collapse; margin-top: 8px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 3px 10px 3px 0; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-1); font-weight: 600; }
+.wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<figure class="viz">
+  <h2>Con le colonne bilanciate il vantaggio non cambia: i punti stanno sulla diagonale</h2>
+  <p class="sub">Vantaggio del tabellone in punti con le colonne originali (1–9 … 80–90) e con le colonne bilanciate (il 90 insieme a 1–9), per ogni premio e numero di partecipanti. Barre: intervalli al 95%.</p>
+  <div class="legend" id="legend"></div>
+  <div class="chart">
+    <div class="scroll"><svg id="svg" viewBox="0 0 560 400" style="max-width:560px;min-width:436px" role="img" aria-label="Vantaggio con colonne originali contro colonne bilanciate"></svg></div>
+    <div id="tip" class="tip" hidden></div>
+  </div>
+  <figcaption>tombola.py · 1.000.000 di partite per configurazione · colonne originali: semi 2003, 2005, 2007 · colonne bilanciate: semi 3003, 3005, 3007</figcaption>
+  <details><summary>Mostra i dati</summary><div id="table"></div></details>
+</figure>
+<script>
+
+const NS = 'http://www.w3.org/2000/svg';
+const STYLE_KEYS = new Set(['fill', 'stroke', 'fill-opacity', 'stroke-opacity', 'stroke-width',
+  'stroke-dasharray', 'opacity', 'stroke-linecap', 'stroke-linejoin']);
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null) continue;
+    if (STYLE_KEYS.has(k)) e.style.setProperty(k, v); else e.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function T(parent, x, y, txt, attrs) {
+  const e = S('text', Object.assign({ x, y }, attrs || {}), parent);
+  e.textContent = txt;
+  return e;
+}
+const nf = d => v => v.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
+const f0 = nf(0), f1 = nf(1), f2 = nf(2), f3 = nf(3);
+const sg = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v));
+const svg = document.getElementById('svg');
+const tip = document.getElementById('tip');
+const chartBox = svg.parentNode.parentNode;
+function hover(el, html, onEnter, onLeave) {
+  el.addEventListener('pointerenter', () => { if (onEnter) onEnter(); });
+  el.addEventListener('pointermove', ev => {
+    tip.innerHTML = typeof html === 'function' ? html() : html;
+    tip.hidden = false;
+    const r = chartBox.getBoundingClientRect();
+    let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > r.width) x = ev.clientX - r.left - w - 14;
+    if (x < 0) x = 0;
+    if (y + h > r.height + 40) y = ev.clientY - r.top - h - 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+  el.addEventListener('pointerleave', () => { tip.hidden = true; if (onLeave) onLeave(); });
+}
+function legend(items) {
+  const box = document.getElementById('legend');
+  for (const it of items) {
+    const s = document.createElement('span');
+    const i = document.createElement('i');
+    if (it.kind) i.className = it.kind;
+    i.style.background = it.color;
+    if (it.opacity !== undefined) i.style.opacity = it.opacity;
+    s.appendChild(i);
+    s.appendChild(document.createTextNode(it.label));
+    box.appendChild(s);
+  }
+}
+function table(head, rows) {
+  const t = document.createElement('table');
+  const tr = t.insertRow();
+  for (const h of head) { const th = document.createElement('th'); th.textContent = h; tr.appendChild(th); }
+  for (const r of rows) { const row = t.insertRow(); for (const c of r) row.insertCell().textContent = c; }
+  const w = document.createElement('div'); w.className = 'wrap'; w.appendChild(t);
+  document.getElementById('table').appendChild(w);
+}
+function gridY(ticks, y, x0, x1, label) {
+  for (const t of ticks) {
+    S('line', { x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: t === 0 ? 'var(--axis)' : 'var(--grid)' }, svg);
+    T(svg, x0 - 8, y(t) + 4, label(t), { 'text-anchor': 'end' });
+  }
+}
+
+
+const D = {"righe": [{"premio": "ambo", "N": 3, "orig": 0.376, "bil": 0.457, "se_o": 0.0449, "se_b": 0.0449}, {"premio": "terno", "N": 3, "orig": 0.356, "bil": 0.238, "se_o": 0.0461, "se_b": 0.046}, {"premio": "quaderna", "N": 3, "orig": 0.285, "bil": 0.242, "se_o": 0.0464, "se_b": 0.0464}, {"premio": "cinquina", "N": 3, "orig": 0.24, "bil": 0.142, "se_o": 0.0466, "se_b": 0.0466}, {"premio": "tombola", "N": 3, "orig": 0.065, "bil": 0.123, "se_o": 0.0458, "se_b": 0.0458}, {"premio": "ambo", "N": 5, "orig": 1.027, "bil": 0.959, "se_o": 0.0384, "se_b": 0.0383}, {"premio": "terno", "N": 5, "orig": 0.626, "bil": 0.618, "se_o": 0.0394, "se_b": 0.0394}, {"premio": "quaderna", "N": 5, "orig": 0.44, "bil": 0.462, "se_o": 0.0396, "se_b": 0.0396}, {"premio": "cinquina", "N": 5, "orig": 0.367, "bil": 0.23, "se_o": 0.0397, "se_b": 0.0396}, {"premio": "tombola", "N": 5, "orig": 0.185, "bil": 0.15, "se_o": 0.039, "se_b": 0.039}, {"premio": "ambo", "N": 7, "orig": 1.27, "bil": 1.261, "se_o": 0.034, "se_b": 0.034}, {"premio": "terno", "N": 7, "orig": 0.737, "bil": 0.713, "se_o": 0.0347, "se_b": 0.0347}, {"premio": "quaderna", "N": 7, "orig": 0.549, "bil": 0.518, "se_o": 0.0349, "se_b": 0.0348}, {"premio": "cinquina", "N": 7, "orig": 0.375, "bil": 0.39, "se_o": 0.0349, "se_b": 0.0349}, {"premio": "tombola", "N": 7, "orig": 0.232, "bil": 0.198, "se_o": 0.0342, "se_b": 0.0342}]};
+const COL = { 3: 'var(--r1)', 5: 'var(--r2)', 7: 'var(--r3)' };
+const X0 = 80, Y0 = 10, L = 320, VMAX = 1.4;
+const sx = v => X0 + v / VMAX * L, sy = v => Y0 + L - v / VMAX * L;
+[0.5, 1.0].forEach(g => {
+  S('line', { x1: sx(g), x2: sx(g), y1: Y0, y2: Y0 + L, stroke: 'var(--grid)' }, svg);
+  S('line', { x1: X0, x2: X0 + L, y1: sy(g), y2: sy(g), stroke: 'var(--grid)' }, svg);
+  T(svg, sx(g), Y0 + L + 18, '+' + f1(g), { 'text-anchor': 'middle' });
+  T(svg, X0 - 8, sy(g) + 4, '+' + f1(g), { 'text-anchor': 'end' });
+});
+S('line', { x1: X0, x2: X0 + L, y1: Y0 + L, y2: Y0 + L, stroke: 'var(--axis)' }, svg);
+S('line', { x1: X0, x2: X0, y1: Y0, y2: Y0 + L, stroke: 'var(--axis)' }, svg);
+T(svg, X0 + L / 2, Y0 + L + 42, 'colonne originali', { 'text-anchor': 'middle' });
+T(svg, 0, 0, 'colonne bilanciate', { 'text-anchor': 'middle', transform: `translate(${X0 - 48},${Y0 + L / 2}) rotate(-90)` });
+S('line', { x1: sx(0), y1: sy(0), x2: sx(VMAX), y2: sy(VMAX), stroke: 'var(--ref)', 'stroke-dasharray': '4 4' }, svg);
+T(svg, sx(1.15), sy(0.95) + 4, 'stesso vantaggio', { 'text-anchor': 'start' });
+const z = r => (r.bil - r.orig) / Math.hypot(r.se_o, r.se_b);
+D.righe.forEach(r => {
+  const g = S('g', {}, svg);
+  S('line', { x1: sx(r.orig - 1.96 * r.se_o), x2: sx(r.orig + 1.96 * r.se_o), y1: sy(r.bil), y2: sy(r.bil), stroke: COL[r.N] }, g);
+  S('line', { x1: sx(r.orig), x2: sx(r.orig), y1: sy(r.bil - 1.96 * r.se_b), y2: sy(r.bil + 1.96 * r.se_b), stroke: COL[r.N] }, g);
+  S('circle', { cx: sx(r.orig), cy: sy(r.bil), r: 5, fill: COL[r.N], stroke: 'var(--surface)', 'stroke-width': 1.5 }, g);
+  const hit = S('circle', { cx: sx(r.orig), cy: sy(r.bil), r: 11, fill: 'transparent' }, g);
+  hover(hit, `<b>${r.N} partecipanti, ${r.premio}</b><br>originali ${sg(r.orig, f3)} · bilanciate ${sg(r.bil, f3)} punti<br><span class="k">scarto: ${f1(Math.abs(z(r)))} errori standard</span>`,
+    () => g.style.setProperty('opacity', .7), () => g.style.removeProperty('opacity'));
+});
+const far = D.righe.reduce((a, r) => Math.abs(z(r)) > Math.abs(z(a)) ? r : a);
+S('line', { x1: sx(far.orig) + 7, y1: sy(far.bil), x2: sx(0.6) - 4, y2: sy(0.22) - 4, stroke: 'var(--ref)' }, svg);
+T(svg, sx(0.6), sy(0.22), `scarto più grande:`, { class: 'strong' });
+T(svg, sx(0.6), sy(0.22) + 16, `${far.premio}, ${far.N} partecipanti,`, { class: 'strong' });
+T(svg, sx(0.6), sy(0.22) + 32, `${f1(Math.abs(z(far)))} errori standard`, { class: 'strong' });
+legend([{ label: '3 partecipanti', color: 'var(--r1)', kind: 'dot' }, { label: '5 partecipanti', color: 'var(--r2)', kind: 'dot' },
+        { label: '7 partecipanti', color: 'var(--r3)', kind: 'dot' }, { label: 'stesso vantaggio', color: 'var(--ref)', kind: 'line' }]);
+table(['partecipanti', 'premio', 'originali', 'bilanciate', 'scarto (err. std)'],
+  D.righe.map(r => [r.N, r.premio, sg(r.orig, f3), sg(r.bil, f3), f1(z(r))]));
+
+
+(function () {
+  const q = new URLSearchParams(location.search).get('tema');
+  if (q === 'scuro' || q === 'dark') document.documentElement.dataset.theme = 'dark';
+  if (q === 'chiaro' || q === 'light') document.documentElement.dataset.theme = 'light';
+  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: document.documentElement.scrollHeight }, '*');
+  addEventListener('load', invia);
+  new ResizeObserver(invia).observe(document.body);
+  document.querySelector('details').addEventListener('toggle', invia);
+})();
+
+</script>
+</body>
+</html>

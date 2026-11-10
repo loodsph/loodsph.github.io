@@ -79,17 +79,21 @@ layout: default
     {%- endif -%}
   </nav>
 
-  {%- if site.related_posts.size > 0 -%}
+  {%- comment -%} Post correlati: stessa lingua, senza il post stesso né la sua traduzione (stesso ref). {%- endcomment -%}
+  {%- assign related = site.posts | where: "lang", page.lang | where_exp: "p", "p.url != page.url" -%}
+  {%- if page.ref -%}
+    {%- assign related = related | where_exp: "p", "p.ref != page.ref" -%}
+  {%- endif -%}
+
+  {%- if related.size > 0 -%}
   <aside class="related-posts">
     <h3>{% if page.lang == 'en' %}You might also like{% else %}Potrebbe interessarti{% endif %}</h3>
     <ul>
-      {%- for post in site.related_posts limit:3 -%}
-        {%- unless post.url == page.url -%}
+      {%- for post in related limit:3 -%}
         <li>
           <a href="{{ post.url | relative_url }}">{{ post.display_title | default: post.title }}</a>
           <span class="post-meta">{{ post.date | date: "%b %-d, %Y" }}</span>
         </li>
-        {%- endunless -%}
       {%- endfor -%}
     </ul>
   </aside>

@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Una bacinella, due vie metaboliche e una riserva finita: esplora la saturazione con un modello didattico del paracetamolo.">
+  <title>La soglia nascosta · The Stack Trace</title>
+  <style>
+    :root {
+      --bg:#0E1520; --panel:#17202E; --border:#26344A; --text:#E4EAF2;
+      --muted:#8A99AD; --teal:#3DD6C4; --coral:#FF6B5C; --gold:#F2C14E;
+      --red:#FF4059; --blue:#91BAEE; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+      color-scheme:dark; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-size:15px; line-height:1.6; }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible {
+      outline:3px solid var(--gold); outline-offset:5px;
+    }
+    a { color:var(--blue); text-underline-offset:3px; }
+    button { color:var(--text); border:1px solid #3b4c64; border-radius:8px; background:#1D293B; padding:8px 12px; }
+    button:hover { background:#293950; border-color:#7891ae; }
+    button:disabled { opacity:.45; cursor:default; }
+    .mono,output { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+    .eyebrow { font:11px/1.5 var(--mono); letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
+    .shell { width:min(1280px,calc(100% - 64px)); margin:auto; }
+    .masthead { display:flex; justify-content:space-between; gap:20px; align-items:center; padding:26px 0 21px; border-bottom:1px solid var(--border); }
+    .brand { font:700 14px var(--mono); letter-spacing:-.03em; }
+    .brand-mark { color:var(--teal); margin-right:10px; }
+    .edition { color:var(--muted); font:11px var(--mono); }
+    header.hero { padding:35px 0 25px; display:flex; align-items:flex-end; justify-content:space-between; gap:30px; }
+    .hero .eyebrow { color:var(--teal); }
+    h1 { font-size:clamp(30px,4.2vw,49px); line-height:1.08; letter-spacing:-.045em; margin:10px 0 15px; font-weight:650; }
+    .intro { max-width:660px; color:#B6C3D3; margin:0; font-size:16px; }
+    .model-tag { flex:none; align-self:flex-start; padding:7px 10px; border:1px solid var(--border); border-radius:5px; color:var(--muted); font:10px var(--mono); margin-top:8px; }
+    .panel { border:1px solid var(--border); border-radius:14px; background:var(--panel); }
+    .dose-panel { padding:20px 25px 17px; margin-bottom:18px; position:relative; overflow:hidden; }
+    .dose-panel::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--teal),var(--gold) 45%,var(--coral)); }
+    .dose-top { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .dose-title { display:flex; gap:19px; align-items:center; }
+    .dose-title label { display:block; font-weight:650; font-size:15px; }
+    #dose-value { font-size:40px; line-height:1; letter-spacing:-.04em; color:white; }
+    .unit { font-size:18px; color:var(--muted); }
+    .dose-hint { color:var(--muted); font-size:11px; }
+    .state-badge { display:flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid var(--border); border-radius:30px; font:11px var(--mono); color:var(--teal); }
+    .state-badge::before { content:""; width:6px; height:6px; background:currentColor; border-radius:50%; }
+    .state-badge[data-state="damage"] { color:var(--red); border-color:#6d3043; background:#331f30; }
+    .state-badge[data-state="no-equilibrium"] { color:var(--gold); border-color:#695634; background:#302b24; }
+    .range-area { position:relative; margin-top:17px; }
+    input[type="range"] { display:block; width:100%; height:30px; margin:0; accent-color:var(--teal); cursor:ew-resize; }
+    #dose { appearance:none; -webkit-appearance:none; background:transparent; position:relative; z-index:2; }
+    #dose::-webkit-slider-runnable-track { height:6px; border-radius:8px; background:linear-gradient(90deg,#3DD6C4 0%,#3DD6C4 var(--threshold-position,12.3%),#FF6B5C var(--threshold-position,12.3%),#FF6B5C var(--capacity-position,50%),#354154 var(--capacity-position,50%)); }
+    #dose::-moz-range-track { height:6px; border-radius:8px; background:linear-gradient(90deg,#3DD6C4 0%,#3DD6C4 var(--threshold-position,12.3%),#FF6B5C var(--threshold-position,12.3%),#FF6B5C var(--capacity-position,50%),#354154 var(--capacity-position,50%)); }
+    #dose::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:21px; height:21px; margin-top:-7.5px; border:4px solid #E4EAF2; border-radius:50%; background:#17202E; box-shadow:0 0 0 5px #e4eaf212; }
+    #dose::-moz-range-thumb { width:14px; height:14px; border:4px solid #E4EAF2; border-radius:50%; background:#17202E; }
+    .ticks { display:flex; justify-content:space-between; font:10px var(--mono); color:var(--muted); margin:1px 7px 11px; }
+    .dose-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .presets { display:flex; flex-wrap:wrap; gap:7px; }
+    .presets button { font-size:11px; padding:6px 10px; }
+    .threshold-note { color:var(--gold); font:11px var(--mono); }
+    .disclaimer { color:var(--muted); font-size:11px; margin:12px 0 0; }
+    .dashboard { display:grid; grid-template-columns:1.13fr 1fr; gap:18px; align-items:stretch; }
+    .panel-head { display:flex; justify-content:space-between; gap:15px; align-items:start; padding:20px 22px 0; }
+    h2 { font-size:20px; line-height:1.3; font-weight:600; letter-spacing:-.025em; margin:5px 0 0; }
+    .icon-button { font-size:11px; padding:6px 9px; white-space:nowrap; }
+    .diagram { width:100%; height:auto; display:block; }
+    .diagram text { font-family:system-ui,sans-serif; }
+    .diagram .number { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+    .diagram .svg-title { font:600 11px var(--mono); letter-spacing:.08em; }
+    .diagram .svg-small { font-size:10px; }
+    .stream { stroke-dasharray:5 9; animation:stream 1.1s linear infinite; }
+    .stream.slow { animation-duration:1.7s; }
+    @keyframes stream { to { stroke-dashoffset:-56; } }
+    body.motion-off .stream { animation:none; }
+    .diagram-note { color:var(--muted); font-size:11px; line-height:1.6; margin:-3px 22px 14px; }
+    .readouts { margin:0 22px 15px; display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--border); border-radius:9px; }
+    .readout { padding:11px 12px; min-width:0; }
+    .readout+.readout { border-left:1px solid var(--border); }
+    .readout dt { color:var(--muted); font-size:10px; margin:0 0 4px; }
+    .readout dd { font:21px var(--mono); margin:0; color:var(--teal); }
+    .readout:nth-child(2) dd { color:var(--coral); }
+    .readout:nth-child(3) dd { color:var(--gold); }
+    .readout:nth-child(4) dd { color:var(--red); }
+    .readout small { color:var(--muted); font-size:9px; display:block; margin-top:3px; }
+    .live-explanation { margin:0 22px 20px; padding:11px 13px; border-left:2px solid var(--gold); background:#101A28; color:#B8C6D7; font-size:12px; min-height:64px; border-radius:0 5px 5px 0; }
+    .charts-panel { padding-bottom:7px; }
+    .legend { display:flex; gap:15px; flex-wrap:wrap; margin:13px 22px 12px; color:var(--muted); font-size:10px; }
+    .legend span::before { content:""; display:inline-block; width:12px; height:3px; margin-right:5px; vertical-align:middle; background:var(--swatch); border-radius:1px; }
+    .chart-block { padding:0 19px; margin-bottom:5px; }
+    .chart-title { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 4px; }
+    .chart-title h3 { font-size:12px; font-weight:500; margin:0; }
+    .chart-title output { font-size:11px; color:var(--muted); }
+    .chart { display:block; width:100%; height:auto; overflow:visible; }
+    .chart text { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+    .chart-note { font-size:10px; color:var(--muted); line-height:1.5; margin:0 22px 12px; }
+    .bottom-grid { display:grid; grid-template-columns:1.13fr 1fr; gap:18px; margin-top:18px; align-items:start; }
+    details.settings { padding:0 22px; }
+    summary { cursor:pointer; padding:18px 0; font-size:13px; font-weight:600; }
+    summary .eyebrow { margin-left:8px; font-size:9px; }
+    .settings-content { border-top:1px solid var(--border); padding:17px 0 20px; }
+    .param { margin-bottom:18px; }
+    .param-heading { display:flex; justify-content:space-between; gap:20px; font-size:12px; }
+    .param-heading output { font-size:14px; }
+    .param p { margin:5px 0 3px; color:var(--muted); font-size:11px; }
+    #vmax1 { accent-color:var(--teal); }
+    #rgsh { accent-color:var(--gold); }
+    .param:nth-child(2) output { color:var(--gold); }
+    .fixed-params { color:var(--muted); font:10px/1.8 var(--mono); }
+    .settings-footer { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    .settings-footer button { font-size:11px; }
+    .comparison { padding:18px 22px; background:linear-gradient(115deg,#202631,var(--panel)); }
+    .comparison h2 { font-size:17px; margin-top:7px; }
+    .comparison p { color:#B8C6D7; font-size:12px; margin:10px 0; }
+    .comparison strong { color:var(--text); }
+    .comparison .numbers { display:flex; align-items:center; gap:14px; margin:14px 0; }
+    .comparison .numbers span { display:block; font:22px var(--mono); }
+    .comparison .numbers small { display:block; color:var(--muted); font-size:10px; }
+    .comparison .numbers b { color:var(--muted); font-weight:400; }
+    .comparison button { font-size:11px; }
+    .reading { margin:36px auto 0; padding-bottom:25px; }
+    .reading-head { margin-bottom:22px; }
+    .explanation-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+    .explanation-grid section { border-top:1px solid var(--border); padding-top:15px; }
+    .step { display:inline-block; font:11px var(--mono); margin-bottom:8px; color:var(--teal); }
+    .explanation-grid section:nth-child(2) .step { color:var(--coral); }
+    .explanation-grid section:nth-child(3) .step { color:var(--gold); }
+    .reading h3 { font-size:16px; margin:0 0 8px; font-weight:600; }
+    .reading p { font-size:13px; color:#ACBBCE; margin:0 0 12px; }
+    details.math { margin-top:25px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .math-content { padding-bottom:18px; display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+    .equations { font:12px/1.95 var(--mono); padding:15px; background:#111C2A; border-radius:6px; overflow-x:auto; }
+    .math ul { font-size:12px; color:#ACBBCE; padding-left:18px; margin:0; }
+    .math li { margin-bottom:8px; }
+    .sources { margin-top:20px; color:var(--muted); font-size:11px; }
+    .sources a { display:inline; margin-right:15px; }
+    .closing { margin:20px 0 30px; border-left:3px solid var(--gold); padding:8px 20px; font-size:18px; line-height:1.6; color:#D5DFEB; max-width:950px; }
+    footer { border-top:1px solid var(--border); padding:18px 0 28px; display:flex; justify-content:space-between; gap:12px; font:10px var(--mono); color:var(--muted); }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    noscript p { border:1px solid var(--gold); padding:15px; color:var(--gold); }
+    @media(max-width:960px) {
+      .shell { width:calc(100% - 36px); }
+      .dashboard,.bottom-grid { grid-template-columns:1fr; }
+      .chart { max-height:180px; }
+      .diagram { max-height:500px; }
+      .model-tag { display:none; }
+    }
+    @media(max-width:560px) {
+      .shell { width:calc(100% - 24px); }
+      .masthead { padding:20px 0 16px; }
+      .edition { font-size:9px; }
+      .hero { padding:26px 0 22px !important; }
+      h1 { font-size:34px; }
+      .intro { font-size:14px; }
+      .dose-panel { padding:17px 15px; }
+      .dose-top { align-items:flex-start; gap:10px; flex-wrap:wrap; }
+      #dose-value { font-size:34px; }
+      .dose-title { gap:14px; }
+      .state-badge { padding:5px 8px; font-size:10px; }
+      .panel-head { padding:17px 15px 0; }
+      h2 { font-size:18px; }
+      .eyebrow { font-size:9px; }
+      .icon-button { font-size:10px; }
+      .diagram-note,.readouts,.live-explanation { margin-left:15px; margin-right:15px; }
+      .readout { padding:9px; }
+      .readout dd { font-size:18px; }
+      .readouts { grid-template-columns:repeat(2,1fr); }
+      .readout:nth-child(3) { border-left:0; }
+      .readout:nth-child(n+3) { border-top:1px solid var(--border); }
+      .diagram .svg-small { display:none; }
+      .diagram .svg-title { font-size:18px; letter-spacing:0; }
+      .diagram #gsh-usage { font-size:24px; }
+      .diagram #napqi-flow { display:none; }
+      .chart text { font-size:15px !important; }
+      .diagram-note { margin-top:0; }
+      .explanation-grid,.math-content { grid-template-columns:1fr; gap:18px; }
+      .closing { font-size:16px; }
+      footer { flex-direction:column; }
+      summary .eyebrow { display:block; margin:4px 0 0 17px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <div class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true">[↳]</span>The Stack Trace</div><div class="edition">FARMACOLOGIA / LAB 01</div></div>
+  <header class="hero">
+    <div><div class="eyebrow">Paracetamolo · Un modello di saturazione</div><h1>La soglia nascosta.</h1><p class="intro">Due scarichi. Una riserva finita. Muovi la dose e osserva quando produrre un metabolita reattivo diventa produrre un danno.</p></div>
+    <span class="model-tag">ESPLORAZIONE INTERATTIVA</span>
+  </header>
+  <main>
+    <noscript><p>Attiva JavaScript per esplorare il modello. La spiegazione e le equazioni restano consultabili qui sotto.</p></noscript>
+    <section class="panel dose-panel" aria-labelledby="dose-label">
+      <div class="dose-top">
+        <div class="dose-title"><div><label id="dose-label" for="dose">Dose in ingresso</label><div class="dose-hint">Portata D · unità normalizzate</div></div><div><output id="dose-value" for="dose">1,00</output><span class="unit"> ×</span></div></div>
+        <span class="state-badge" id="state-badge" data-state="protected">NAPQI neutralizzato</span>
+      </div>
+      <div class="range-area"><input id="dose" type="range" min="0" max="10" step="0.01" value="1" aria-describedby="units-note dose-keyboard"><div class="ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10×</span></div></div>
+      <div class="dose-bottom"><div class="presets" aria-label="Dosi di esempio"><button type="button" data-dose="1">Riferimento · 1×</button><button type="button" id="near-threshold">Appena oltre soglia</button><button type="button" data-dose="3.5">Esplora · 3,5×</button></div><div class="threshold-note">Soglia del modello <output id="threshold">1,23×</output></div></div>
+      <p class="disclaimer" id="units-note"><strong>1× è un riferimento didattico, non una dose in mg né un limite clinico sicuro.</strong> D rappresenta un ingresso continuo, non una compressa. Le soglie e le percentuali non sono stime per una persona.</p>
+      <span id="dose-keyboard" class="sr-only">Usa le frecce per modificare la dose; Home imposta zero ed End imposta dieci.</span>
+    </section>
+
+    <div class="dashboard">
+      <section class="panel" aria-labelledby="basin-title">
+        <div class="panel-head"><div><div class="eyebrow">01 / Il percorso della molecola</div><h2 id="basin-title">Una bacinella, due vie.</h2></div><button type="button" class="icon-button" id="motion" aria-pressed="true">Animazioni: sì</button></div>
+        <svg class="diagram" id="basin" viewBox="0 0 700 500" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">Bacinella delle concentrazioni, due vie metaboliche e glutatione a valle</title>
+          <desc id="diagram-desc">Il tubo basso e stretto rappresenta la via sicura. Quello alto e largo produce NAPQI anche quando il livello è basso: la quota indica affinità, non un'apertura. Il glutatione raccoglie il flusso e l'eccesso trabocca come danno.</desc>
+          <defs>
+            <pattern id="tank-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#26344A" stroke-width=".5"/></pattern>
+            <linearGradient id="water-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#91BAEE" stop-opacity=".28"/><stop offset="1" stop-color="#3F759B" stop-opacity=".12"/></linearGradient>
+            <linearGradient id="gsh-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F2C14E" stop-opacity=".55"/><stop offset="1" stop-color="#F2C14E" stop-opacity=".14"/></linearGradient>
+            <clipPath id="tank-clip"><rect x="180" y="61" width="228" height="264" rx="4"/></clipPath>
+            <clipPath id="gsh-clip"><rect x="492" y="313" width="120" height="72" rx="3"/></clipPath>
+          </defs>
+          <text x="27" y="47" fill="#3DD6C4" class="svg-title">VIA 1 · SICURA</text>
+          <text x="27" y="66" fill="#8A99AD" class="svg-small">Alta affinità · bassa capacità</text>
+          <text x="27" y="84" fill="#3DD6C4" class="number svg-small" id="safe-param">Km 0,30 / Vmax 1,00</text>
+          <text x="478" y="47" fill="#FF6B5C" class="svg-title">VIA 2 · NAPQI</text>
+          <text x="478" y="66" fill="#8A99AD" class="svg-small">Bassa affinità · alta capacità</text>
+          <text x="478" y="84" fill="#FF6B5C" class="number svg-small">Km 4,00 / Vmax 4,00</text>
+          <rect x="178" y="60" width="232" height="267" rx="6" fill="#101A28"/>
+          <rect x="180" y="61" width="228" height="264" fill="url(#tank-grid)"/>
+          <g clip-path="url(#tank-clip)"><rect id="water" x="180" y="303.56" width="228" height="21.44" fill="url(#water-gradient)"/><path id="water-line" d="M180 303.56H408" stroke="#91BAEE" stroke-width="1.5"/></g>
+          <path d="M178 61V321Q178 329 186 329H402Q410 329 410 321V61" fill="none" stroke="#62778F" stroke-width="3"/>
+          <g fill="#8A99AD" class="number svg-small"><text x="190" y="319">0</text><text x="190" y="190">2,75</text><text x="190" y="77">5,50</text></g>
+          <path d="M165 325h10M165 193h10M165 61h10" stroke="#62778F"/>
+          <text x="294" y="354" fill="#8A99AD" text-anchor="middle" class="svg-small">Concentrazione di equilibrio</text>
+          <text x="294" y="382" fill="#E4EAF2" text-anchor="middle" class="number" font-size="24" id="concentration">C = 0,45</text>
+          <text x="294" y="401" fill="#91BAEE" text-anchor="middle" class="svg-small" id="level-note">Livello proporzionale a C</text>
+          <path d="M294 14V55" stroke="#3B4C64" stroke-width="13"/>
+          <path id="inlet" d="M294 20V302" fill="none" stroke="#91BAEE" stroke-width="3" class="stream"/>
+          <text x="315" y="27" fill="#91BAEE" class="number svg-small" id="inlet-label">D = 1,00</text>
+          <g id="above-scale" opacity="0"><path d="M189 62l9 -7 10 7 10 -7 10 7 10 -7 10 7M340 62l9 -7 10 7 10 -7 10 7 10 -7 10 7" stroke="#91BAEE" stroke-width="2" fill="none"/><text x="294" y="81" text-anchor="middle" fill="#C4DCFA" class="svg-small">LIVELLO OLTRE LA SCALA</text></g>
+          <!-- Distanze dal fondo: 48 px per unità di Km, sempre lineari. -->
+          <path id="pipe1-border" d="M180 310.6H111V379" fill="none" stroke="#456264" stroke-width="20" stroke-linejoin="round"/>
+          <path id="pipe1" d="M180 310.6H111V379" fill="none" stroke="#182C34" stroke-width="14" stroke-linejoin="round"/>
+          <path id="flow1" d="M180 310.6H111V430" fill="none" stroke="#3DD6C4" stroke-width="8" stroke-linejoin="round" class="stream slow"/>
+          <ellipse id="pipe1-mouth" cx="180" cy="310.6" rx="4" ry="7" fill="#153D3D" stroke="#3DD6C4"/>
+          <text x="32" y="289" fill="#3DD6C4" class="number svg-small">Quota Km₁ = 0,30</text>
+          <path d="M410 133H552V286" fill="none" stroke="#674443" stroke-width="34" stroke-linejoin="round"/>
+          <path d="M410 133H552V286" fill="none" stroke="#342831" stroke-width="28" stroke-linejoin="round"/>
+          <path id="flow2" d="M410 133H552V322" fill="none" stroke="#FF6B5C" stroke-width="9" stroke-linejoin="round" class="stream"/>
+          <ellipse cx="410" cy="133" rx="8" ry="14" fill="#4B2A31" stroke="#FF6B5C"/>
+          <text x="429" y="109" fill="#FF6B5C" class="number svg-small">Quota Km₂ = 4,00</text>
+          <path d="M392 280V151" stroke="#FF6B5C" stroke-opacity=".35" stroke-dasharray="3 5"/>
+          <text x="394" y="218" fill="#A7B7CA" class="svg-small" text-anchor="end">Sempre attiva</text>
+          <text x="394" y="233" fill="#8A99AD" class="svg-small" text-anchor="end">se C &gt; 0</text>
+          <text x="577" y="231" fill="#FF6B5C" class="number" font-size="15" id="napqi-flow">0,402</text>
+          <text x="577" y="247" fill="#8A99AD" class="svg-small">flusso NAPQI</text>
+          <rect x="489" y="309" width="126" height="79" rx="4" fill="#141D28"/>
+          <g clip-path="url(#gsh-clip)"><rect id="gsh-water" x="492" y="332.4" width="120" height="52.6" fill="url(#gsh-gradient)"/></g>
+          <path d="M488 308V383Q488 390 495 390H609Q616 390 616 383V308" fill="none" stroke="#F2C14E" stroke-width="3"/>
+          <path d="M485 313H620" stroke="#F2C14E" stroke-width="1" stroke-dasharray="3 5" opacity=".7"/>
+          <text x="552" y="357" text-anchor="middle" fill="#F5DA97" class="number" font-size="18" id="gsh-usage">73%</text>
+          <text x="552" y="375" text-anchor="middle" fill="#D9C28F" class="svg-small">capacità impegnata</text>
+          <text x="552" y="412" text-anchor="middle" fill="#F2C14E" class="svg-title">03 · GLUTATIONE</text>
+          <text x="552" y="430" text-anchor="middle" fill="#8A99AD" class="number svg-small" id="gsh-capacity">Rgsh = 0,55</text>
+          <path id="spill" d="M613 316H650V438" stroke="#FF4059" fill="none" stroke-linejoin="round" stroke-width="0" class="stream" opacity="0"/>
+          <path id="liver" d="M633 453C637 443 653 444 664 449L679 453C672 457 667 467 653 470L634 467Z" fill="#362431" stroke="#5D3442"/>
+          <text x="650" y="489" text-anchor="middle" fill="#FF4059" class="svg-small">danno</text>
+          <circle cx="111" cy="453" r="14" fill="#163C3D" stroke="#3DD6C4" stroke-opacity=".45"/>
+          <path d="M105 453l4 4 8 -9" fill="none" stroke="#3DD6C4" stroke-width="2"/>
+          <text x="111" y="486" text-anchor="middle" fill="#8A99AD" class="svg-small">Metaboliti eliminabili</text>
+          <text x="294" y="447" text-anchor="middle" fill="#8A99AD" class="number svg-small" id="mass-balance">ingresso 1,00 = uscite 1,00</text>
+          <text x="294" y="464" text-anchor="middle" fill="#8A99AD" class="svg-small">Tre stadi. La soglia è a valle.</text>
+        </svg>
+        <p class="diagram-note">La quota indica Km, <strong>non una soglia di apertura</strong>: anche il tubo alto conduce sotto la sua quota. La sezione rappresenta Vmax. Livello lineare fino a C = 5,50; oltre, il disegno è fuori scala.</p>
+        <dl class="readouts"><div class="readout"><dt>Via sicura · f₁</dt><dd id="f1-value">0,598</dd><small>flusso normalizzato</small></div><div class="readout"><dt>NAPQI prodotto · f₂</dt><dd id="f2-value">0,402</dd><small>prima del glutatione</small></div><div class="readout"><dt>Glutatione impegnato</dt><dd id="gsh-value">73%</dd><small id="gsh-readout-capacity">su Rgsh = 0,55</small></div><div class="readout"><dt>Danno · eccesso</dt><dd id="damage-value">0,000</dd><small>max(0, f₂ − Rgsh)</small></div></dl>
+        <p class="live-explanation" id="live-explanation">Il NAPQI viene prodotto, ma il glutatione lo neutralizza interamente. Nel modello il flusso di danno è zero.</p>
+      </section>
+
+      <section class="panel charts-panel" aria-labelledby="charts-title">
+        <div class="panel-head"><div><div class="eyebrow">02 / Le stesse equazioni, tre letture</div><h2 id="charts-title">Dove cambia la risposta.</h2></div></div>
+        <div class="legend"><span style="--swatch:var(--teal)">Via sicura</span><span style="--swatch:var(--coral)">NAPQI</span><span style="--swatch:var(--gold)">Soglia GSH</span></div>
+        <div class="chart-block"><div class="chart-title"><h3>Flussi delle due vie</h3><output id="flow-chart-value">D = 1,00×</output></div><svg id="flow-chart" class="chart" viewBox="0 0 520 159" role="img" aria-label="Flusso delle due vie rispetto alla dose; la via sicura satura per prima."></svg></div>
+        <div class="chart-block"><div class="chart-title"><h3>Quota sulla via NAPQI · f₂ / D</h3><output id="fraction-value">40,2%</output></div><svg id="fraction-chart" class="chart" viewBox="0 0 520 159" role="img" aria-label="Frazione dell'ingresso metabolizzata dalla via che produce NAPQI."></svg></div>
+        <div class="chart-block"><div class="chart-title"><h3>Flusso di danno epatico</h3><output id="damage-chart-value">0,000</output></div><svg id="damage-chart" class="chart" viewBox="0 0 520 159" role="img" aria-label="Danno nullo fino alla capacità del glutatione; poi l'eccesso cresce."></svg></div>
+        <p class="chart-note">Asse orizzontale: dose D (×). Linea chiara: dose corrente. Oro: esaurimento della capacità di detossificazione. Area tratteggiata: nessun equilibrio finito.</p>
+        <p class="chart-note">Le curve seguono le equazioni: la frazione cresce con continuità, senza imporre una S. A D = 0, f₂/D non è definito: il cerchio vuoto ne indica il limite.</p>
+      </section>
+    </div>
+
+    <div class="bottom-grid">
+      <details class="panel settings"><summary>Esplora i parametri <span class="eyebrow">Capacità e riserva</span></summary><div class="settings-content">
+        <div class="param"><div class="param-heading"><label for="vmax1">Capacità della via sicura · Vmax₁</label><output id="vmax1-value" for="vmax1">1,00</output></div><input type="range" id="vmax1" min="0.25" max="2" step="0.05" value="1"><p>Un tubo più ampio smaltisce più flusso prima di raggiungere il plateau.</p></div>
+        <div class="param"><div class="param-heading"><label for="rgsh">Capacità del glutatione · Rgsh</label><output id="rgsh-value" for="rgsh">0,55</output></div><input type="range" id="rgsh" min="0" max="2" step="0.05" value="0.55"><p>Riduci la riserva: la soglia si sposta a sinistra, anche se i due flussi metabolici non cambiano.</p></div>
+        <div class="settings-footer"><div class="fixed-params">Fissi: Km₁ = 0,30 · Km₂ = 4,00<br>Vmax₂ = 4,00 · Cmax = 1.000.000</div><button id="reset" type="button">Ripristina tutto</button></div>
+      </div></details>
+      <section class="panel comparison" aria-labelledby="comparison-title"><div class="eyebrow">Un esperimento vicino alla soglia</div><h2 id="comparison-title">Due volte la dose. Quanto danno?</h2><div class="numbers"><div><span id="comparison-dose-a">1,35×</span><small>poco oltre soglia</small></div><b aria-hidden="true">→</b><div><span id="comparison-dose-b">2,71×</span><small>dose raddoppiata</small></div></div><p id="comparison-copy">Il flusso di danno aumenta più del doppio.</p><button id="compare-dose" type="button">Mostra la prima dose</button></section>
+    </div>
+
+    <article class="reading">
+      <div class="reading-head"><div class="eyebrow">Dall’acqua alla farmacologia</div><h2>Il metabolita compare prima del danno.</h2></div>
+      <div class="explanation-grid">
+        <section><span class="step">01 / AFFINITÀ E CAPACITÀ</span><h3>Il primo scarico si satura.</h3><p>La quota rappresenta <strong>Km</strong>: più è bassa, meno concentrazione serve per raggiungere metà della portata massima. È la nostra metafora dell’alta affinità. La sezione rappresenta <strong>Vmax</strong>, la capacità massima della via.</p><p>Con i parametri iniziali, lo scarico basso e stretto smaltisce la quota maggiore alle basse concentrazioni. Quando si avvicina alla saturazione, ulteriori aumenti dell’ingresso fanno crescere C e il contributo dell’altra via.</p></section>
+        <section><span class="step">02 / IL CASO DEL PARACETAMOLO</span><h3>Una seconda strada è già attiva.</h3><p>Il paracetamolo viene metabolizzato soprattutto per <strong>glucuronidazione e solfatazione</strong>. Qui le raggruppiamo in una sola via sicura saturabile: è una semplificazione di processi diversi, con limiti di capacità diversi.</p><p>Una quota passa già normalmente attraverso il citocromo P450, soprattutto <strong>CYP2E1</strong>, producendo <strong>NAPQI</strong>. Quando le vie di coniugazione diventano limitanti, può aumentare il carico di questo metabolita reattivo. Il tubo alto non si apre all’improvviso.</p></section>
+        <section><span class="step">03 / LA PROTEZIONE A VALLE</span><h3>La riserva fa la differenza.</h3><p>Il <strong>glutatione</strong> neutralizza il NAPQI. Nel sovradosaggio le riserve possono esaurirsi, lasciando il metabolita libero di reagire con componenti cellulari e contribuire alla lesione epatica.</p><p>Qui Rgsh è una <strong>capacità di detossificazione per unità di tempo</strong>. La vaschetta mostra quanto è impegnata; il troppopieno è il flusso di danno del modello. Non simula il consumo delle scorte nel tempo né misura una lesione clinica.</p></section>
+      </div>
+      <details class="math"><summary>Le equazioni e i limiti del modello</summary><div class="math-content"><div class="equations">f₁(C) = Vmax₁ · C / (Km₁ + C)<br>f₂(C) = Vmax₂ · C / (Km₂ + C)<br>D = f₁(C) + f₂(C)<br>danno(D) = max(0, f₂(C) − Rgsh)<br><br>C* = Km₂ · Rgsh / (Vmax₂ − Rgsh)<br>D* = f₁(C*) + Rgsh</div><ul><li>C è trovata per bisezione in [0, Cmax]. L’equilibrio esiste solo sotto Vmax₁ + Vmax₂. Al limite la concentrazione diverge; oltre, l’ingresso supera la capacità di eliminazione.</li><li>In assenza di equilibrio, i grafici interrompono le curve e il disegno mostra solo il limite di saturazione: non assegna una C o un danno stazionario fittizi.</li><li>La formula della soglia vale per 0 ≤ Rgsh &lt; Vmax₂. Se Rgsh ≥ Vmax₂, nessun equilibrio produce un eccesso in questo modello.</li><li>La transizione dell’acqua è estetica. I numeri provengono sempre dall’equilibrio; non vengono simulate assunzione orale, tempo, rigenerazione del glutatione o variabilità individuale.</li><li>Parametri illustrativi, non misurati sul paracetamolo. Le proporzioni metaboliche reali non corrispondono alle percentuali di questo esempio; zero danno matematico non significa assenza di rischio clinico.</li></ul></div></details>
+      <div class="sources">Fonti per il collegamento biologico: <a href="https://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/21-539_Acetadote_Pharmr.pdf">FDA · metabolismo e glutatione</a><a href="https://pubmed.ncbi.nlm.nih.gov/4746329/">Mitchell et al. · ruolo protettivo del glutatione</a><a href="https://pubmed.ncbi.nlm.nih.gov/4417718/">Mitchell et al. · osservazioni nell’uomo</a></div>
+    </article>
+    <p class="closing">È questo il paradosso: vicino alla soglia, <strong>raddoppiare la dose può più che raddoppiare il flusso tossico non neutralizzato</strong>. La crescita non è illimitata: se si supera anche la capacità totale, il sistema perde l’equilibrio.</p>
+    <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="accessible-status"></div>
+  </main>
+  <footer><span>THE STACK TRACE / LABORATORIO DI FARMACOLOGIA</span><span>Modello didattico · unità normalizzate</span></footer>
+</div>
+
+<script id="model">
+  'use strict';
+  // Pure numerical core: the illustration and all plots use the same solution.
+  const Modello = (() => {
+    const DEFAULTS = Object.freeze({km1:.3, vmax1:1, km2:4, vmax2:4, rgsh:.55});
+    const CMAX = 1e6;
+    function fluxes(c,p) {
+      return {f1:p.vmax1*c/(p.km1+c), f2:p.vmax2*c/(p.km2+c)};
+    }
+    function solve(d,p=DEFAULTS) {
+      if (!Number.isFinite(d) || d<0 || !Number.isFinite(p.km1) || p.km1<=0 || !Number.isFinite(p.km2) || p.km2<=0 || !Number.isFinite(p.vmax1) || p.vmax1<=0 || !Number.isFinite(p.vmax2) || p.vmax2<=0 || !Number.isFinite(p.rgsh) || p.rgsh<0) throw new RangeError('Parametri fuori dominio');
+      const capacity=p.vmax1+p.vmax2;
+      const atMax=fluxes(CMAX,p);
+      if (d>=capacity || d>atMax.f1+atMax.f2) return {equilibrium:false,c:null,f1:null,f2:null,damage:null,fraction:null,capacity,reason:d>=capacity?'capacity':'range'};
+      if (d===0) return {equilibrium:true,c:0,f1:0,f2:0,damage:0,fraction:null,capacity};
+      let lo=0,hi=CMAX;
+      for(let i=0;i<80;i++) {
+        const mid=(lo+hi)/2, f=fluxes(mid,p);
+        if(f.f1+f.f2<d) lo=mid; else hi=mid;
+      }
+      const c=(lo+hi)/2, {f1,f2}=fluxes(c,p);
+      return {equilibrium:true,c,f1,f2,damage:Math.max(0,f2-p.rgsh),fraction:f2/d,capacity};
+    }
+    function threshold(p) {
+      if(p.rgsh>=p.vmax2) return Infinity;
+      const c=p.km2*p.rgsh/(p.vmax2-p.rgsh);
+      return fluxes(c,p).f1+p.rgsh;
+    }
+    return {DEFAULTS,CMAX,fluxes,solve,threshold};
+  })();
+</script>
+<script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+  const nf=new Intl.NumberFormat('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const fmt=(n,d=2)=>d===2?nf.format(n):n.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const state={dose:1,p:{...Modello.DEFAULTS},motion:!reduced.matches};
+  const charts=[];
+  let targetVisual={c:0,f1:0,f2:0,damage:0,gsh:0}, visual={...targetVisual},frame=0,lastTime=0,statusTimer=0,comparisonFirst=true;
+  function svg(tag,attrs={},parent) { const el=document.createElementNS(NS,tag); Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v)); if(parent)parent.append(el); return el; }
+  function text(parent,x,y,copy,attrs={}) {const el=svg('text',{x,y,...attrs},parent);el.textContent=copy;return el;}
+  const X=42,Y=13,W=458,H=112,MAXDOSE=10;
+  function makeChart(id,kind) {
+    const root=$(id);const defs=svg('defs',{},root), pattern=svg('pattern',{id:id+'-hatch',width:7,height:7,patternUnits:'userSpaceOnUse'},defs);
+    svg('path',{d:'M-1 1L1 -1M0 7L7 0M6 8L8 6',stroke:'#43516A','stroke-width':.6,opacity:.65},pattern);
+    const clip=svg('clipPath',{id:id+'-clip'},defs);svg('rect',{x:X-1,y:Y-3,width:W+2,height:H+6},clip);
+    const grid=svg('g',{},root),zone=svg('rect',{y:Y,height:H,fill:'url(#'+id+'-hatch)'},root);
+    const zoneLabel=text(root,410,38,'NESSUN EQUILIBRIO',{'text-anchor':'middle',style:'font-size:9px;fill:#91A0B5'});
+    const zoneSub=text(root,410,52,'accumulo',{'text-anchor':'middle',style:'font-size:9px;fill:#788BA4'});
+    const curves=svg('g',{'clip-path':'url(#'+id+'-clip)'},root);
+    const area=svg('path',{fill:'#FF4059',opacity:.09},curves);
+    const path1=svg('path',{fill:'none',stroke:kind==='damage'?'#FF4059':kind==='fraction'?'#FF6B5C':'#3DD6C4','stroke-width':2.5,'stroke-linejoin':'round'},curves);
+    const path2=svg('path',{fill:'none',stroke:'#FF6B5C','stroke-width':2.5,'stroke-linejoin':'round'},curves);
+    const thresholdLine=svg('line',{y1:Y,y2:Y+H,stroke:'#F2C14E','stroke-width':1,'stroke-dasharray':'3 4',opacity:.8},root);
+    const marker=svg('line',{y1:Y,y2:Y+H,stroke:'#E4EAF2','stroke-width':1,opacity:.7},root);
+    const point1=svg('circle',{r:3.5,fill:kind==='damage'?'#FF4059':kind==='fraction'?'#FF6B5C':'#3DD6C4',stroke:'#17202E','stroke-width':1.5},root);
+    const point2=svg('circle',{r:3.5,fill:'#FF6B5C',stroke:'#17202E','stroke-width':1.5},root);
+    const zero=svg('circle',{cx:X,r:3,fill:'#17202E',stroke:'#FF6B5C','stroke-width':1.5},root);
+    const chart={root,kind,grid,zone,zoneLabel,zoneSub,area,path1,path2,thresholdLine,marker,point1,point2,zero,maxY:4};charts.push(chart);return chart;
+  }
+  makeChart('flow-chart','flow');makeChart('fraction-chart','fraction');makeChart('damage-chart','damage');
+  function redrawCurves() {
+    const p=state.p,cap=p.vmax1+p.vmax2,t=Modello.threshold(p);
+    const samples=[];
+    for(let i=0;i<=450;i++) {const d=cap*i/451;samples.push({d,...Modello.solve(d,p)});}
+    samples.push({d:cap-1e-4,...Modello.solve(cap-1e-4,p)});
+    for(const ch of charts) {
+      ch.maxY=ch.kind==='fraction'?1:4;ch.grid.replaceChildren();
+      const y=v=>Y+H-H*v/ch.maxY;
+      for(let i=0;i<=4;i++) {const value=ch.maxY*i/4;svg('line',{x1:X,x2:X+W,y1:y(value),y2:y(value),stroke:'#26344A','stroke-width':1},ch.grid);text(ch.grid,X-9,y(value)+3,ch.kind==='fraction'?Math.round(value*100)+'%':fmt(value,0),{'text-anchor':'end'});}
+      for(let i=0;i<=10;i+=2) {const x=X+W*i/MAXDOSE;svg('line',{x1:x,x2:x,y1:Y,y2:Y+H,stroke:'#26344A','stroke-width':.5,opacity:.7},ch.grid);text(ch.grid,x,Y+H+19,String(i),{'text-anchor':'middle'});}
+      const zoneX=X+cap/MAXDOSE*W;ch.zone.setAttribute('x',zoneX);ch.zone.setAttribute('width',X+W-zoneX);
+      ch.zoneLabel.setAttribute('x',(zoneX+X+W)/2);ch.zoneSub.setAttribute('x',(zoneX+X+W)/2);
+      const path=key=>samples.filter(s=>s.equilibrium&&s[key]!==null).map((s,i)=>(i?'L':'M')+(X+s.d/MAXDOSE*W).toFixed(2)+' '+y(s[key]).toFixed(2)).join(' ');
+      const key=ch.kind==='flow'?'f1':ch.kind==='fraction'?'fraction':'damage';
+      ch.path1.setAttribute('d',path(key));ch.path2.setAttribute('d',ch.kind==='flow'?path('f2'):'');
+      ch.area.setAttribute('d',ch.kind==='damage'?path('damage')+' L'+(X+(cap-1e-4)/MAXDOSE*W)+' '+y(0)+' L'+X+' '+y(0)+' Z':'');
+      ch.thresholdLine.setAttribute('x1',X+t/MAXDOSE*W);ch.thresholdLine.setAttribute('x2',X+t/MAXDOSE*W);ch.thresholdLine.setAttribute('visibility',Number.isFinite(t)?'visible':'hidden');
+      const lowFraction=(p.vmax2/p.km2)/(p.vmax1/p.km1+p.vmax2/p.km2);
+      ch.zero.setAttribute('cy',y(lowFraction));ch.zero.setAttribute('visibility',ch.kind==='fraction'?'visible':'hidden');
+    }
+    $('dose').style.setProperty('--threshold-position',Math.min(100,t/MAXDOSE*100)+'%');
+    $('dose').style.setProperty('--capacity-position',cap/MAXDOSE*100+'%');
+    $('threshold').textContent=Number.isFinite(t)?fmt(t)+'×':'nessuna';
+    $('vmax1-value').textContent=fmt(p.vmax1);$('rgsh-value').textContent=fmt(p.rgsh);
+    $('safe-param').textContent='Km 0,30 / Vmax '+fmt(p.vmax1);
+    $('gsh-capacity').textContent='Rgsh = '+fmt(p.rgsh);
+    $('gsh-readout-capacity').textContent='su Rgsh = '+fmt(p.rgsh);
+    const diameter=14*Math.sqrt(p.vmax1);
+    $('pipe1-border').setAttribute('stroke-width',diameter+6);$('pipe1').setAttribute('stroke-width',diameter);$('pipe1-mouth').setAttribute('ry',diameter/2);$('pipe1-mouth').setAttribute('rx',diameter/3.5);
+    comparisonFirst=true;updateComparison();
+  }
+  function updateComparison() {
+    const t=Modello.threshold(state.p),d1=Math.max(.1,Math.round(t*1.1*100)/100),d2=Math.round(d1*200)/100,a=Modello.solve(d1,state.p),b=Modello.solve(d2,state.p);
+    state.comparison=[d1,d2];
+    $('comparison-dose-a').textContent=fmt(d1)+'×';$('comparison-dose-b').textContent=fmt(d2)+'×';
+    if(!b.equilibrium) $('comparison-copy').textContent='Con questa riserva, raddoppiare la dose di partenza supera la capacità totale: il secondo stato non ha un equilibrio finito.';
+    else {
+      const ratio=b.damage/a.damage;
+      $('comparison-copy').replaceChildren(document.createTextNode('Danno: '+fmt(a.damage,3)+' → '+fmt(b.damage,3)+'. '));
+      const strong=document.createElement('strong');strong.textContent='Dose ×2, danno ×'+fmt(ratio,1)+'.';$('comparison-copy').append(strong);
+    }
+    $('compare-dose').textContent=comparisonFirst?'Mostra la prima dose':'Ora raddoppiala';
+  }
+  function paintDiagram(v) {
+    const level=325-48*Math.min(5.5,Math.max(0,v.c));
+    $('water').setAttribute('y',level);$('water').setAttribute('height',325-level);$('water-line').setAttribute('d','M180 '+level+'H408');
+    $('inlet').setAttribute('d','M294 20V'+Math.max(61,level));$('inlet').setAttribute('stroke-width',state.dose>0?Math.sqrt(state.dose)*3:0);
+    $('flow1').setAttribute('stroke-width',v.f1>0?12*Math.sqrt(v.f1):0);$('flow2').setAttribute('stroke-width',v.f2>0?13*Math.sqrt(v.f2):0);
+    const gshLevel=385-72*v.gsh;$('gsh-water').setAttribute('y',gshLevel);$('gsh-water').setAttribute('height',385-gshLevel);
+    $('spill').setAttribute('stroke-width',v.damage>0?8*Math.sqrt(v.damage):0);$('spill').setAttribute('opacity',v.damage>1e-8?1:0);
+    $('liver').setAttribute('fill',v.damage>1e-8?'#6D293A':'#362431');$('liver').setAttribute('stroke',v.damage>1e-8?'#FF4059':'#5D3442');
+  }
+  function animate(now) {
+    const factor=1-Math.exp(-Math.min(64,now-lastTime)/160);lastTime=now;let distance=0;
+    for(const k in visual){visual[k]+=(targetVisual[k]-visual[k])*factor;distance+=Math.abs(targetVisual[k]-visual[k]);}
+    paintDiagram(visual);
+    if(distance>.0001)frame=requestAnimationFrame(animate);else {visual={...targetVisual};paintDiagram(visual);frame=0;}
+  }
+  function transitionVisual(next) {
+    targetVisual=next;
+    if(!state.motion||reduced.matches){cancelAnimationFrame(frame);frame=0;visual={...next};paintDiagram(visual);}
+    else if(!frame){lastTime=performance.now();frame=requestAnimationFrame(animate);}
+  }
+  function render() {
+    const {dose:d,p}=state,s=Modello.solve(d,p),damage=s.equilibrium&&s.damage>1e-9;
+    $('dose-value').textContent=fmt(d);$('dose').setAttribute('aria-valuetext',fmt(d)+' volte il riferimento didattico');
+    $('inlet-label').textContent='D = '+fmt(d);$('flow-chart-value').textContent='D = '+fmt(d)+'×';
+    $('f1-value').textContent=s.equilibrium?fmt(s.f1,3):'—';$('f2-value').textContent=s.equilibrium?fmt(s.f2,3):'—';$('damage-value').textContent=s.equilibrium?fmt(s.damage,3):'—';
+    $('fraction-value').textContent=s.fraction===null?'non definita':fmt(s.fraction*100,1)+'%';$('damage-chart-value').textContent=s.equilibrium?fmt(s.damage,3):'non definito';
+    $('concentration').textContent=s.equilibrium?'C = '+fmt(s.c):'C non definita';
+    $('napqi-flow').textContent=s.equilibrium?fmt(s.f2,3):'→ '+fmt(p.vmax2);
+    $('above-scale').setAttribute('opacity',!s.equilibrium||s.c>5.5?1:0);
+    $('level-note').textContent=!s.equilibrium?'Schema al limite, non un equilibrio':s.c>5.5?'Fuori scala: il valore di C resta esatto':'Livello proporzionale a C';
+    $('mass-balance').textContent=s.equilibrium?'ingresso '+fmt(d)+' = uscite '+fmt(s.f1+s.f2):'ingresso ≥ capacità '+fmt(s.capacity);
+    const usage=s.equilibrium?(p.rgsh===0?(s.f2>0?1:0):Math.min(1,s.f2/p.rgsh)):1;
+    $('gsh-usage').textContent=p.rgsh===0?'0 riserva':fmt(usage*100,0)+'%';
+    $('gsh-value').textContent=!s.equilibrium?'—':p.rgsh===0?'assente':fmt(usage*100,0)+'%';
+    const badge=$('state-badge');badge.dataset.state=!s.equilibrium?'no-equilibrium':damage?'damage':'protected';
+    badge.textContent=!s.equilibrium?'Nessun equilibrio finito':damage?'Capacità GSH superata':d===0?'Nessun ingresso':'NAPQI neutralizzato';
+    const explanation=!s.equilibrium
+      ?'D ha raggiunto o superato Vmax₁ + Vmax₂ = '+fmt(s.capacity)+'. Nessuna C finita può bilanciare l’ingresso. Il disegno mostra il limite di saturazione; i valori stazionari non sono definiti.'
+      :d===0?'Senza ingresso, C e tutti i flussi sono zero. La frazione f₂/D non è definita perché sarebbe 0/0.'
+      :damage?'La via NAPQI produce '+fmt(s.f2,3)+', ma il glutatione può neutralizzare solo '+fmt(p.rgsh,3)+'. L’eccesso '+fmt(s.damage,3)+' è il flusso di danno del modello.'
+      :'La via NAPQI è già attiva: produce '+fmt(s.f2,3)+'. Il glutatione lo neutralizza interamente. Nel modello il flusso di danno è zero.';
+    $('live-explanation').textContent=explanation;
+    const v1=s.equilibrium?s.f1:p.vmax1,v2=s.equilibrium?s.f2:p.vmax2;
+    transitionVisual({c:s.equilibrium?Math.min(s.c,5.6):5.6,f1:v1,f2:v2,damage:s.equilibrium?s.damage:Math.max(0,p.vmax2-p.rgsh),gsh:usage});
+    for(const ch of charts) {
+      const x=X+d/MAXDOSE*W,y=v=>Y+H-H*v/ch.maxY;
+      ch.marker.setAttribute('x1',x);ch.marker.setAttribute('x2',x);
+      const value=ch.kind==='flow'?s.f1:ch.kind==='fraction'?s.fraction:s.damage;
+      ch.point1.setAttribute('cx',x);ch.point1.setAttribute('cy',value===null?Y+H:y(value));ch.point1.setAttribute('visibility',s.equilibrium&&value!==null?'visible':'hidden');
+      ch.point2.setAttribute('cx',x);ch.point2.setAttribute('cy',s.f2===null?Y+H:y(s.f2));ch.point2.setAttribute('visibility',ch.kind==='flow'&&s.equilibrium?'visible':'hidden');
+    }
+    clearTimeout(statusTimer);statusTimer=setTimeout(()=>{$('accessible-status').textContent='Dose '+fmt(d)+'. '+explanation;},180);
+  }
+  function setDose(value) {state.dose=Math.min(10,Math.max(0,Math.round(value*100)/100));$('dose').value=state.dose;render();}
+  $('dose').addEventListener('input',e=>{state.dose=Number(e.target.value);render();});
+  document.querySelectorAll('[data-dose]').forEach(button=>button.addEventListener('click',()=>setDose(Number(button.dataset.dose))));
+  $('near-threshold').addEventListener('click',()=>setDose(Modello.threshold(state.p)+.05));
+  $('vmax1').addEventListener('input',e=>{state.p.vmax1=Number(e.target.value);redrawCurves();render();});
+  $('rgsh').addEventListener('input',e=>{state.p.rgsh=Number(e.target.value);redrawCurves();render();});
+  $('reset').addEventListener('click',()=>{state.p={...Modello.DEFAULTS};$('vmax1').value=state.p.vmax1;$('rgsh').value=state.p.rgsh;redrawCurves();setDose(1);});
+  $('compare-dose').addEventListener('click',()=>{setDose(state.comparison[comparisonFirst?0:1]);comparisonFirst=!comparisonFirst;updateComparison();});
+  function updateMotion() {const enabled=state.motion&&!reduced.matches;document.body.classList.toggle('motion-off',!enabled);$('motion').setAttribute('aria-pressed',String(enabled));$('motion').textContent=enabled?'Animazioni: sì':'Animazioni: no';if(!enabled)transitionVisual(targetVisual);}
+  $('motion').addEventListener('click',()=>{state.motion=!state.motion;updateMotion();});
+  reduced.addEventListener('change',()=>{if(reduced.matches)state.motion=false;updateMotion();});
+  updateMotion();redrawCurves();render();
+})();
+</script>
+</body>
+</html>

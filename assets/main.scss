@@ -549,6 +549,10 @@ pre {
 :root:not([data-lang="en"]) .manifesto-link-en { display: none; }
 :root[data-lang="en"] .manifesto-link-it { display: none; }
 
+// Nota sull'AI nel footer della home: mostra solo la lingua attiva
+:root:not([data-lang="en"]) .footer-ai-en { display: none; }
+:root[data-lang="en"] .footer-ai-it { display: none; }
+
 @media (max-width: 600px) {
   .lang-toggle {
     float: none;
@@ -675,6 +679,32 @@ details {
 
     &:hover {
       color: var(--brand-color);
+    }
+  }
+}
+
+.post-content details.post-section {
+  margin: 1rem 0;
+  background-color: var(--bg-color);
+
+  > summary {
+    h2 {
+      display: inline;
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--brand-color);
+      outline-offset: 6px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    padding: 1rem;
+
+    > summary h2 {
+      font-size: 1.25rem;
     }
   }
 }
@@ -808,5 +838,65 @@ table {
 
   tr:nth-child(even) {
     background-color: var(--bg-color);
+  }
+}
+
+// Le tabelle larghe scorrono in orizzontale invece di uscire dalla colonna
+.post-content table:not(.cartella) {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+
+  th, td {
+    padding: 0.6rem 0.8rem;
+  }
+
+  @media (max-width: 600px) {
+    font-size: 0.9rem;
+
+    th, td {
+      padding: 0.5rem 0.6rem;
+    }
+  }
+}
+
+// Cartella della tombola: griglia 3×9 con caselle vuote
+.post-content table.cartella {
+  width: 100%;
+  max-width: 26rem;
+  margin: 1.5rem auto;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 3px;
+  padding: 3px;
+  background-color: var(--card-bg);
+
+  tr:nth-child(even) {
+    background-color: transparent;
+  }
+
+  td {
+    height: 2.4rem;
+    padding: 0;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background-color: var(--code-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+
+    &:empty {
+      background-color: transparent;
+    }
+  }
+
+  @media (max-width: 600px) {
+    td {
+      height: 2rem;
+      font-size: 0.85rem;
+    }
   }
 }

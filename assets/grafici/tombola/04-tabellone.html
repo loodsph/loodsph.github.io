@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il tabellone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --surface: #fcfcfb; --raised: #ffffff; --border: #e6e5e0;
+  --text-1: #0b0b0b; --text-2: #52514e; --text-3: #7a7975;
+  --grid: #ebeae5; --axis: #a3a29c; --ref: #7a7975;
+  --accent: #2a78d6; --accent-soft: #9ec5f4;
+  --neutral: #c9c8c0; --neutral-strong: #8f8e88;
+  --r1: #86b6ef; --r2: #3987e5; --r3: #1c5cab;
+  --hl: #cde2fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface: #1a1a19; --raised: #262624; --border: #383835;
+    --text-1: #f0efec; --text-2: #c3c2b7; --text-3: #94938b;
+    --grid: #2c2c2a; --axis: #5f5e59; --ref: #94938b;
+    --accent: #3987e5; --accent-soft: #285a96;
+    --neutral: #4d4c48; --neutral-strong: #8f8e88;
+    --r1: #2a5f9e; --r2: #3987e5; --r3: #9ec5f4;
+    --hl: #1f4170;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1a1a19; --raised: #262624; --border: #383835;
+  --text-1: #f0efec; --text-2: #c3c2b7; --text-3: #94938b;
+  --grid: #2c2c2a; --axis: #5f5e59; --ref: #94938b;
+  --accent: #3987e5; --accent-soft: #285a96;
+  --neutral: #4d4c48; --neutral-strong: #8f8e88;
+  --r1: #2a5f9e; --r2: #3987e5; --r3: #9ec5f4;
+  --hl: #1f4170;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--surface); color: var(--text-1); }
+body { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.viz { margin: 0; padding: 16px; max-width: 820px; }
+.viz h2 { font-size: 16px; font-weight: 600; line-height: 1.35; margin: 0 0 4px; }
+.viz .sub { font-size: 12.5px; color: var(--text-2); margin: 0 0 10px; line-height: 1.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; color: var(--text-2); margin: 0 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; }
+.legend i.line { height: 3px; border-radius: 1px; }
+.legend i.dot { border-radius: 50%; }
+.chart { position: relative; }
+.scroll { overflow-x: auto; overflow-y: hidden; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.chart svg text { fill: var(--text-2); font-size: 12px; }
+.chart svg text.strong { fill: var(--text-1); }
+.chart svg text.muted { fill: var(--text-3); }
+.tip { position: absolute; pointer-events: none; z-index: 2; max-width: 300px;
+  background: var(--raised); border: 1px solid var(--border); border-radius: 6px;
+  padding: 7px 9px; font-size: 12px; line-height: 1.45; color: var(--text-1);
+  box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.tip b { font-weight: 600; }
+.tip .k { color: var(--text-2); }
+figcaption { font-size: 11px; color: var(--text-3); margin-top: 8px; line-height: 1.5; }
+details { margin-top: 8px; font-size: 12px; color: var(--text-2); }
+summary { cursor: pointer; }
+table { border-collapse: collapse; margin-top: 8px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 3px 10px 3px 0; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-1); font-weight: 600; }
+.wrap { overflow-x: auto; }
+</style>
+</head>
+<body>
+<figure class="viz">
+  <h2>Ogni riga del tabellone è fatta di cinque numeri consecutivi</h2>
+  <p class="sub">Le sei cartelle del tabellone. Passa sopra una riga: 10 righe su 18 stanno in una sola colonna delle cartelle dei giocatori, le altre 8 sconfinano di un numero nella colonna dopo.</p>
+  <div class="legend" id="legend"></div>
+  <div class="chart">
+    <div class="scroll"><svg id="svg" viewBox="0 0 760 330" style="max-width:760px;min-width:592px" role="img" aria-label="Le sei cartelle del tabellone con i numeri da 1 a 90"></svg></div>
+    <div id="tip" class="tip" hidden></div>
+  </div>
+  <figcaption>struttura del tabellone della tombola</figcaption>
+  <details><summary>Mostra i dati</summary><div id="table"></div></details>
+</figure>
+<script>
+
+const NS = 'http://www.w3.org/2000/svg';
+const STYLE_KEYS = new Set(['fill', 'stroke', 'fill-opacity', 'stroke-opacity', 'stroke-width',
+  'stroke-dasharray', 'opacity', 'stroke-linecap', 'stroke-linejoin']);
+function S(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null) continue;
+    if (STYLE_KEYS.has(k)) e.style.setProperty(k, v); else e.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function T(parent, x, y, txt, attrs) {
+  const e = S('text', Object.assign({ x, y }, attrs || {}), parent);
+  e.textContent = txt;
+  return e;
+}
+const nf = d => v => v.toLocaleString('it-IT', { minimumFractionDigits: d, maximumFractionDigits: d });
+const f0 = nf(0), f1 = nf(1), f2 = nf(2), f3 = nf(3);
+const sg = (v, f) => (v > 0 ? '+' : v < 0 ? '−' : '') + f(Math.abs(v));
+const svg = document.getElementById('svg');
+const tip = document.getElementById('tip');
+const chartBox = svg.parentNode.parentNode;
+function hover(el, html, onEnter, onLeave) {
+  el.addEventListener('pointerenter', () => { if (onEnter) onEnter(); });
+  el.addEventListener('pointermove', ev => {
+    tip.innerHTML = typeof html === 'function' ? html() : html;
+    tip.hidden = false;
+    const r = chartBox.getBoundingClientRect();
+    let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    if (x + w > r.width) x = ev.clientX - r.left - w - 14;
+    if (x < 0) x = 0;
+    if (y + h > r.height + 40) y = ev.clientY - r.top - h - 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+  el.addEventListener('pointerleave', () => { tip.hidden = true; if (onLeave) onLeave(); });
+}
+function legend(items) {
+  const box = document.getElementById('legend');
+  for (const it of items) {
+    const s = document.createElement('span');
+    const i = document.createElement('i');
+    if (it.kind) i.className = it.kind;
+    i.style.background = it.color;
+    if (it.opacity !== undefined) i.style.opacity = it.opacity;
+    s.appendChild(i);
+    s.appendChild(document.createTextNode(it.label));
+    box.appendChild(s);
+  }
+}
+function table(head, rows) {
+  const t = document.createElement('table');
+  const tr = t.insertRow();
+  for (const h of head) { const th = document.createElement('th'); th.textContent = h; tr.appendChild(th); }
+  for (const r of rows) { const row = t.insertRow(); for (const c of r) row.insertCell().textContent = c; }
+  const w = document.createElement('div'); w.className = 'wrap'; w.appendChild(t);
+  document.getElementById('table').appendChild(w);
+}
+function gridY(ticks, y, x0, x1, label) {
+  for (const t of ticks) {
+    S('line', { x1: x0, x2: x1, y1: y(t), y2: y(t), stroke: t === 0 ? 'var(--axis)' : 'var(--grid)' }, svg);
+    T(svg, x0 - 8, y(t) + 4, label(t), { 'text-anchor': 'end' });
+  }
+}
+
+
+const CW = 56, CH = 30, PAD = 3, GX = 24, GY = 14, X0 = 110, Y0 = 6;
+const colonna = n => Math.min(Math.floor(n / 10), 8);
+const nomeCol = c => c === 0 ? '1–9' : c === 8 ? '80–90' : `${c}0–${c}9`;
+const cards = [];
+for (let k = 0; k < 6; k++) {
+  const base = Math.floor(k / 2) * 30 + (k % 2) * 5;
+  cards.push([0, 1, 2].map(r => [1, 2, 3, 4, 5].map(j => base + r * 10 + j)));
+}
+const righeTab = [], righe = [];
+cards.forEach((card, k) => {
+  const cx = X0 + (k % 2) * (5 * (CW + PAD) + GX), cy = Y0 + Math.floor(k / 2) * (3 * (CH + PAD) + GY);
+  S('rect', { x: cx - 4, y: cy - 4, width: 5 * (CW + PAD) + 5, height: 3 * (CH + PAD) + 5, rx: 4,
+    fill: 'none', stroke: 'var(--axis)' }, svg);
+  if (k % 2 === 0) T(svg, X0 - 14, cy + 1.5 * (CH + PAD) + 2, `cartelle ${k + 1}–${k + 2}`, { 'text-anchor': 'end' });
+  card.forEach((riga, r) => {
+    const g = S('g', {}, svg);
+    const celle = riga.map((n, j) => {
+      const c = S('rect', { x: cx + j * (CW + PAD), y: cy + r * (CH + PAD), width: CW, height: CH, rx: 2,
+        fill: k % 2 === Math.floor(k / 2) % 2 ? 'var(--grid)' : 'var(--neutral)', 'fill-opacity': 0.6 }, g);
+      T(g, cx + j * (CW + PAD) + CW / 2, cy + r * (CH + PAD) + CH / 2 + 4, n, { 'text-anchor': 'middle', class: 'strong' });
+      return c;
+    });
+    const cols = [...new Set(riga.map(colonna))];
+    const desc = cols.length === 1
+      ? `tutti nella colonna ${nomeCol(cols[0])} delle cartelle`
+      : `${riga.filter(n => colonna(n) === cols[0]).length} nella colonna ${nomeCol(cols[0])}, ${riga.filter(n => colonna(n) === cols[1]).join(', ')} nella colonna ${nomeCol(cols[1])}`;
+    righeTab.push([`cartella ${k + 1}`, `riga ${r + 1}`, riga.join(' '), desc]);
+    const on = () => celle.forEach(c => { c.style.setProperty('fill', 'var(--hl)'); c.style.setProperty('fill-opacity', 1); });
+    const off = () => celle.forEach((c, j) => { c.style.setProperty('fill', k % 2 === Math.floor(k / 2) % 2 ? 'var(--grid)' : 'var(--neutral)'); c.style.setProperty('fill-opacity', 0.6); });
+    hover(g, `<b>Cartella ${k + 1}, riga ${r + 1}</b><br>${riga.join(', ')}<br><span class="k">${desc}</span>`,
+      () => { offAll(); on(); }, () => { off(); predefinita().on(); });
+    righe.push({ on, off, k, r });
+  });
+});
+function offAll() { righe.forEach(x => x.off()); }
+function predefinita() { return righe.find(x => x.k === 0 && x.r === 1); }
+predefinita().on();
+table(['cartella', 'riga', 'numeri', 'colonne delle cartelle dei giocatori'], righeTab);
+
+
+(function () {
+  const q = new URLSearchParams(location.search).get('tema');
+  if (q === 'scuro' || q === 'dark') document.documentElement.dataset.theme = 'dark';
+  if (q === 'chiaro' || q === 'light') document.documentElement.dataset.theme = 'light';
+  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: document.documentElement.scrollHeight }, '*');
+  addEventListener('load', invia);
+  new ResizeObserver(invia).observe(document.body);
+  document.querySelector('details').addEventListener('toggle', invia);
+})();
+
+</script>
+</body>
+</html>
