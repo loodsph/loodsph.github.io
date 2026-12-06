@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Debugging a Protein Cake: anatomy of a protein cake"
+title: "Debugging of a Protein Cake"
 seo_title: "Protein cake: egg whites, whey and the science of a soft crumb"
 date: 2026-12-05
 categories: [cucina, scienza]

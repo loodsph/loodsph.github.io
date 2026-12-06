@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Debugging a Protein Cake: anatomia di un tortino proteico"
+title: "Debugging of a Protein Cake"
 seo_title: "Tortino proteico: albumi, whey e la scienza di una mollica soffice"
 date: 2026-12-05
 categories: [cucina, scienza]
