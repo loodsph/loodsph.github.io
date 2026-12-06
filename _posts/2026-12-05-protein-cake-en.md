@@ -42,9 +42,13 @@ No flour, no oil, no butter and, above all, no baking powder.
 
 The main raising agent is simply air.
 
+Its closest relative is **angel food cake**: egg whites whipped with sugar, acidification and a small starch component, without chemical leavening. Starch gelatinization, together with the proteins, helps set the expanded structure. This is a useful reference in [research on angel food cake rheology](https://www.sciencedirect.com/science/article/pii/S0023643809003132). Here, however, whey and polyols replace much of the traditional ingredients, and the chips introduce fat: the principle is similar, but the formulation differs.
+
 ## Egg white as a structural material
 
 Egg white consists of approximately 90% water. Most of the remainder is protein.
+
+I use pasteurized egg whites: heat treatment can alter their foaming properties and make whipping more difficult than with fresh egg whites. The effect depends on the treatment and product, and may require different whipping times, as [experiments with pasteurized egg whites](https://onlinelibrary.wiley.com/doi/full/10.1002/fsn3.911) show. When switching brands, I would therefore not assume that the same settings will produce the same volume.
 
 During whipping, mechanical agitation partially unfolds the proteins, which arrange themselves at the air–water interface, forming a film around the bubbles.
 
@@ -78,6 +82,8 @@ This is the same principle behind using cream of tartar when making meringues.
 Lemon juice, then, is not a raising agent.
 
 It modifies the properties of the foam.
+
+In this series of trials, however, I have not compared batches with and without lemon juice. Its usefulness in my formulation remains a choice supported by theory, rather than an experimentally isolated effect.
 
 ## Stiff peaks: a mistake that improved the recipe
 
@@ -122,13 +128,15 @@ Initially, the structure even looked better than the version containing starch.
 
 The problem was the inside: extremely moist, almost wet.
 
-My first hypothesis was insufficient baking. To test it, I continued heating in the microwave, bringing the core temperature to approximately 90 °C.
+My first hypothesis was insufficient baking. I then attempted additional heating in the microwave, bringing the core temperature to approximately 90 °C. Changing the heating method, however, does not provide a controlled test of that hypothesis.
 
 The result:
 
 **structural collapse and an interior that was still mushy.**
 
 The microwave introduces a confounding variable because its heating mechanism differs from that of the oven. I therefore cannot attribute the collapse exclusively to the absence of starch.
+
+One hypothesis is that volumetric heating, which is not necessarily uniform, generated steam too rapidly for a still-weak matrix, rupturing the bubble walls. Increasing vapor pressure is also discussed for [microwave-baked cakes](https://www.sciencedirect.com/science/article/pii/S0023643810000083), but the mechanism of collapse was not measured here.
 
 One observation remains interesting, though: even at a high internal temperature, I did not obtain a satisfactory crumb.
 
@@ -156,9 +164,15 @@ The cake still deflated as it cooled: that is normal. Losing some of the volume 
 | Texture | Mushy | Soft |
 | Final stability | Insufficient after microwaving | Stable crumb even when cool, with normal loss of volume |
 
-These results do not represent a perfectly controlled experiment: volume, internal temperature and final heat treatment were not identical.
+**The main limitation is that Test A reached approximately 80 °C, whereas Test B reached approximately 89 °C.** Starch was not the only difference: the two cakes also reached different thermal states.
 
-They are, however, sufficient to guide the formulation.
+Ovalbumin accounts for roughly half of egg-white protein. Its denaturation is often placed around 80–84 °C, but this is not an on/off switch: pH, composition and heating rate shift the transition, and holding time matters. At 80 °C, denaturation may already be underway; a single probe reading cannot establish how fully the network has set. Studies of [ovalbumin's thermal properties](https://www.mdpi.com/2310-2861/11/6/470) and [denaturation kinetics](https://pmc.ncbi.nlm.nih.gov/articles/PMC2366979/) illustrate this.
+
+The network in Test A may therefore have been less fully set: some of the difference from Test B could reflect the additional 9 °C, rather than starch alone. The subsequent microwave treatment does not resolve that limitation.
+
+A more informative comparison would bake both versions in the same oven and mold, with the same whipping procedure, **to the same core temperature measured with a probe**, recording time and weight loss. Matching the final temperature does not make the thermal histories identical, but reduces one important difference.
+
+For now, these results support the practical choice to keep the starch, without establishing how much of the improvement it caused.
 
 ## What does starch actually do?
 
@@ -271,9 +285,13 @@ The current configuration is:
 
 With softer peaks, approximately 20 minutes were sufficient. The new, more voluminous structure required a longer bake.
 
-In the latest test, the core temperature after 30 minutes was approximately 89 °C.
+In the latest test, the core temperature after 30 minutes was approximately 89 °C. This is an observation, not yet a validated endpoint for this recipe.
 
-Baking time still needs to be adjusted to the volume of the batter, the dimensions of the mold and the characteristics of the oven.
+The remaining moisture in Test B could also reflect a need for longer baking. Core temperatures around 93–99 °C are commonly cited for cakes, but the endpoint depends on the formula and should be considered alongside the crumb, as [King Arthur Baking explains](https://www.kingarthurbaking.com/blog/2019/07/01/how-to-tell-when-cake-is-done). I therefore cannot conclude that 89 °C automatically means “undercooked,” or transfer a universal threshold to this protein-rich batter.
+
+**Next trial, not yet performed:** a conventional oven at 140 °C for longer, using approximately 94 °C at the core as an experimental target. The idea is to extend internal cooking at a lower oven temperature, checking whether surface browning decreases and the crumb improves after cooling. I will also check for increased rubberiness or dryness.
+
+Baking time still needs to be adjusted to the volume of the batter, the dimensions of the mold and the characteristics of the oven. The probe will help make the next trials comparable, alongside assessment of the final texture.
 
 ### 6. Let it settle
 
@@ -295,7 +313,11 @@ The conventional oven remains the best solution.
 
 I do not consider switching to a fan oven particularly promising, partly because the surface already tends to brown more than I would like.
 
-Maillard reactions between the amino groups of proteins and any reducing sugars present in the whey may contribute to this, alongside other thermal processes.
+Erythritol and maltitol are not reducing sugars and do not supply the carbonyl group required to initiate the Maillard reaction. Polyols' limited role in browning is also documented in [trials with maltitol](https://www.mdpi.com/2304-8158/10/11/2545).
+
+Any lactose present in the whey, particularly in concentrates, is a reducing sugar and can react with protein amino groups, including those of lysine: this combination has been studied in [whey–lactose systems](https://www.mdpi.com/2304-8158/11/7/897). Proteins alone are not sufficient to explain a Maillard reaction.
+
+The composition of the chips also matters, but not all their sugars are automatically reducing: sucrose, for example, is not, whereas its hydrolysis products can be. This mechanism has been studied in [cakes containing sugar and lemon juice](https://www.ijpab.com/form/2019%20Volume%207,%20issue%204/IJPAB-2019-7-4-255-260.pdf). Cocoa's color and other thermal processes further complicate the observation. Using polyols, then, does not make the batter sugar-free or identify the cause of browning on its own.
 
 Further increasing heat transfer to the surface could therefore worsen the problem.
 
@@ -312,11 +334,14 @@ One of the next trials will be a short drying stage in the switched-off oven, wi
 | Conventional oven, 150 °C | Best overall balance | Accepted |
 | Chips in the batter | Less noticeable chocolate | Replaced |
 | Chips on the surface | Better sensory result | Accepted |
-| Acidification with lemon juice | Helpful for foam preparation | Accepted |
+| Acidification with lemon juice | Expected stabilization; no lemon-free control yet | Accepted (theory) |
 | Stiff peaks | Better volume and softness | Accepted |
-| Removing starch | Wet, mushy interior | Rejected |
+| Removing starch | Wet, mushy interior; different final temperature | Rejected |
 | Stiff peaks + 10 g of starch | Soft, stable structure | Accepted |
 | Removing the chips | Markedly worse taste | Rejected |
+| With/without starch at the same core temperature | To be evaluated | Pending |
+| Oven at 140 °C until approximately 94 °C at the core | Hypothesis to test | Pending |
+| With/without lemon juice | To be evaluated | Pending |
 | Final drying in the switched-off oven | To be evaluated | Pending |
 | Concentrated food flavorings | To be evaluated | Pending |
 
@@ -378,13 +403,16 @@ Some are necessary overhead.
 
 The structure is now reasonably satisfactory. Some aspects remain to be explored:
 
+- comparing batches with and without starch at the same core temperature;
+- testing an oven temperature of 140 °C until approximately 94 °C at the core, assessing browning and texture after cooling;
+- comparing batches with and without lemon juice to isolate the contribution of acidification;
 - reducing internal moisture through a final drying stage;
 - possibly reducing the egg whites from 200 to 180 g;
 - varying the whey-to-egg-white ratio;
 - using concentrated food flavorings;
 - identifying the minimum amount of chocolate that is effective from a sensory perspective.
 
-I have no particular interest in removing the starch again.
+I have no particular interest in removing starch from the regular recipe again; repeating the comparison under more comparable conditions would help clarify its contribution.
 
 The next stage will mainly involve fine-tuning the process and flavor profile.
 
@@ -404,7 +432,7 @@ It is the one that gets close enough to that limit without reminding you, with e
 
 ---
 
-### Scientific references
+### Scientific and technical references
 
 - [Ingredient functionality in batter type cake making](https://www.sciencedirect.com/science/article/pii/S0924224413000083)
 - [Scientific gastronomy: on the mechanism of meringue stabilization](https://www.sciencedirect.com/science/article/pii/S0308814623017399)

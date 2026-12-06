@@ -42,9 +42,13 @@ Niente farina, niente olio, niente burro e, soprattutto, niente lievito.
 
 Il principale agente espandente è semplicemente l'aria.
 
+Il parente più vicino è l'**angel food cake**: albumi montati con zucchero, acidificazione e una piccola componente amidacea, senza lievito chimico. La gelatinizzazione dell'amido contribuisce, insieme alle proteine, a fissare la struttura espansa. È un riferimento utile anche nella [letteratura sulla reologia dell'angel food cake](https://www.sciencedirect.com/science/article/pii/S0023643809003132). Qui, però, whey e polioli sostituiscono buona parte degli ingredienti tradizionali e le gocce introducono grassi: il principio è simile, la formulazione no.
+
 ## L'albume come materiale strutturale
 
 L'albume è costituito per circa il 90% da acqua. La parte restante è rappresentata prevalentemente da proteine.
+
+Uso albumi pastorizzati: il trattamento termico può modificarne le proprietà schiumogene e rendere la montata più difficile rispetto agli albumi freschi. L'effetto dipende dal trattamento e dal prodotto, e può richiedere tempi di montata diversi, come mostrano [esperimenti sugli albumi pastorizzati](https://onlinelibrary.wiley.com/doi/full/10.1002/fsn3.911). Cambiando marca, quindi, non darei per scontato di ottenere lo stesso volume con le stesse impostazioni.
 
 Durante la montata, l'agitazione meccanica provoca il parziale dispiegamento delle proteine, che si dispongono all'interfaccia aria-acqua formando una pellicola attorno alle bolle.
 
@@ -78,6 +82,8 @@ Il risultato ricercato è una schiuma stabile, elastica e sufficientemente resis
 Il limone, quindi, non è un agente lievitante.
 
 È un modificatore delle proprietà della schiuma.
+
+In questa serie di prove, però, non ho fatto un confronto con e senza limone. La sua utilità nella mia formulazione rimane una scelta motivata dalla teoria, non un effetto isolato sperimentalmente.
 
 ## Stiff peaks: un errore che ha migliorato la ricetta
 
@@ -122,13 +128,15 @@ La struttura inizialmente sembrava persino migliore rispetto alla versione conte
 
 Il problema era l'interno: estremamente umido, quasi bagnato.
 
-La prima ipotesi è stata una cottura insufficiente. Per verificarla ho proseguito il riscaldamento in microonde, portando la temperatura al cuore a circa 90 °C.
+La prima ipotesi è stata una cottura insufficiente. Ho quindi tentato un riscaldamento aggiuntivo in microonde, portando la temperatura al cuore a circa 90 °C. Cambiare metodo di riscaldamento, però, non permette di verificare quell'ipotesi in modo controllato.
 
 Risultato:
 
 **collasso della struttura e interno ancora molliccio.**
 
 Il microonde introduce una variabile confondente, perché il suo meccanismo di riscaldamento è differente da quello del forno. Non posso quindi attribuire il collasso esclusivamente all'assenza dell'amido.
+
+Un'ipotesi è che il riscaldamento volumetrico, non necessariamente uniforme, abbia generato vapore troppo rapidamente per una matrice ancora poco resistente, rompendo le pareti delle bolle. L'aumento della pressione del vapore è discusso anche per le [torte cotte al microonde](https://www.sciencedirect.com/science/article/pii/S0023643810000083), ma qui il meccanismo del collasso non è stato misurato.
 
 Rimane però un dato interessante: anche raggiungendo una temperatura interna elevata, non ho ottenuto una mollica soddisfacente.
 
@@ -156,9 +164,15 @@ Il tortino si è comunque sgonfiato durante il raffreddamento: è normale. Perde
 | Consistenza | Molliccia | Soffice |
 | Stabilità finale | Insufficiente dopo il microonde | Mollica stabile anche a freddo, con normale calo di volume |
 
-Questi risultati non rappresentano un esperimento perfettamente controllato: volume, temperatura interna e trattamento termico finale non erano identici.
+**Il limite principale del confronto è che il Test A è arrivato a circa 80 °C, il Test B a circa 89 °C.** Non ho cambiato soltanto l'amido: i due tortini hanno anche raggiunto stati termici diversi.
 
-Sono però sufficienti per orientare la formulazione.
+L'ovalbumina costituisce circa metà delle proteine dell'albume. La sua denaturazione viene spesso collocata intorno a 80–84 °C, ma non è un interruttore: pH, composizione e velocità di riscaldamento spostano la transizione, e conta il tempo di permanenza. A 80 °C può già essere in corso; la sola lettura della sonda non dice quanto sia consolidata la rete. Lo mostrano studi sulle [proprietà termiche dell'ovalbumina](https://www.mdpi.com/2310-2861/11/6/470) e sulla sua [cinetica di denaturazione](https://pmc.ncbi.nlm.nih.gov/articles/PMC2366979/).
+
+Nel Test A la rete potrebbe quindi essere stata meno consolidata: parte della differenza con il Test B può dipendere dai 9 °C in più, non solo dall'amido. Il successivo passaggio al microonde non elimina questo limite.
+
+Il confronto più informativo sarebbe cuocere entrambe le versioni nello stesso forno e stampo, con la stessa montata, **fino alla stessa temperatura al cuore misurata con la sonda**, registrando tempi e perdita di peso. La temperatura finale uguale non rende identiche le storie termiche, ma riduce una differenza importante.
+
+Per ora questi risultati orientano la scelta pratica di tenere l'amido, senza dimostrare quanto del miglioramento dipenda da esso.
 
 ## Cosa fa realmente l'amido?
 
@@ -271,9 +285,13 @@ La configurazione attuale è:
 
 Con una montata meno ferma erano sufficienti circa 20 minuti. La nuova struttura, più voluminosa, ha richiesto una cottura più lunga.
 
-Nell'ultimo test la temperatura al cuore dopo 30 minuti era di circa 89 °C.
+Nell'ultimo test la temperatura al cuore dopo 30 minuti era di circa 89 °C. È il dato osservato, non ancora un criterio di fine cottura validato per questa ricetta.
 
-Il tempo di cottura va comunque adattato al volume dell'impasto, alle dimensioni dello stampo e alle caratteristiche del forno.
+L'umidità residua del Test B potrebbe dipendere anche da una cottura da prolungare. Per molte torte si indicano temperature al cuore nell'ordine di 93–99 °C, ma la soglia dipende dalla formula e va affiancata alla valutazione della mollica, come spiega [King Arthur Baking](https://www.kingarthurbaking.com/blog/2019/07/01/how-to-tell-when-cake-is-done). Non posso quindi concludere che 89 °C significhino automaticamente «crudo», né trasferire una soglia universale a questo impasto ricco di proteine.
+
+**Prossima prova, ancora da fare:** forno statico a 140 °C per più tempo, usando circa 94 °C al cuore come obiettivo sperimentale. L'idea è prolungare la cottura interna con una temperatura esterna più bassa, verificando se la superficie scurisce meno e se la mollica migliora dopo il raffreddamento. Controllerò anche l'eventuale aumento di gommosità o secchezza.
+
+Il tempo di cottura va comunque adattato al volume dell'impasto, alle dimensioni dello stampo e alle caratteristiche del forno. La sonda servirà a rendere le prossime prove confrontabili, insieme al giudizio sulla consistenza finale.
 
 ### 6. Lasciare assestare
 
@@ -295,7 +313,11 @@ Il forno statico rimane la soluzione migliore.
 
 Non considero particolarmente promettente il passaggio al ventilato, anche perché la superficie tende già a imbrunire più di quanto vorrei.
 
-Le reazioni di Maillard tra gruppi amminici delle proteine e zuccheri riducenti eventualmente presenti nelle whey possono contribuire a questo fenomeno, insieme ad altri processi termici.
+Eritritolo e maltitolo non sono zuccheri riducenti e non forniscono il gruppo carbonilico necessario ad avviare la reazione di Maillard. Il ruolo limitato dei polioli nella doratura è documentato anche in [prove con maltitolo](https://www.mdpi.com/2304-8158/10/11/2545).
+
+Il lattosio eventualmente presente nelle whey, soprattutto se concentrate, è invece riducente e può reagire con i gruppi amminici delle proteine, fra cui quelli della lisina: è una combinazione studiata nei [sistemi whey–lattosio](https://www.mdpi.com/2304-8158/11/7/897). Le proteine da sole non bastano a spiegare una reazione di Maillard.
+
+Anche la composizione delle gocce conta, ma non tutti i loro zuccheri sono automaticamente riducenti: il saccarosio, per esempio, non lo è, mentre i prodotti della sua idrolisi possono esserlo. Questo meccanismo è stato studiato in [torte con zucchero e succo di limone](https://www.ijpab.com/form/2019%20Volume%207,%20issue%204/IJPAB-2019-7-4-255-260.pdf). Il colore del cacao e altri processi termici complicano ulteriormente l'osservazione. Usare polioli, insomma, non rende l'impasto privo di zuccheri né identifica da solo la causa della doratura.
 
 Aumentare ulteriormente il trasferimento di calore verso la superficie potrebbe quindi peggiorare il problema.
 
@@ -312,11 +334,14 @@ Una delle prossime prove sarà una breve fase di asciugatura a forno spento, con
 | Forno statico, 150 °C | Migliore equilibrio complessivo | Accepted |
 | Gocce nell'impasto | Minore percezione del cioccolato | Replaced |
 | Gocce in superficie | Migliore risultato sensoriale | Accepted |
-| Acidificazione con limone | Utile per la preparazione della schiuma | Accepted |
+| Acidificazione con limone | Stabilizzazione attesa; manca il confronto senza limone | Accepted (teorico) |
 | Montata a neve ferma | Migliore volume e sofficità | Accepted |
-| Eliminazione dell'amido | Interno bagnato e molliccio | Rejected |
+| Eliminazione dell'amido | Interno bagnato e molliccio; temperatura finale diversa | Rejected |
 | Neve ferma + 10 g di amido | Struttura soffice e stabile | Accepted |
 | Eliminazione delle gocce | Marcato peggioramento del gusto | Rejected |
+| Confronto con/senza amido alla stessa temperatura al cuore | Da valutare | Pending |
+| Forno a 140 °C fino a circa 94 °C al cuore | Ipotesi da provare | Pending |
+| Confronto con/senza limone | Da valutare | Pending |
 | Asciugatura finale a forno spento | Da valutare | Pending |
 | Aromi alimentari concentrati | Da valutare | Pending |
 
@@ -378,17 +403,20 @@ Alcune sono un overhead necessario.
 
 La struttura è ormai abbastanza soddisfacente. Restano alcuni aspetti da esplorare:
 
+- confronto con e senza amido alla stessa temperatura al cuore;
+- prova a 140 °C fino a circa 94 °C al cuore, valutando doratura e consistenza dopo il raffreddamento;
+- confronto con e senza limone per isolare il contributo dell'acidificazione;
 - riduzione dell'umidità interna attraverso una fase finale di asciugatura;
 - eventuale riduzione dell'albume da 200 a 180 g;
 - variazione del rapporto tra whey e albume;
 - utilizzo di aromi alimentari concentrati;
 - individuazione della quantità minima di cioccolato sensorialmente efficace.
 
-Non ho particolare interesse a eliminare nuovamente l'amido.
+Non ho particolare interesse a eliminare nuovamente l'amido dalla ricetta abituale; rifare il confronto in condizioni più comparabili servirebbe a capire meglio il suo contributo.
 
 La prossima fase sarà soprattutto un'ottimizzazione fine del processo e del profilo aromatico.
 
-## Conclusion
+## Conclusioni
 
 Questa ricetta è diventata un piccolo problema di ottimizzazione multivariabile.
 
@@ -404,7 +432,7 @@ La ricetta migliore non è quella con il rapporto proteine/calorie matematicamen
 
 ---
 
-### Scientific references
+### Riferimenti scientifici e tecnici
 
 - [Ingredient functionality in batter type cake making](https://www.sciencedirect.com/science/article/pii/S0924224413000083)
 - [Scientific gastronomy: on the mechanism of meringue stabilization](https://www.sciencedirect.com/science/article/pii/S0308814623017399)
