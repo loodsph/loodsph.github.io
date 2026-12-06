@@ -65,6 +65,9 @@ Commercial flours have physiological residual moisture (around 12-14%). In 100 g
 #tagliatella-sim * { box-sizing: border-box; margin: 0; padding: 0; }
 
 #tagliatella-sim {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
     background: var(--ts-bg);
     color: var(--ts-text);
     border-radius: 16px;
@@ -96,12 +99,12 @@ Commercial flours have physiological residual moisture (around 12-14%). In 100 g
 #tagliatella-sim .ts-body {
     padding: 24px;
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
-@media (max-width: 640px) {
-    #tagliatella-sim .ts-body { grid-template-columns: 1fr; }
-}
+#tagliatella-sim .ts-body > *,
+#tagliatella-sim .ts-panel { min-width: 0; }
+#tagliatella-sim canvas { display: block; max-width: 100%; }
 
 #tagliatella-sim .ts-controls {
     display: flex;
@@ -254,7 +257,7 @@ Commercial flours have physiological residual moisture (around 12-14%). In 100 g
 
 #tagliatella-sim .ts-metrics {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
 }
 #tagliatella-sim .ts-metric {
@@ -345,6 +348,28 @@ Commercial flours have physiological residual moisture (around 12-14%). In 100 g
     padding: 2px 6px;
     border-radius: 3px;
     border: 1px solid var(--ts-border);
+}
+
+/* Mobile overrides: kept last so they win over the base rules above */
+@media (max-width: 767px) {
+    #tagliatella-sim .ts-body { grid-template-columns: minmax(0, 1fr); padding: 14px; gap: 14px; }
+    #tagliatella-sim .ts-header { padding: 16px 14px 12px; }
+    #tagliatella-sim .ts-panel { padding: 14px; }
+    #tagliatella-sim .ts-metric { padding: 8px 4px; }
+    #tagliatella-sim .ts-metric-val { font-size: 17px; }
+}
+
+/* Keep labels and values legible on narrow phones instead of squeezing three cards. */
+@media (max-width: 360px) {
+    #tagliatella-sim .ts-metrics { grid-template-columns: minmax(0, 1fr); }
+    #tagliatella-sim .ts-metric {
+        display: flex;
+        align-items: baseline;
+        gap: 3px;
+        padding: 8px 10px;
+        text-align: left;
+    }
+    #tagliatella-sim .ts-metric-label { margin: 0 auto 0 0; }
 }
 </style>
 

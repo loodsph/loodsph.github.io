@@ -159,8 +159,38 @@ a:visited {
 // 6. Header - Minimal Swiss Style
 // =============================================================================
 
+.reading-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  z-index: 1000;
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--brand-color);
+    opacity: 0.2;
+  }
+
+  &__fill {
+    display: block;
+    position: relative;
+    height: 100%;
+    background-color: var(--brand-color);
+    transform-origin: left center;
+  }
+
+  &--article &__fill {
+    transform: scaleX(0);
+  }
+}
+
 .site-header {
-  border-top: 3px solid var(--brand-color);  // Più sottile, più elegante
+  border-top: 3px solid transparent; // Reserve the space occupied by the fixed reading bar.
   border-bottom: 1px solid var(--border-color);
   background-color: var(--bg-color);
 
@@ -621,6 +651,7 @@ pre {
 
   img {
     width: 100%;
+    box-sizing: border-box;
     background-color: #ffffff;
     padding: 1rem;
     border-radius: 0.75rem;
@@ -899,4 +930,14 @@ table {
       font-size: 0.85rem;
     }
   }
+}
+
+
+// Display math: long formulas scroll horizontally instead of widening the page on mobile
+// =============================================================================
+
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }

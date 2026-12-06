@@ -1,3 +1,12 @@
+<div class="reading-progress{% if page.layout == 'post' %} reading-progress--article{% endif %}"
+     {% if page.layout == 'post' %}
+     id="reading-progress" role="progressbar"
+     aria-label="{% if page.lang == 'en' %}Reading progress{% else %}Avanzamento della lettura{% endif %}"
+     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+     {% else %}aria-hidden="true"{% endif %}>
+  <span class="reading-progress__fill"></span>
+</div>
+
 <header class="site-header" role="banner">
 
   <div class="wrapper">
@@ -7,6 +16,9 @@
 
     {%- comment -%}Find translation URL for this page if it exists{%- endcomment -%}
     {%- assign page_translation_url = nil -%}
+    {%- if page.translation_url -%}
+      {%- assign page_translation_url = page.translation_url | relative_url -%}
+    {%- endif -%}
     {%- if page.ref -%}
       {%- for p in site.posts -%}
         {%- if p.ref == page.ref and p.url != page.url -%}

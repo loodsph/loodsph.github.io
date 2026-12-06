@@ -1,0 +1,57 @@
+/* Scoped to the shared calculator; colors follow the blog's current theme. */
+#protein-cake-lab-widget {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  color: var(--text-color);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  font-size: 15px;
+  line-height: 1.5;
+}
+#protein-cake-lab-widget *,
+#protein-cake-lab-widget *::before,
+#protein-cake-lab-widget *::after { box-sizing: border-box; }
+#protein-cake-lab-widget [hidden] { display: none !important; }
+#protein-cake-lab-widget p { margin: 0 0 1rem; }
+#protein-cake-lab-widget .pc-intro { color: var(--text-muted); }
+#protein-cake-lab-widget .pc-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+#protein-cake-lab-widget .pc-panel { min-width: 0; padding: 1rem; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 10px; }
+#protein-cake-lab-widget h3 { margin: 0 0 1rem; font-size: 1.1rem; }
+#protein-cake-lab-widget h4 { margin: 1.25rem 0 .75rem; font-size: .95rem; }
+#protein-cake-lab-widget .pc-ingredient { display: grid; grid-template-columns: minmax(0, 1fr) 78px; gap: .75rem; align-items: center; margin: .85rem 0; }
+#protein-cake-lab-widget label { display: block; font-weight: 600; }
+#protein-cake-lab-widget .pc-cooked-label { margin: 1.25rem 0 .5rem; }
+#protein-cake-lab-widget input { font: inherit; }
+#protein-cake-lab-widget input[type="range"] { width: 100%; margin: .5rem 0; accent-color: var(--brand-color); }
+#protein-cake-lab-widget input[type="number"] { width: 100%; min-width: 0; padding: .5rem; color: var(--text-color); background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 6px; }
+#protein-cake-lab-widget input:focus-visible,
+#protein-cake-lab-widget button:focus-visible,
+#protein-cake-lab-widget summary:focus-visible,
+#protein-cake-lab-widget .pc-scroll:focus-visible { outline: 2px solid var(--brand-color); outline-offset: 3px; }
+#protein-cake-lab-widget .pc-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+#protein-cake-lab-widget .pc-stat { min-width: 0; padding: .65rem; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; font-size: .8rem; }
+#protein-cake-lab-widget .pc-stat strong { display: block; margin-top: .25rem; font-size: 1.25rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#protein-cake-lab-widget .pc-small { margin-top: .65rem; font-size: .8rem; color: var(--text-muted); }
+#protein-cake-lab-widget .pc-bar { height: 7px; background: var(--border-color); border-radius: 6px; overflow: hidden; }
+#protein-cake-lab-widget .pc-bar i { display: block; height: 100%; background: var(--brand-color); }
+#protein-cake-lab-widget .pc-barrow { margin: .65rem 0; }
+#protein-cake-lab-widget .pc-barrow span { display: flex; justify-content: space-between; gap: .5rem; margin-bottom: .2rem; font-size: .8rem; }
+#protein-cake-lab-widget .pc-barrow b { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+#protein-cake-lab-widget .pc-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+#protein-cake-lab-widget button { padding: .5rem .65rem; border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-color); background: var(--card-bg); font: inherit; font-size: .8rem; cursor: pointer; }
+#protein-cake-lab-widget button:hover { border-color: var(--brand-color); }
+#protein-cake-lab-widget .pc-editor { margin: 1rem 0 0; padding: 1rem; box-shadow: none; background: var(--bg-color); }
+#protein-cake-lab-widget summary { cursor: pointer; font-weight: 600; }
+#protein-cake-lab-widget .pc-scroll { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
+#protein-cake-lab-widget table { display: table; width: 100%; min-width: 650px; max-width: none; margin: 0; border-collapse: collapse; font-size: .8rem; }
+#protein-cake-lab-widget th,
+#protein-cake-lab-widget td { padding: .5rem; text-align: left; }
+#protein-cake-lab-widget tbody th { min-width: 145px; font-weight: 500; }
+#protein-cake-lab-widget td input { min-width: 70px; }
+@media (max-width: 680px) {
+  #protein-cake-lab-widget { padding: .75rem; }
+  #protein-cake-lab-widget .pc-layout { grid-template-columns: minmax(0, 1fr); }
+  #protein-cake-lab-widget .pc-panel { padding: .75rem; }
+}

@@ -3,6 +3,12 @@
    Used by interactive post widgets (charts, simulations, etc.)
    ========================================================================== */
 
+/* === Base (Tailwind preflight equivalent) ===
+   Widgets were written for Tailwind, which sets border-box globally.
+   Without it, w-full + padding overflows the wrapper and gets clipped. */
+.not-prose, .not-prose *, .not-prose *::before, .not-prose *::after { box-sizing: border-box; }
+.not-prose canvas, .not-prose img, .not-prose svg { max-width: 100%; }
+
 /* === Display & Position === */
 .block { display: block; }
 .flex { display: flex; }

@@ -1,0 +1,49 @@
+{% assign cake_lang = page.lang | default: 'it' %}
+<link rel="stylesheet" href="{{ '/assets/css/protein-cake-lab.css' | relative_url }}">
+<section id="protein-cake-lab-widget" data-lang="{{ cake_lang }}" aria-label="Protein Cake Lab">
+  <div class="pc-intro">
+    <p>{% if cake_lang == 'en' %}Change the recipe and the nutritional values per 100 g of each ingredient. Results update in real time.{% else %}Modifica la ricetta e i valori per 100 g degli ingredienti. I risultati si aggiornano in tempo reale.{% endif %}</p>
+  </div>
+  <noscript><p>{% if cake_lang == 'en' %}Enable JavaScript to use the calculator. The reference recipe and nutritional values are available in the article.{% else %}Attiva JavaScript per utilizzare il calcolatore. La ricetta di riferimento e i valori nutrizionali sono disponibili nell'articolo.{% endif %}</p></noscript>
+  <div class="pc-layout" hidden>
+    <section class="pc-panel">
+      <h3>{% if cake_lang == 'en' %}Ingredients{% else %}Ingredienti{% endif %}</h3>
+      <div id="pc-ingredients"></div>
+      <div class="pc-actions">
+        <button id="pc-reset" type="button">{% if cake_lang == 'en' %}Reference recipe{% else %}Ricetta di riferimento{% endif %}</button>
+        <button id="pc-no-starch" type="button">{% if cake_lang == 'en' %}No starch{% else %}Senza amido{% endif %}</button>
+        <button id="pc-no-chips" type="button">{% if cake_lang == 'en' %}No chips{% else %}Senza gocce{% endif %}</button>
+      </div>
+      <label class="pc-cooked-label" for="pc-cooked">{% if cake_lang == 'en' %}Actual baked cake weight (optional){% else %}Peso effettivo del tortino cotto (facoltativo){% endif %}</label>
+      <input id="pc-cooked" type="number" min="1" step="1" placeholder="{% if cake_lang == 'en' %}Grams after baking{% else %}Grammi dopo la cottura{% endif %}" aria-describedby="pc-weight-note">
+      <p class="pc-small" id="pc-weight-note">{% if cake_lang == 'en' %}If left blank, values per 100 g refer to the ingredients before baking.{% else %}Se non inserito, i valori per 100 g si riferiscono agli ingredienti prima della cottura.{% endif %}</p>
+    </section>
+    <section class="pc-panel">
+      <h3>{% if cake_lang == 'en' %}Results{% else %}Risultati{% endif %}</h3>
+      <div id="pc-metrics" class="pc-metrics" aria-live="polite" aria-atomic="true"></div>
+      <h4>{% if cake_lang == 'en' %}Macros and polyols (g){% else %}Macro e polioli (g){% endif %}</h4>
+      <div id="pc-macros"></div>
+      <h4>{% if cake_lang == 'en' %}Calories per ingredient{% else %}Calorie per ingrediente{% endif %}</h4>
+      <div id="pc-energy"></div>
+    </section>
+  </div>
+  <details class="pc-editor" hidden>
+    <summary>{% if cake_lang == 'en' %}Nutritional values — editable{% else %}Valori nutrizionali utilizzati — modificabili{% endif %}</summary>
+    <p class="pc-small">{% if cake_lang == 'en' %}Per 100 g. Enter carbohydrates excluding polyols: if the label includes them in the total, subtract them first. Calories are taken directly from the label. Initial values are estimates or reference data from the packages.{% else %}Per 100 g. Inserire i carboidrati al netto dei polioli: se l'etichetta li include nel totale, sottrarli prima. Le kcal sono prese direttamente dall'etichetta. I valori iniziali sono stime o dati di riferimento delle confezioni.{% endif %}</p>
+    <div class="pc-scroll" role="region" tabindex="0" aria-label="{% if cake_lang == 'en' %}Editable nutritional values per 100 g{% else %}Valori nutrizionali modificabili per 100 g{% endif %}">
+      <table>
+        <thead><tr>
+          <th scope="col">{% if cake_lang == 'en' %}Ingredient{% else %}Ingrediente{% endif %}</th>
+          <th scope="col">kcal</th>
+          <th scope="col">{% if cake_lang == 'en' %}Protein{% else %}Proteine{% endif %}</th>
+          <th scope="col">{% if cake_lang == 'en' %}Non-polyol carbs{% else %}Carb. non polioli{% endif %}</th>
+          <th scope="col">{% if cake_lang == 'en' %}Polyols{% else %}Polioli{% endif %}</th>
+          <th scope="col">{% if cake_lang == 'en' %}Fat{% else %}Grassi{% endif %}</th>
+        </tr></thead>
+        <tbody id="pc-nutrition"></tbody>
+      </table>
+    </div>
+    <button id="pc-reset-nutrition" type="button">{% if cake_lang == 'en' %}Reset nutritional values{% else %}Ripristina valori nutrizionali{% endif %}</button>
+  </details>
+</section>
+<script src="{{ '/assets/js/protein-cake-lab.js' | relative_url }}" defer></script>
