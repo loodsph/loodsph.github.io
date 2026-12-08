@@ -118,9 +118,8 @@ Ho quindi eliminato completamente l'amido.
 ### Test A — 0 g di amido
 
 - Albumi montati a neve ferma.
-- Forno statico a 150 °C.
-- Tempo di cottura: 30 minuti.
-- Temperatura al cuore: circa 80 °C.
+- Prima fase di cottura: 30 minuti in forno statico a 150 °C.
+- Temperatura al cuore dopo questa fase: circa 80 °C.
 
 L'espansione in forno è stata notevole.
 
@@ -128,7 +127,9 @@ La struttura inizialmente sembrava persino migliore rispetto alla versione conte
 
 Il problema era l'interno: estremamente umido, quasi bagnato.
 
-La prima ipotesi è stata una cottura insufficiente. Ho quindi tentato un riscaldamento aggiuntivo in microonde, portando la temperatura al cuore a circa 90 °C. Cambiare metodo di riscaldamento, però, non permette di verificare quell'ipotesi in modo controllato.
+La prima ipotesi è stata una cottura insufficiente. Ho provato a proseguire la cottura aumentando la temperatura del forno, ma la temperatura al cuore restava intorno a 80 °C: l'esterno si è seccato e bruciato, mentre l'interno è rimasto bagnato. **Gli 80 °C non erano quindi un punto di arresto scelto: non sono riuscito a raggiungere in forno gli 89 °C del Test B senza deteriorare l'esterno.**
+
+Solo dopo questo tentativo sono passato al microonde, portando la temperatura al cuore a circa 90 °C. Cambiare metodo di riscaldamento, però, non permette di verificare l'ipotesi della cottura insufficiente in modo controllato.
 
 Risultato:
 
@@ -164,7 +165,7 @@ Il tortino si è comunque sgonfiato durante il raffreddamento: è normale. Perde
 | Consistenza | Molliccia | Soffice |
 | Stabilità finale | Insufficiente dopo il microonde | Mollica stabile anche a freddo, con normale calo di volume |
 
-**Il limite principale del confronto è che il Test A è arrivato a circa 80 °C, il Test B a circa 89 °C.** Non ho cambiato soltanto l'amido: i due tortini hanno anche raggiunto stati termici diversi.
+**Il limite principale del confronto è che in forno il Test A è rimasto a circa 80 °C, mentre il Test B è arrivato a circa 89 °C.** Il tentativo di far salire la temperatura del primo ha deteriorato l'esterno senza raggiungere lo stesso valore al cuore. Questa difficoltà è parte del risultato osservato, ma lascia i due tortini con storie termiche diverse e limita il confronto sull'effetto dell'amido.
 
 L'ovalbumina costituisce circa metà delle proteine dell'albume. La sua denaturazione viene spesso collocata intorno a 80–84 °C, ma non è un interruttore: pH, composizione e velocità di riscaldamento spostano la transizione, e conta il tempo di permanenza. A 80 °C può già essere in corso; la sola lettura della sonda non dice quanto sia consolidata la rete. Lo mostrano studi sulle [proprietà termiche dell'ovalbumina](https://www.mdpi.com/2310-2861/11/6/470) e sulla sua [cinetica di denaturazione](https://pmc.ncbi.nlm.nih.gov/articles/PMC2366979/).
 

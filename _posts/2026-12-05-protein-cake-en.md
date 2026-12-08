@@ -118,9 +118,8 @@ So I removed the starch entirely.
 ### Test A — 0 g of starch
 
 - Egg whites whipped to stiff peaks.
-- Conventional oven at 150 °C.
-- Baking time: 30 minutes.
-- Core temperature: approximately 80 °C.
+- Initial baking stage: 30 minutes in a conventional oven at 150 °C.
+- Core temperature after this stage: approximately 80 °C.
 
 The expansion in the oven was remarkable.
 
@@ -128,7 +127,9 @@ Initially, the structure even looked better than the version containing starch.
 
 The problem was the inside: extremely moist, almost wet.
 
-My first hypothesis was insufficient baking. I then attempted additional heating in the microwave, bringing the core temperature to approximately 90 °C. Changing the heating method, however, does not provide a controlled test of that hypothesis.
+My first hypothesis was insufficient baking. I tried continuing the bake at a higher oven temperature, but the core stayed around 80 °C: the outside dried out and burned while the inside remained wet. **The 80 °C reading was therefore not a chosen stopping point: I could not reach Test B's 89 °C in the oven without damaging the outside.**
+
+Only after that attempt did I switch to the microwave, bringing the core temperature to approximately 90 °C. Changing the heating method, however, does not provide a controlled test of the insufficient-baking hypothesis.
 
 The result:
 
@@ -164,7 +165,7 @@ The cake still deflated as it cooled: that is normal. Losing some of the volume 
 | Texture | Mushy | Soft |
 | Final stability | Insufficient after microwaving | Stable crumb even when cool, with normal loss of volume |
 
-**The main limitation is that Test A reached approximately 80 °C, whereas Test B reached approximately 89 °C.** Starch was not the only difference: the two cakes also reached different thermal states.
+**The main limitation is that Test A stayed at approximately 80 °C in the oven, whereas Test B reached approximately 89 °C.** Trying to raise the first cake's temperature damaged the outside without reaching the same core temperature. This difficulty is part of the observed result, but it leaves the two cakes with different thermal histories and limits the comparison of starch's effect.
 
 Ovalbumin accounts for roughly half of egg-white protein. Its denaturation is often placed around 80–84 °C, but this is not an on/off switch: pH, composition and heating rate shift the transition, and holding time matters. At 80 °C, denaturation may already be underway; a single probe reading cannot establish how fully the network has set. Studies of [ovalbumin's thermal properties](https://www.mdpi.com/2310-2861/11/6/470) and [denaturation kinetics](https://pmc.ncbi.nlm.nih.gov/articles/PMC2366979/) illustrate this.
 
