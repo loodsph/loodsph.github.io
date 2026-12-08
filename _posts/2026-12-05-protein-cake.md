@@ -400,23 +400,6 @@ Non tutte le calorie che non provengono dalle proteine sono calorie sprecate.
 
 Alcune sono un overhead necessario.
 
-## What's next?
-
-La struttura è ormai abbastanza soddisfacente. Restano alcuni aspetti da esplorare:
-
-- confronto con e senza amido alla stessa temperatura al cuore;
-- prova a 140 °C fino a circa 94 °C al cuore, valutando doratura e consistenza dopo il raffreddamento;
-- confronto con e senza limone per isolare il contributo dell'acidificazione;
-- riduzione dell'umidità interna attraverso una fase finale di asciugatura;
-- eventuale riduzione dell'albume da 200 a 180 g;
-- variazione del rapporto tra whey e albume;
-- utilizzo di aromi alimentari concentrati;
-- individuazione della quantità minima di cioccolato sensorialmente efficace.
-
-Non ho particolare interesse a eliminare nuovamente l'amido dalla ricetta abituale; rifare il confronto in condizioni più comparabili servirebbe a capire meglio il suo contributo.
-
-La prossima fase sarà soprattutto un'ottimizzazione fine del processo e del profilo aromatico.
-
 ## Conclusioni
 
 Questa ricetta è diventata un piccolo problema di ottimizzazione multivariabile.

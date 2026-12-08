@@ -400,23 +400,6 @@ Not all calories that do not come from protein are wasted calories.
 
 Some are necessary overhead.
 
-## What's next?
-
-The structure is now reasonably satisfactory. Some aspects remain to be explored:
-
-- comparing batches with and without starch at the same core temperature;
-- testing an oven temperature of 140 °C until approximately 94 °C at the core, assessing browning and texture after cooling;
-- comparing batches with and without lemon juice to isolate the contribution of acidification;
-- reducing internal moisture through a final drying stage;
-- possibly reducing the egg whites from 200 to 180 g;
-- varying the whey-to-egg-white ratio;
-- using concentrated food flavorings;
-- identifying the minimum amount of chocolate that is effective from a sensory perspective.
-
-I have no particular interest in removing starch from the regular recipe again; repeating the comparison under more comparable conditions would help clarify its contribution.
-
-The next stage will mainly involve fine-tuning the process and flavor profile.
-
 ## Conclusion
 
 This recipe has become a small multivariable optimization problem.
