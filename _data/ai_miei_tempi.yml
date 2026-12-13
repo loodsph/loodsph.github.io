@@ -1,0 +1,103 @@
+# I riferimenti rimandano al brano, le lamentele sono parafrasi.
+- name: [Omero, Homer]
+  era: [VIII sec. a.C., 8th c. BC]
+  work: "Odyssey II, 276–277"
+  url: https://classics.mit.edu/Homer/odyssey.2.ii.html
+  it: I figli sono generalmente peggiori dei padri.
+  en: Most sons turn out worse than their fathers.
+- name: [Esiodo, Hesiod]
+  era: [VII sec. a.C., 7th c. BC]
+  work: "Le opere e i giorni / Works and Days, 182–188"
+  url: https://topostext.org/work/5
+  it: Alla fine dell'età del ferro i figli insulteranno i genitori ormai vecchi.
+  en: At the end of the Iron Age, children will insult their ageing parents.
+- name: [Aristofane, Aristophanes]
+  era: [V sec. a.C., 5th c. BC]
+  work: "Clouds, 961–1023"
+  url: https://topostext.org/work/59
+  it: Con l'educazione di oggi i ragazzi crescono deboli e con la lingua lunga.
+  en: Modern education turns boys into weaklings with big mouths.
+- name: [Platone, Plato]
+  era: [IV sec. a.C., 4th c. BC]
+  work: "Republic VIII, 562e–563b"
+  url: https://topostext.org/work/768
+  it: Gli studenti ignorano i professori e i figli non rispettano i padri.
+  en: Pupils ignore their teachers and sons have no respect for their fathers.
+- name: [Isocrate, Isocrates]
+  era: [IV sec. a.C., 4th c. BC]
+  work: "Areopagiticus, 48–49"
+  url: https://topostext.org/work.php?work_id=80
+  it: I giovani passano le giornate nelle case da gioco e con le suonatrici di flauto.
+  en: Young men spend their days in gambling dens and in the company of flute girls.
+- name: [Sallustio, Sallust]
+  era: [I sec. a.C., 1st c. BC]
+  work: "De coniuratione Catilinae, 12–13"
+  url: https://www.thelatinlibrary.com/sall.1.html
+  it: I giovani sono avidi, superbi e amanti del lusso.
+  en: Young people are greedy, arrogant and fond of luxury.
+- name: [Orazio, Horace]
+  era: [I sec. a.C., 1st c. BC]
+  work: "Carmina III, 6, 46–48"
+  url: https://www.thelatinlibrary.com/horace/carm3.shtml
+  it: Ogni generazione produce una discendenza moralmente peggiore.
+  en: Each generation produces morally inferior offspring.
+- name: [Seneca il Vecchio, Seneca the Elder]
+  era: [I sec. d.C., 1st c. AD]
+  work: "Controversiae I, praef. 8–10"
+  url: https://www2.classics.unibo.it/Didattica/LatBC/SenContrPraef1%262.pdf
+  it: I giovani sono pigri, effeminati e pensano solo a cantare e ballare.
+  en: Young men are lazy, effeminate and think of nothing but singing and dancing.
+- name: [Quintiliano, Quintilian]
+  era: [I sec. d.C., 1st c. AD]
+  work: "Institutio oratoria I, 2, 6–8"
+  url: https://www.thelatinlibrary.com/quintilian/quintilian.institutio1.shtml
+  it: I genitori viziano eccessivamente i figli.
+  en: Parents spoil their children rotten.
+- name: [Plinio il Giovane, Pliny the Younger]
+  era: [II sec. d.C., 2nd c. AD]
+  work: "Epistulae VIII, 23, 3"
+  url: https://www.thelatinlibrary.com/pliny.ep8.html
+  it: I giovani credono di sapere tutto e non rispettano nessuno.
+  en: Young people think they know everything and respect no one.
+- name: [Orderico Vitale, Orderic Vitalis]
+  era: [XII sec., 12th c.]
+  work: "Historia ecclesiastica VIII, 10"
+  url: https://www.melocki.org.uk/ordericus/Book8.html
+  it: I giovani sono effeminati, portano i capelli lunghi e vestono in maniera ridicola.
+  en: Young men are effeminate, wear their hair long and dress absurdly.
+- name: [Giovanni di Salisbury, John of Salisbury]
+  era: [XII sec., 12th c.]
+  work: "Entheticus, 42–54"
+  url: https://medieval.ucdavis.edu/120B/Schools.html
+  it: I giovani intellettuali credono di poter fare a meno dei maestri.
+  en: Young scholars think they can do without teachers.
+- name: [Muro Kyūsō, Muro Kyūsō]
+  era: [XVIII sec., 18th c.]
+  work: "Shundai Zatsuwa, V"
+  url: https://www.intratext.com/IXT/ENG1283/_P6.HTM
+  it: I giovani samurai parlano di soldi, ballerine e prostitute.
+  en: Young samurai talk about money, dancing girls and prostitutes.
+- name: [Eliza Lynn Linton, Eliza Lynn Linton]
+  era: [1868, 1868]
+  work: "The Girl of the Period, Saturday Review"
+  url: https://people.clas.ufl.edu/snod/files/Linton.GirlOfThePeriod.042515.pdf
+  it: Le ragazze si truccano, si tingono i capelli e hanno perso il senso del pudore.
+  en: Girls wear make-up, dye their hair and have lost all sense of modesty.
+- name: [Gertrude Stein, Gertrude Stein]
+  era: [Anni ’20, 1920s]
+  work: "Ernest Hemingway, A Moveable Feast (1964)"
+  url: https://quoteinvestigator.com/2022/09/24/lost-generation/
+  it: Stando a Hemingway, i giovani non rispettano nulla e bevono troppo.
+  en: As Hemingway tells it, young people respect nothing and drink too much.
+- name: [Pier Paolo Pasolini, Pier Paolo Pasolini]
+  era: [1975, 1975]
+  work: "I giovani infelici, Lettere luterane"
+  url: https://www.davidelaurino.altervista.org/P.%20P.%20Pasolini%20-%20Lettere%20Luterane.pdf
+  it: I figli sono mostri. La colpa è dei padri, che hanno consegnato il mondo al consumismo.
+  en: The children are monsters. Blame the fathers, who handed the world over to consumerism.
+- name: [Allan Bloom, Allan Bloom]
+  era: [1987, 1987]
+  work: "The Closing of the American Mind, Music"
+  url: https://www.washingtonpost.com/archive/opinions/1987/06/07/is-rock-music-rotting-our-kids-minds/a9f3e90a-f31f-41b3-921e-0041e40fa9f2/
+  it: Gli studenti sono dipendenti dalla musica, in particolare dal rock.
+  en: Students are addicted to music, particularly rock.

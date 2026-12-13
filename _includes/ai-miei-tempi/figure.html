@@ -1,0 +1,38 @@
+{% assign amt_en = false %}{% if page.lang == 'en' %}{% assign amt_en = true %}{% endif %}
+<figure id="amt-{{ include.chart }}" class="amt" lang="{{ page.lang }}">
+  <div class="amt-heading">
+    <strong>{{ include.title }}</strong>
+    <span>{{ include.kind }}</span>
+  </div>
+  <div class="amt-body" hidden>
+    <div class="amt-controls"></div>
+    <div class="amt-plot"><canvas role="img" aria-label="{{ include.title | escape }}"></canvas></div>
+    <div class="amt-results" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div class="amt-fallback">
+    {% case include.chart %}
+    {% when 'birth' %}
+      {% if amt_en %}Mean ratings from 40 years before birth to 2021 were 5.05, 5.14, 5.13, 4.96 and 4.27.{% else %}Le medie, da quarant’anni prima della nascita al 2021, sono 5,05, 5,14, 5,13, 4,96 e 4,27.{% endif %}
+    {% when 'gss' %}
+      {% if amt_en %}In 1972, 749 of 1,589 respondents said people tried to help. In 2018, 717 of 1,553 did.{% else %}Nel 1972, 749 intervistati su 1.589 dicevano che la gente cercava di aiutare gli altri. Nel 2018, 717 su 1.553.{% endif %}
+    {% else %}
+      {% if amt_en %}The interactive simulation requires JavaScript and Chart.js.{% else %}La simulazione interattiva richiede JavaScript e Chart.js.{% endif %}
+    {% endcase %}
+  </div>
+  <figcaption>
+    {% case include.chart %}
+    {% when 'horace' %}
+      {% if amt_en %}We start with 100 Or in 800 BC. I made up both the unit and the decay rate.{% else %}Partiamo da 100 Or nell’800 a.C. Mi sono inventato sia l’unità di misura sia il tasso di decadimento.{% endif %}
+    {% when 'gss' %}
+      {% if amt_en %}
+        My calculations use data from the <a href="https://gss.norc.org/get-the-data/stata.html">US General Social Survey</a> (HELPFUL). The percentages are unweighted and cover one of the 107 questions in Study 4. To match the 41,009 valid responses in <a href="https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-023-06137-x/MediaObjects/41586_2023_6137_MOESM1_ESM.docx">Table S3, no. 55 (Word)</a>, I included 1989, omitted from the table’s list of survey years.
+      {% else %}
+        Mia elaborazione del <a href="https://gss.norc.org/get-the-data/stata.html">General Social Survey</a> (USA, HELPFUL). Percentuali non ponderate per uno dei 107 quesiti dello studio 4. Per ritrovare le 41.009 risposte valide della <a href="https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-023-06137-x/MediaObjects/41586_2023_6137_MOESM1_ESM.docx">tabella S3, n. 55 (Word)</a>, ho incluso il 1989, che manca nell’elenco degli anni della tabella.
+      {% endif %}
+    {% when 'memory' %}
+      {% if amt_en %}My own simulation, inspired by Mastroianni and Gilbert. I chose the parameters arbitrarily. The authors didn’t test this formula. The apparent decline is the difference between the remembered past and today, in percentage points.{% else %}Simulazione mia, ispirata a Mastroianni e Gilbert. I parametri sono arbitrari e gli autori non hanno verificato questa formula. Il declino apparente è la differenza, in punti percentuali, tra il passato ricordato e oggi.{% endif %}
+    {% when 'birth' %}
+      {% if amt_en %}The wider the shape at a given score, the more responses cluster around it. The small dots are spread out to make them easier to see. The large dots show the estimated means on a scale of 1 to 7, and the bars show the 95% confidence intervals. Adapted from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10284688/#Fig4">Mastroianni &amp; Gilbert (2023), Fig. 4</a> using their <a href="https://osf.io/t83zy/">data and code</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).{% else %}Più la sagoma è larga, più risposte si concentrano intorno a quel voto. I puntini sono sfalsati per leggibilità. I punti grandi e le barre indicano le medie stimate e gli intervalli di confidenza al 95% sulla scala da 1 a 7. Adattamento da <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10284688/#Fig4">Mastroianni e Gilbert (2023), fig. 4</a>, con i loro <a href="https://osf.io/t83zy/">dati e codice</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).{% endif %}
+    {% endcase %}
+  </figcaption>
+</figure>

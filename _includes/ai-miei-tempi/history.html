@@ -1,0 +1,22 @@
+{% assign column = 0 %}{% if page.lang == "en" %}{% assign column = 1 %}{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/ai-miei-tempi.css' | relative_url }}">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+<script defer src="{{ '/assets/js/ai-miei-tempi.js' | relative_url }}"></script>
+<table class="amt-history">
+  <thead>
+    {% if page.lang == 'en' %}
+    <tr><th scope="col">Who</th><th scope="col">When</th><th scope="col">The complaint (paraphrased)</th></tr>
+    {% else %}
+    <tr><th scope="col">Personaggio</th><th scope="col">Periodo</th><th scope="col">Motivo della lamentela (parafrasi)</th></tr>
+    {% endif %}
+  </thead>
+  <tbody>
+    {% for row in site.data.ai_miei_tempi %}
+    <tr>
+      <th scope="row"><a href="{{ row.url | escape }}" title="{{ row.work | escape }}">{{ row.name[column] }}</a></th>
+      <td>{{ row.era[column] }}</td>
+      <td>{{ row[page.lang] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
