@@ -999,7 +999,7 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     $('liver').setAttribute('fill',v.damage>1e-8?'#6D293A':'#362431');$('liver').setAttribute('stroke',v.damage>1e-8?'#FF4059':'#5D3442');
   }
   function animate(now) {
-    const factor=1-Math.exp(-Math.min(64,now-lastTime)/160);lastTime=now;let distance=0;
+    const factor=1-Math.exp(-Math.max(0,Math.min(64,now-lastTime))/160);lastTime=now;let distance=0;
     for(const k in visual){visual[k]+=(targetVisual[k]-visual[k])*factor;distance+=Math.abs(targetVisual[k]-visual[k]);}
     paintDiagram(visual);
     if(distance>.0001)frame=requestAnimationFrame(animate);else {visual={...targetVisual};paintDiagram(visual);frame=0;}

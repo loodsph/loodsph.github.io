@@ -25,9 +25,7 @@ So I wanted to run the numbers with official data in hand and built an interacti
 Below I've embedded the script I wrote.
 The chart shows the brutal difference between **Nominal Value** (what you read on the cheque) and **Real Value** (what actually matters, stripped of inflation).
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"
-        integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ"
-        crossorigin="anonymous"></script>
+{% include chartjs.html %}
 <link rel="stylesheet" href="/assets/css/widgets.css">
 
 <div id="chart-container-wrapper" class="not-prose my-8 bg-gray-900 text-gray-100 rounded-xl overflow-hidden shadow-2xl border border-gray-700 font-sans">

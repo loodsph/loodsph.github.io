@@ -1,0 +1,191 @@
+<div id="gold-chart-root" class="not-prose my-8" style="width:100%; min-height:480px; border-radius:14px; overflow:hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.5); background:#111827;"></div>
+
+<style>
+/* On small screens the label and the plot cannot fit side by side. */
+@media (max-width: 650px) {
+    #gold-chart-root .recharts-tooltip-wrapper {
+        transform: none !important;
+        top: 24px !important;
+        left: 0 !important;
+        width: 100%;
+        white-space: normal !important;
+    }
+    #gold-chart-root .gold-tooltip {
+        box-sizing: border-box;
+        min-width: 0 !important;
+        padding: 10px !important;
+        line-height: 1.35;
+        width: 100%;
+    }
+    #gold-chart-root .gold-value {
+        flex-direction: column;
+        align-items: flex-end !important;
+    }
+}
+</style>
+
+<script defer src="{{ '/assets/lib/react.production.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/lib/react-dom.production.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/lib/prop-types.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/lib/Recharts.js' | relative_url }}"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var e=React.createElement,us=React.useState,um=React.useMemo;
+    var RC=Recharts,LC=RC.LineChart,Ln=RC.Line,XA=RC.XAxis,YA=RC.YAxis,CG=RC.CartesianGrid,TT=RC.Tooltip,RSC=RC.ResponsiveContainer;
+
+    const en = '{{ page.lang }}' === 'en';
+    const locale = en ? 'en-US' : 'it-IT';
+    const years = {{ site.data.market_years | jsonify }};
+    const first = years[0], last = years[years.length - 1];
+    const fullRange = [first.year, last.year];
+    const SERIES = [
+        {key:"goldNom",label:en?"Nominal gold":"Oro nominale",color:"#FFD700",unit:"/oz"},
+        {key:"goldReal",label:en?"Real gold":"Oro reale",color:"#FFD700",dashed:true,unit:"/oz"},
+        {key:"silverNom",label:en?"Nominal silver":"Argento nominale",color:"#C0C0C0",unit:"/oz"},
+        {key:"silverReal",label:en?"Real silver":"Argento reale",color:"#C0C0C0",dashed:true,unit:"/oz"},
+        {key:"spTRNom",label:en?"Nominal S&P 500":"S&P 500 nominale",color:"#4ADE80",unit:""},
+        {key:"spTRReal",label:en?"Real S&P 500":"S&P 500 reale",color:"#4ADE80",dashed:true,unit:""},
+        {key:"cpiCum",label:en?"Cumulative Italian inflation":"Inflazione IT cumulata",color:"#3B82F6",unit:"%",axis:"right"}
+    ];
+    const DECADES = [{l:fullRange.join("–"), r:fullRange}];
+    for (let start=first.year; start<=last.year; start+=10) {
+        const end = Math.min(start+9, last.year);
+        DECADES.push({l:start+"–"+String(end).slice(-2),r:[start,end]});
+    }
+
+    function fmtEUR(value) {
+        const digits = value < 100 ? 2 : 0;
+        return value.toLocaleString(locale, {style:"currency",currency:"EUR",minimumFractionDigits:digits,maximumFractionDigits:digits});
+    }
+
+    function buildData() {
+        // USD 100 at the end of 1970. Only subsequent calendar returns compound.
+        let stocks = 100;
+        return years.map((row, i) => {
+            const eurosPerUSD = row.year < 1999 ? row.localPerUSD / 1936.27 : row.localPerUSD;
+            const purchasingPower = last.itCPI / row.itCPI;
+            if (i) stocks *= 1 + row.spTotalPct / 100;
+            const goldNom = row.goldUSD * eurosPerUSD;
+            const silverNom = row.silverUSD * eurosPerUSD;
+            const spTRNom = stocks * eurosPerUSD;
+            return {
+                year:row.year, goldNom, silverNom, spTRNom,
+                goldReal:goldNom * purchasingPower,
+                silverReal:silverNom * purchasingPower,
+                spTRReal:spTRNom * purchasingPower,
+                cpiCum:100 * (row.itCPI / first.itCPI - 1),
+                inflRate:i ? 100 * (row.itCPI / years[i-1].itCPI - 1) : null
+            };
+        });
+    }
+
+    var chip=function(a,c){return{padding:"6px 14px",borderRadius:20,cursor:"pointer",border:"none",fontSize:11,fontWeight:a?600:400,boxShadow:a?"0 0 0 1.5px "+c:"0 0 0 1.5px rgba(255,255,255,0.08)",background:a?c+"22":"rgba(255,255,255,0.03)",color:a?c:"#aab3c0",transition:"all 0.15s",whiteSpace:"nowrap",display:"inline-flex",alignItems:"center",gap:7}};
+    var lp=function(c,d){return{width:18,height:0,borderTop:d?"2.5px dashed "+c:"2.5px solid "+c,opacity:d?0.7:1}};
+    var pill=function(a,c){c=c||"#00E5FF";return{padding:"4px 12px",borderRadius:14,cursor:"pointer",border:"none",fontSize:11,fontWeight:a?600:400,background:a?c+"22":"rgba(255,255,255,0.04)",color:a?c:"#aab3c0",transition:"all 0.15s"}};
+
+    function MyTT(props){
+        if(!props.active||!props.payload||!props.payload.length)return null;
+        var d=props.payload[0]&&props.payload[0].payload;if(!d)return null;
+        var ak=props.activeKeys,sy=props.startYear,fd=props.firstData;
+        var rows=[];
+
+        SERIES.forEach(function(s){
+            if(!ak[s.key] || (s.key==="cpiCum" && props.logScale))return;var val=d[s.key];if(val===null)return;
+            var badge=null;
+            if(s.key!=="cpiCum"&&d.year>sy&&fd&&fd[s.key]){
+                var g=((val/fd[s.key]-1)*100);
+                badge=e("span",{style:{fontSize:10,padding:"2px 6px",borderRadius:4,marginLeft:8,background:g>=0?"rgba(74,222,128,0.15)":"rgba(239,68,68,0.15)",color:g>=0?"#4ADE80":"#EF4444"}},(g>=0?"+":"")+g.toFixed(0)+"% vs "+sy);
+            }
+            var fv=s.unit==="%"?"+"+Math.round(val).toLocaleString(locale):fmtEUR(val);
+            rows.push(e(React.Fragment,{key:s.key},
+                e("div",{style:{width:16,height:0,alignSelf:"center",borderTop:s.dashed?"2px dashed "+s.color:"2px solid "+s.color}}),
+                e("span",{style:{opacity:s.dashed?0.75:1,alignSelf:"center"}},s.label),
+                e("div",{className:"gold-value",style:{textAlign:"right",display:"flex",alignItems:"center",justifyContent:"flex-end"}},
+                e("span",{style:{fontWeight:500,color:s.key==="cpiCum"?"#3B82F6":"#e0e0e0"}},fv+s.unit),badge)
+            ));
+        });
+        if(!rows.length)return null;
+        return e("div",{className:"gold-tooltip",style:{background:"rgba(10,10,20,0.96)",border:"1px solid rgba(255,215,0,0.25)",borderRadius:10,padding:"12px 16px",fontFamily:"'IBM Plex Mono',monospace",fontSize:12,color:"#ccc",minWidth:240,boxShadow:"0 8px 32px rgba(0,0,0,0.6)",zIndex:100}},
+            e("div",{style:{fontWeight:700,fontSize:15,color:"#FFD700",marginBottom:8}},d.year),
+            e("div",{style:{display:"grid",gridTemplateColumns:"auto 1fr auto",gap:"6px 10px",alignItems:"center"}},rows),
+            d.inflRate == null ? null : e("div",{style:{marginTop:8,paddingTop:6,borderTop:"1px solid rgba(255,255,255,0.08)",color:"#aab3c0",fontSize:11}},(en?"Italian inflation: ":"Inflazione annua IT: ")+d.inflRate.toLocaleString(locale,{maximumFractionDigits:2})+"%")
+        );
+    }
+
+    function App(){
+        var data=um(buildData,[]);
+        var _r=us(fullRange),range=_r[0],setRange=_r[1];
+        var _l=us(false),logScale=_l[0],setLogScale=_l[1];
+        var _a=us({goldNom:true,goldReal:false,silverNom:false,silverReal:false,spTRNom:false,spTRReal:false,cpiCum:false}),ak=_a[0],setAk=_a[1];
+
+        var toggle=function(k){setAk(function(p){var n={};for(var x in p)n[x]=p[x];n[k]=!n[k];return n;});};
+        var filtered=um(function(){return data.filter(function(d){return d.year>=range[0]&&d.year<=range[1];});},[data,range]);
+        var anyActive=SERIES.some(s => ak[s.key] && !(logScale && s.key==="cpiCum"));
+        var inflInLog=logScale&&ak.cpiCum;
+        var showRight=ak.cpiCum&&!logScale;
+
+        var chartChildren = [];
+        chartChildren.push(e(CG,{strokeDasharray:"3 3",stroke:"rgba(255,255,255,0.04)"}));
+        chartChildren.push(e(XA,{dataKey:"year",tick:{fill:"#aab3c0",fontSize:11},tickLine:false,axisLine:false}));
+        chartChildren.push(e(YA,{yAxisId:"left",scale:logScale?"log":"auto",domain:logScale?["auto","auto"]:[0,"auto"],tick:{fill:"#aab3c0",fontSize:10},tickLine:false,axisLine:false,allowDataOverflow:true,tickFormatter:function(v){return logScale?v.toLocaleString(locale):v;}}));
+
+        if(showRight){
+            chartChildren.push(e(YA,{yAxisId:"right",orientation:"right",domain:[0,"auto"],tick:{fill:"#3B82F6",fontSize:10},tickLine:false,axisLine:false,allowDataOverflow:true,tickFormatter:function(v){return"+"+v+"%";}}));
+        }
+
+        chartChildren.push(e(TT,{content:function(p){ return e(MyTT, Object.assign({}, p, {activeKeys:ak, logScale:logScale, startYear:range[0], firstData:filtered[0]})); }, cursor:{stroke:"rgba(255,255,255,0.15)"},allowEscapeViewBox:{x:false,y:true}}));
+
+        SERIES.forEach(function(s){
+            if(!ak[s.key])return;
+            if(s.key==="cpiCum"&&logScale)return;
+            var axId=s.axis==="right"?(showRight?"right":null):"left";
+            if(axId===null)return;
+            chartChildren.push(e(Ln,{key:s.key,yAxisId:axId,type:"monotone",dataKey:s.key,name:s.label,stroke:s.color,strokeWidth:s.dashed?1.5:2,strokeDasharray:s.dashed?"6 3":undefined,opacity:s.dashed?0.6:1,dot:false,isAnimationActive:false,connectNulls:false}));
+        });
+
+        var lineChartElement = React.createElement.apply(null, [LC, {data:filtered,margin:{top:10,right:16,left:8,bottom:0}}].concat(chartChildren));
+
+        return e("div",{style:{fontFamily:"'IBM Plex Sans',system-ui,sans-serif",background:"transparent",color:"#e0e0e0",padding:"20px 16px"}},
+            e("div",{style:{textAlign:"center",marginBottom:20}},
+                e("h2",{style:{fontSize:22,fontWeight:800,margin:0,letterSpacing:"-0.5px",background:"linear-gradient(90deg,#FFD700,#C0C0C0,#4ADE80,#3B82F6)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}},en?"Gold · Silver · S&P 500 · Inflation":"Oro · Argento · S&P 500 · Inflazione"),
+                e("p",{style:{fontSize:11,color:"#9ca3af",marginTop:4,fontFamily:"'IBM Plex Mono',monospace"}},(en?"Italian CPI · ":"Prezzi al consumo in Italia · ")+range[0]+"–"+range[1]+" · EUR")
+            ),
+            e("div",{style:{display:"flex",gap:6,justifyContent:"center",flexWrap:"wrap",marginBottom:12}},
+                SERIES.map(function(s){return e("button",{key:s.key,type:"button","aria-pressed":ak[s.key],onClick:function(){toggle(s.key);},style:chip(ak[s.key],s.color)},e("span",{style:lp(s.color,s.dashed)}),s.label);})
+            ),
+            inflInLog?e("div",{style:{textAlign:"center",fontSize:11,color:"#3B82F6",marginBottom:8,fontFamily:"'IBM Plex Mono',monospace",opacity:0.8}},en?"Cumulative inflation starts at zero. Switch to linear scale to see it.":"L’inflazione cumulata parte da zero. Torna alla scala lineare per vederla."):null,
+            e("div",{style:{display:"flex",gap:4,justifyContent:"center",flexWrap:"wrap",marginBottom:14,alignItems:"center"}},
+                DECADES.map(function(d){var a=range[0]===d.r[0]&&range[1]===d.r[1];return e("button",{key:d.l,type:"button","aria-pressed":a,onClick:function(){setRange(d.r);},style:pill(a)},d.l);}),
+                e("span",{style:{width:12}}),
+                e("button",{type:"button","aria-pressed":logScale,onClick:function(){setLogScale(function(p){return!p;});},style:pill(logScale,"#4ADE80")},logScale?(en?"LOG SCALE":"SCALA LOG"):(en?"LINEAR SCALE":"SCALA LIN"))
+            ),
+            e("div",{style:{background:"rgba(255,255,255,0.02)",border:"1px solid rgba(255,255,255,0.05)",borderRadius:14,padding:"14px 4px 6px 0",marginBottom:18,position:"relative"}},
+                !anyActive?e("div",{style:{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",color:"#555",fontSize:14,fontFamily:"'IBM Plex Mono',monospace",zIndex:2}},en?"Select at least one series":"Seleziona almeno una serie"):null,
+                e(RSC,{width:"100%",height:480}, lineChartElement)
+            ),
+            e("div",{style:{background:"rgba(74,222,128,0.03)",border:"1px solid rgba(74,222,128,0.15)",borderRadius:12,padding:"16px 20px",marginBottom:14,fontSize:12,lineHeight:1.7,color:"#9ca3af"}},
+                e("div",{style:{fontWeight:700,color:"#4ADE80",marginBottom:6,fontSize:13}},en?"Reading the chart":"Guida alla lettura"),
+                e("p",{style:{marginBottom:8}},en
+                    ? "Solid lines show nominal euros. Dashed lines show purchasing power in 2025 euros. Metal prices are per troy ounce."
+                    : "Linee continue in euro nominali, tratteggiate in euro del 2025. I prezzi dei metalli sono per oncia troy."),
+                e("p",{style:{marginBottom:8}},en
+                    ? "The S&P 500 series starts with 100 US dollars at the end of 1970 and reinvests dividends. Compare percentage changes from the first year shown."
+                    : "La serie S&P 500 parte da 100 dollari a fine 1970 e reinveste i dividendi. Confronta le variazioni percentuali dal primo anno visualizzato."),
+                e("p",{style:{margin:0}},en
+                    ? "The blue line on the right axis shows cumulative inflation in Italy since 1970, even when you zoom in on one decade."
+                    : "La linea blu sull’asse destro indica l’inflazione italiana cumulata dal 1970, anche quando selezioni un solo decennio.")
+            )
+        );
+    }
+
+    var container = document.getElementById("gold-chart-root");
+    if (container) {
+        if (ReactDOM.createRoot) {
+            ReactDOM.createRoot(container).render(e(App));
+        } else {
+            ReactDOM.render(e(App), container);
+        }
+    }
+});
+</script>

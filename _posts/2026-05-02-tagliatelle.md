@@ -43,8 +43,7 @@ Le farine commerciali hanno un'umidità residua fisiologica (circa il 12-14%). S
 
 <!-- ==================== SIMULATORE REOLOGICO ==================== -->
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% include chartjs.html %}
 
 <style>
 #tagliatella-sim {

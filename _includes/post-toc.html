@@ -1,0 +1,32 @@
+{%- comment -%}
+  Kramdown puts the slug first on Markdown headings. Use that exact id, including
+  headings in summary elements. Skip widget titles and keep one main level.
+{%- endcomment -%}
+{%- assign h1_parts = content | split: '<h1 id="' -%}
+{%- if h1_parts.size > 3 -%}
+  {%- assign level = '1' -%}
+{%- elsif content contains '<h2 id="' -%}
+  {%- assign level = '2' -%}
+{%- else -%}
+  {%- assign level = '3' -%}
+{%- endif -%}
+
+{%- assign headings = content | split: '<h' -%}
+{%- assign section_count = 0 -%}
+{%- capture links -%}
+  {%- for heading in headings offset: 1 -%}
+    {%- assign tag = heading | split: ' id="' | first -%}
+    {%- if tag == level or tag == '1' -%}
+      {%- assign parts = heading | split: '"' -%}
+      {%- assign text = heading | split: '</h' | first | prepend: '<h' | strip_html | strip -%}
+      <li><a href="#{{ parts[1] }}">{{ text }}</a></li>
+      {%- assign section_count = section_count | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if section_count >= 3 -%}
+  <details class="post-toc" id="toc">
+    <summary id="toc-title">{% if page.lang == 'en' %}In this article{% else %}Indice dell’articolo{% endif %}</summary>
+    <nav aria-labelledby="toc-title"><ul role="list">{{ links }}</ul></nav>
+  </details>
+{%- endif -%}

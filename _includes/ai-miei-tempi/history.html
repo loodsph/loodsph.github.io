@@ -1,6 +1,6 @@
 {% assign column = 0 %}{% if page.lang == "en" %}{% assign column = 1 %}{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/ai-miei-tempi.css' | relative_url }}">
-<script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+{% include chartjs.html defer=true %}
 <script defer src="{{ '/assets/js/ai-miei-tempi.js' | relative_url }}"></script>
 <table class="amt-history">
   <thead>

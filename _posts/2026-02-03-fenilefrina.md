@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Farmaci e raffreddore
-seo_title: "Fenilefrina e Pseudoefedrina: i farmaci per il raffreddore che funzionano davvero"
+seo_title: "Fenilefrina orale e pseudoefedrina per il naso chiuso"
 date: 2026-02-03 10:00:00 +0100
 categories: [science, health]
 tags: [chemistry, medicine, phenylephrine, pseudoephedrine]
@@ -18,37 +18,35 @@ Anche una colonscopia con e senza anestesia dura uguale, ma credo che la seconda
 
 Quando si parla di farmaci per il raffreddore si parla di molecole che **alleviano i sintomi** nell’attesa che il raffreddore passi.
 
-Sono state sintetizzate varie molecole da prendere in compresse, attualmente ne usiamo sostanzialmente due: la *pseudoefedrina* e la *fenilefrina*.
+Se il problema è il naso chiuso, sulle scatole dei farmaci da prendere per bocca ricorrono due nomi, *pseudoefedrina* e *fenilefrina*.
 
-Andiamo alla ciccia: che la fenilefrina non funzioni come decongestionante nasale è un [dato abbastanza assodato](https://www.annallergy.org/article/S1081-1206(10)60240-2/abstract). Nel settembre 2023, un comitato consultivo della FDA ha votato [16 a 0](https://pharmacy.ufl.edu/2023/09/26/fda-panel-rules-popular-nasal-decongestant-is-ineffective/) per dichiarare la fenilefrina orale inefficace come decongestionante. Il motivo? Viene [quasi completamente degradata dagli enzimi intestinali](https://pharmacy.ufl.edu/2023/09/26/fda-panel-rules-popular-nasal-decongestant-is-ineffective/) prima di raggiungere il circolo sistemico. A novembre 2024, la FDA ha [proposto di rimuoverla dal mercato](https://www.cnn.com/2024/11/07/health/fda-decongestant-phenylephrine-effectiveness-concerns).
+Andiamo alla ciccia. Nel settembre 2023 un comitato consultivo della FDA ha concluso, con [16 voti a 0](https://pharmacy.ufl.edu/2023/09/26/fda-panel-rules-popular-nasal-decongestant-is-ineffective/), che i dati disponibili non dimostrano l’efficacia della **fenilefrina per via orale** alle dosi raccomandate per liberare il naso. Dopo il passaggio attraverso intestino e fegato, di principio attivo nel sangue ne arriva ben poco.
 
-Pare che il problema sia anche che il fegato la ["rompa"](https://pmc.ncbi.nlm.nih.gov/articles/PMC2000711/) prima che entri nel sangue (effetto di primo passaggio epatico).
+Nel novembre 2024 la [FDA ha proposto di eliminare la fenilefrina orale](https://www.fda.gov/news-events/press-announcements/fda-proposes-ending-use-oral-phenylephrine-otc-monograph-nasal-decongestant-active-ingredient-after) dalla monografia statunitense dei decongestionanti nasali da banco. La proposta riguarda solo la somministrazione per bocca. Per gli spray nasali il discorso è diverso.
 <!-- markdownlint-disable MD033 -->
 <figure>
     <img src="/assets/images/Phenylephrine.svg" alt="Struttura chimica della Fenilefrina">
     <figcaption>Fenilefrina</figcaption>
 </figure>
 <!-- markdownlint-enable MD033 -->
-Ma come si è arrivati alla fenilefrina? Partendo da un farmaco che invece funziona: la **pseudoefedrina**.
+E la **pseudoefedrina**? Può alleviare la congestione nasale, ma ha una storia piuttosto particolare.
 <!-- markdownlint-disable MD033 -->
 <figure>
     <img src="/assets/images/Pseudoephedrin.svg" alt="Struttura chimica della Pseudoefedrina">
     <figcaption>Pseudoefedrina</figcaption>
 </figure>
 <!-- markdownlint-enable MD033 -->
-Il problema è che questa è molto simile alla metamfetamina (basta togliere quell' -OH).
+La sua struttura chimica somiglia parecchio a quella della metamfetamina.
 <!-- markdownlint-disable MD033 -->
 <figure>
     <img src="/assets/images/Metamphetamine.svg" alt="Struttura chimica della Metamfetamina">
     <figcaption>Metamfetamina</figcaption>
 </figure>
 <!-- markdownlint-enable MD033 -->
-Esistono diverse vie sintetiche (eg. riduzione di Birch, Litio o Sodio in ammoniaca anidra...), alcune delle quali fattibili in un garage o in un camper (!) e i cartelli messicani [si sono messi di impegno](https://www.theatlantic.com/magazine/archive/2021/11/the-new-meth/620174/) per cercare di sfruttare la cosa. Gli USA hanno poi [fortemente regolamentato](https://www.aafp.org/pubs/afp/afp-community-blog/entry/FDA-advisory-panel-rules-that-oral-phenylephrine-is-ineffective.html) la vendita di pseudoefedrina e si è aperto il campo per un rimpiazzo.
+La pseudoefedrina può essere usata per produrre metamfetamina. Per questo gli Stati Uniti ne hanno [regolamentato la vendita](https://www.aafp.org/pubs/afp/afp-community-blog/entry/FDA-advisory-panel-rules-that-oral-phenylephrine-is-ineffective.html), lasciando campo libero alla fenilefrina orale.
 
-Da noi invece non c’è stata nessuna limitazione, ma evidentemente abbiamo comunque sentito il bisogno di importare il prodotto del malfunzionamento di un altro paese. Un po’ un leitmotiv.
+Anche in Italia si vendono [farmaci con fenilefrina orale](https://www.ilpost.it/2023/09/18/farmaci-decongestionanti-fenilefrina/). Avete presente il Tachifludec?
 
-Anche qui si vendono prodotti con fenilefrina orale — come il Tachifludec - credo il più pubblicizzato in Italia. Nel 2022 ne sono state vendute [circa 3,5-4 milioni di confezioni](https://www.ilpost.it/2023/09/18/farmaci-decongestionanti-fenilefrina/).
+La fenilefrina orale resta lì, a ricordarci quanto sia semplice rendere definitiva una soluzione temporanea sbagliata.
 
-La fenilefrina resta lì, a ricordarci quanto sia semplice rendere definitiva una soluzione temporanea sbagliata.
-
-p.s. la cosa si risolve semplicemente comprando farmaci con pseudoefedrina.
+P.S. «Allora basta passare alla pseudoefedrina?» Dipende da chi ha il naso chiuso. Come ricordano [l’AIFA](https://www.aifa.gov.it/-/nota-informativa-importante-sui-medicinali-contenenti-pseudoefedrina) e [l’EMA](https://www.ema.europa.eu/en/medicines/human/referrals/pseudoephedrine-containing-medicinal-products), la pseudoefedrina è controindicata, per esempio, in caso di ipertensione grave o non controllata o di malattia renale grave. Vale la pena leggere i principi attivi sulla scatola e verificare con il farmacista o il medico se il prodotto è adatto al proprio caso, soprattutto se si prendono altri farmaci.

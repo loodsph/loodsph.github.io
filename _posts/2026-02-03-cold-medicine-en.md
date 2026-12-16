@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Cold medicine
-seo_title: "Phenylephrine and Pseudoephedrine: cold medicines that actually work"
+seo_title: "Oral phenylephrine and pseudoephedrine for a stuffy nose"
 date: 2026-02-03 10:00:00 +0100
 categories: [science, health]
 tags: [chemistry, medicine, phenylephrine, pseudoephedrine]
@@ -18,37 +18,35 @@ A colonoscopy with and without anesthesia takes the same amount of time too, but
 
 When we talk about cold medicines, we're talking about molecules that **relieve symptoms** while waiting for the cold to pass.
 
-Various molecules have been synthesized to take as tablets, and we currently use essentially two: *pseudoephedrine* and *phenylephrine*.
+Two names keep turning up on boxes of oral cold remedies for a stuffy nose, *pseudoephedrine* and *phenylephrine*.
 
-Let's cut to the chase: that phenylephrine doesn't work as a nasal decongestant is [fairly well established](https://www.annallergy.org/article/S1081-1206(10)60240-2/abstract). In September 2023, an FDA advisory committee voted [16 to 0](https://pharmacy.ufl.edu/2023/09/26/fda-panel-rules-popular-nasal-decongestant-is-ineffective/) to declare oral phenylephrine ineffective as a decongestant. The reason? It gets [almost completely degraded by intestinal enzymes](https://pharmacy.ufl.edu/2023/09/26/fda-panel-rules-popular-nasal-decongestant-is-ineffective/) before reaching the systemic circulation. In November 2024, the FDA [proposed removing it from the market](https://www.cnn.com/2024/11/07/health/fda-decongestant-phenylephrine-effectiveness-concerns).
+Here’s the catch. In September 2023, an FDA advisory committee voted [16 to 0](https://pharmacy.ufl.edu/2023/09/26/fda-panel-rules-popular-nasal-decongestant-is-ineffective/) that the evidence didn’t support **oral phenylephrine** as a nasal decongestant at the recommended dose. Very little of the active drug reaches the bloodstream after it passes through the gut and liver.
 
-The liver also [extensively degrades it](https://pmc.ncbi.nlm.nih.gov/articles/PMC2000711/) before it enters the bloodstream (hepatic first-pass effect).
+In November 2024, the [FDA proposed removing oral phenylephrine](https://www.fda.gov/news-events/press-announcements/fda-proposes-ending-use-oral-phenylephrine-otc-monograph-nasal-decongestant-active-ingredient-after) from the US over-the-counter monograph for nasal decongestants. The proposal concerns the oral form only. Nasal sprays are a separate question.
 <!-- markdownlint-disable MD033 -->
 <figure>
     <img src="/assets/images/Phenylephrine.svg" alt="Chemical structure of Phenylephrine">
     <figcaption>Phenylephrine</figcaption>
 </figure>
 <!-- markdownlint-enable MD033 -->
-But how did we end up with phenylephrine? By starting from a drug that actually works: **pseudoephedrine**.
+What about **pseudoephedrine**? It can relieve nasal congestion, but it has quite a backstory.
 <!-- markdownlint-disable MD033 -->
 <figure>
     <img src="/assets/images/Pseudoephedrin.svg" alt="Chemical structure of Pseudoephedrine">
     <figcaption>Pseudoephedrine</figcaption>
 </figure>
 <!-- markdownlint-enable MD033 -->
-The problem is that this one is very similar to methamphetamine (just remove that –OH).
+It’s chemically very similar to methamphetamine.
 <!-- markdownlint-disable MD033 -->
 <figure>
     <img src="/assets/images/Metamphetamine.svg" alt="Chemical structure of Methamphetamine">
     <figcaption>Methamphetamine</figcaption>
 </figure>
 <!-- markdownlint-enable MD033 -->
-There are several synthetic routes (e.g. Birch reduction, lithium or sodium in anhydrous ammonia...), some of which are feasible in a garage or a camper (!), and Mexican cartels [have put in real effort](https://www.theatlantic.com/magazine/archive/2021/11/the-new-meth/620174/) to exploit this. The US then [heavily regulated](https://www.aafp.org/pubs/afp/afp-community-blog/entry/FDA-advisory-panel-rules-that-oral-phenylephrine-is-ineffective.html) pseudoephedrine sales and a gap opened up for a replacement.
+Because pseudoephedrine can be diverted to make methamphetamine, the US [restricted its sale](https://www.aafp.org/pubs/afp/afp-community-blog/entry/FDA-advisory-panel-rules-that-oral-phenylephrine-is-ineffective.html). That helped open the door to oral phenylephrine.
 
-Here in Italy there was no such restriction, but evidently we felt the need to import the product of another country's malfunction anyway. Something of a leitmotif.
+We have [cold remedies containing oral phenylephrine](https://www.ilpost.it/2023/09/18/farmaci-decongestionanti-fenilefrina/) here in Italy too. Ever heard of Tachifludec?
 
-Here too, products with oral phenylephrine are sold — like Tachifludec, probably the most advertised in Italy. In 2022 around [3.5–4 million packs](https://www.ilpost.it/2023/09/18/farmaci-decongestionanti-fenilefrina/) were sold.
+Oral phenylephrine is still around, a reminder of how easily a temporary fix becomes permanent.
 
-Phenylephrine remains on the market, a reminder of how easily a temporary fix becomes a permanent policy.
-
-p.s. the fix is simply to buy medicines containing pseudoephedrine.
+P.S. So why not just switch to pseudoephedrine? It isn’t suitable for everyone. The [European Medicines Agency](https://www.ema.europa.eu/en/medicines/human/referrals/pseudoephedrine-containing-medicinal-products) says people with severe or uncontrolled high blood pressure or severe kidney disease must not take it. Check the active ingredients on the box and ask a pharmacist or doctor whether the product is suitable for you, especially if you take other medicines.

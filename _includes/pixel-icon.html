@@ -1,0 +1,11 @@
+{%- assign icon_file = include.entry.pixel_icon | default: include.icon -%}
+{%- assign icon_path = '/assets/pixel_art/' | append: icon_file -%}
+{%- assign thumb_path = '/assets/pixel_art/thumbs/' | append: icon_file | replace: '.png', '.webp' -%}
+{%- assign thumb = site.static_files | where: 'path', thumb_path | first -%}
+<picture class="pixel-icon">
+  {%- if thumb -%}
+    <source type="image/webp" srcset="{{ thumb.path | relative_url }}">
+  {%- endif -%}
+  <img src="{{ icon_path | relative_url }}" alt="" width="64" height="64"
+       {% unless include.eager %}loading="lazy"{% endunless %} decoding="async">
+</picture>

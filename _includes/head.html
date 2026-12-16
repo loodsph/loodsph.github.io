@@ -1,11 +1,32 @@
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'self'">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);var l={% if page.lang %}'{{ page.lang }}'{% else %}localStorage.getItem('lang')||localStorage.getItem('blog_lang')||'it'{% endif %};document.documentElement.setAttribute('data-lang',l);localStorage.setItem('lang',l);})();</script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var lang = root.lang;
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme) root.setAttribute('data-theme', theme);
+        {% unless page.lang %}
+        if ((localStorage.getItem('lang') || localStorage.getItem('blog_lang')) === 'en') lang = 'en';
+        {% endunless %}
+        localStorage.setItem('lang', lang);
+      } catch (e) { /* Keep the page language when storage is disabled. */ }
+      root.lang = lang;
+      root.setAttribute('data-lang', lang);
+    })();
+  </script>
   {%- seo -%}
 
-  {%- if page.ref -%}
+  {%- if page.layout == 'archive' -%}
+    {%- assign archives = site.pages | where: 'layout', 'archive' -%}
+    {%- for archive in archives -%}
+  <link rel="alternate" hreflang="{{ archive.lang }}" href="{{ archive.url | absolute_url }}">
+    {%- endfor -%}
+  {%- elsif page.ref -%}
     {%- assign translations = site.posts | where: "ref", page.ref -%}
     {%- for p in translations -%}
   <link rel="alternate" hreflang="{{ p.lang | default: 'it' }}" href="{{ p.url | absolute_url }}">
@@ -26,15 +47,35 @@
   <meta name="twitter:card" content="summary_large_image">
   {%- endif -%}
 
+  <link rel="preload" href="{{ '/assets/fonts/fraunces-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/fonts/fonts.css' | relative_url }}">
   <link rel="stylesheet" href="{{ "/assets/main.css" | relative_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
   {%- feed_meta -%}
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} (Italiano)" href="{{ '/feed-it.xml' | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} (English)" href="{{ '/feed-en.xml' | relative_url }}">
 
-  <!-- MathJax for LaTeX rendering -->
+  {%- comment -%}Use mathjax: true for formulas added by a script.{%- endcomment -%}
+  {% assign needs_math = page.mathjax %}
+  {% assign prose = content | strip_html %}
+  {% if prose contains '\(' or prose contains '\[' or prose contains '\begin{' or content contains '<math' %}
+    {% assign needs_math = true %}
+  {% elsif prose contains '$' %}
+    {%- comment -%}Prices in separate paragraphs are not an inline formula.{%- endcomment -%}
+    {% assign paragraphs = content | split: '</p>' %}
+    {% for paragraph in paragraphs %}
+      {% assign parts = paragraph | strip_html | append: ' ' | split: '$' %}
+      {% if parts.size > 2 %}
+        {% assign needs_math = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if needs_math %}
   <script>
     window.MathJax = {
+      loader: { paths: { mathjax: {{ '/assets/lib/mathjax' | relative_url | jsonify }} } },
       tex: {
         inlineMath: [['$', '$'], ['\\(', '\\)']],
         displayMath: [['$$', '$$'], ['\\[', '\\]']],
@@ -42,7 +83,8 @@
       }
     };
   </script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+  <script src="{{ '/assets/lib/mathjax/tex-mml-chtml.js' | relative_url }}"
           integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei"
           crossorigin="anonymous" async></script>
+  {% endif %}
 </head>

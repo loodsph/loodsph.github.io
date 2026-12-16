@@ -1,0 +1,107 @@
+# Le tappe seguono l'ordine di lettura. Una traduzione mancante viene saltata.
+paths:
+  - id: kitchen
+    it: La scienza in cucina
+    en: Kitchen science
+    icon: gnocchi.png
+    steps:
+      - { ref: gnocchi, it: Gnocchi, en: Gnocchi }
+      - { ref: tagliatelle, it: Tagliatelle, en: Tagliatelle }
+      - { ref: protein-cake, it: Tortino proteico, en: Protein cake }
+  - id: choices
+    it: Quanto siamo padroni di noi stessi?
+    en: How much control do we really have?
+    icon: free_will.png
+    steps:
+      - { ref: bugs-bunny, it: Falsi ricordi, en: False memories }
+      - { ref: propranolol, it: Propranololo, en: Propranolol }
+      - { ref: ketamine, it: Ketamina, en: Ketamine }
+      - { ref: cytisine, it: Citisina, en: Cytisine }
+  - id: intuition
+    it: Le intuizioni ci fregano
+    en: When intuition trips us up
+    icon: tombola.png
+    steps:
+      - { ref: tombola, it: Tombola, en: Tombola }
+      - { ref: gold, it: Oro, en: Gold }
+      - { ref: real-estate, it: Immobiliare, en: Housing }
+      - { ref: panic-selling, it: Panic selling, en: Panic selling }
+      - { ref: ai-miei-tempi, it: Nostalgia, en: Nostalgia }
+  - id: complexity
+    it: Come emerge la complessità
+    en: How complexity emerges
+    icon: disegno_intelligente.png
+    steps:
+      - { ref: intelligent-design, it: Disegno intelligente, en: Intelligent design }
+      - { ref: fourth-wound, it: Reti neurali, en: Neural networks }
+
+# La chiave è il ref del pezzo letto, "to" è il ref della lettura consigliata.
+next:
+  manifesto:
+    to: tombola
+    it: Ho provato a dimostrare un’intuizione sulla tombola. Un milione di partite dopo, ho dovuto cambiare teoria.
+    en: I set out to prove a hunch about tombola. A million games later, I needed a new theory.
+  gnocchi:
+    to: tagliatelle
+    it: Con gli gnocchi mi fermo appena la farina viene assorbita. Perché con la sfoglia continuo a impastare?
+    en: With gnocchi I stop as soon as the flour disappears. Why do I keep kneading when I make pasta?
+  tagliatelle:
+    to: protein-cake
+    it: Tolgo dieci grammi di amido dal tortino. In forno cresce benissimo. Il problema arriva dopo.
+    en: I took ten grams of starch out of my cake. It rose beautifully in the oven. Then I took it out.
+  protein-cake:
+    to: gnocchi
+    it: Nel tortino ho provato a togliere l’amido. Con gli gnocchi mi interessa capire cosa gli succede durante la cottura.
+    en: I tried leaving starch out of my cake. With gnocchi, I wanted to know what happens to it as the potatoes cook.
+  bugs-bunny:
+    to: propranolol
+    it: Se un ricordo può cambiare, che cosa succede all’emozione che ci portiamo dietro?
+    en: If a memory can change, what happens to the feeling that comes with it?
+  propranolol:
+    to: ketamine
+    it: E se il problema fosse aver imparato fin troppo bene a stare male?
+    en: What if the trouble starts when we learn how to feel bad a little too well?
+  ketamine:
+    to: cytisine
+    it: Quanto spiega davvero la forza di volontà quando si prova a smettere di fumare?
+    en: How much does willpower really explain when you try to quit smoking?
+  cytisine:
+    to: cold-medicine
+    it: Restiamo al banco della farmacia. Che cosa c’è nella bustina che prendi per il naso chiuso?
+    en: Back at the pharmacy, what’s in that sachet you take for a stuffy nose?
+  cold-medicine:
+    to: propranolol
+    it: E che cosa c’entra un farmaco per il cuore con il ricordo di un viaggio in Giappone?
+    en: What does a heart medication have to do with the memory of a trip to Japan?
+  tombola:
+    to: gold
+    it: Alla tombola conto quanto mi resta dopo aver diviso il premio. Con l’oro, quanto mi resta dopo l’inflazione?
+    en: In tombola I count what’s left after splitting the prize. With gold, what’s left after inflation?
+  gold:
+    to: real-estate
+    it: Compro casa, la rivendo allo stesso prezzo dieci anni dopo. Ci ho perso?
+    en: I buy a house and sell it ten years later for the same price. Did I lose money?
+  real-estate:
+    to: panic-selling
+    it: Per vendere una casa ci vogliono mesi. E se potessi vendere tutto con un clic, nel giorno peggiore?
+    en: Selling a house can take months. What if you could sell everything in one click on the worst possible day?
+  panic-selling:
+    to: ai-miei-tempi
+    it: Col senno di poi è facile scegliere il giorno giusto. Ma quanto ci fidiamo di come ricordiamo il passato?
+    en: Hindsight makes it easy to pick the right day. How much can we trust our memory of the past?
+  ai-miei-tempi:
+    to: bugs-bunny
+    it: E se ricordassi benissimo un incontro mai avvenuto?
+    en: What if you could vividly remember meeting someone you’d never met?
+  intelligent-design:
+    to: fourth-wound
+    it: Bastano poche regole per far comparire una trama. E per imparare a risolvere un problema nuovo?
+    en: A few rules can produce a pattern. What does it take to learn to solve a new problem?
+  fourth-wound:
+    to: tombola
+    it: Per capire se avevo davvero trovato una regola, ho cambiato le regole della tombola.
+    en: To see if I’d really found a pattern, I changed the rules of tombola.
+  harness:
+    to: protein-cake
+    it: Dalla batteria all’albume. Anche in cucina ho finito per tenere un registro delle versioni.
+    en: From drum tracks to egg whites. I ended up keeping a version history in the kitchen too.

@@ -1,0 +1,24 @@
+{%- assign entry = include.entry -%}
+{%- assign minutes = entry.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+{%- assign month = entry.date | date: "%m" | minus: 1 -%}
+<li{% if include.archive_only %} class="home-older"{% endif %}>
+  <a class="post-link post-item-wrapper" href="{{ entry.url | relative_url }}">
+    {% if entry.pixel_icon %}{% include pixel-icon.html entry=entry %}{% endif %}
+    <div class="post-item-content">
+      <span class="post-meta">
+        <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">
+          {%- if entry.lang == 'it' -%}
+            {{ entry.date | date: "%-d" }} {{ months_it[month] }} {{ entry.date | date: "%Y" }}
+          {%- else -%}
+            {{ entry.date | date: "%b %-d, %Y" }}
+          {%- endif -%}
+        </time> &middot; {{ minutes }} min
+      </span>
+      <h3>{{ entry.display_title | default: entry.title | escape }}</h3>
+      {%- unless include.archive_only -%}
+        {%- assign teaser = site.data.home_teasers[entry.ref][entry.lang] | default: entry.description -%}
+        {%- if teaser %}<p class="post-excerpt">{{ teaser | escape }}</p>{% endif -%}
+      {%- endunless -%}
+    </div>
+  </a>
+</li>

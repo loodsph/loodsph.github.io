@@ -1,164 +1,64 @@
 ---
 layout: default
 ---
-
-<style>
-  /* Nasconde tutti i post di default per far gestire la prima visualizzazione al CSS.
-     La lingua attiva è nell'attributo data-lang, impostato dallo script inline in head.html. */
-  #post-list li { display: none; }
-
-  /* Mostra i primi 4 post italiani (Default fallback se JS è inattivo) */
-  html:not([data-lang="en"]) #post-list li[data-lang="it"][data-lang-index="1"],
-  html:not([data-lang="en"]) #post-list li[data-lang="it"][data-lang-index="2"],
-  html:not([data-lang="en"]) #post-list li[data-lang="it"][data-lang-index="3"],
-  html:not([data-lang="en"]) #post-list li[data-lang="it"][data-lang-index="4"] { display: block; }
-
-  /* Mostra i primi 4 post inglesi */
-  html[data-lang="en"] #post-list li[data-lang="en"][data-lang-index="1"],
-  html[data-lang="en"] #post-list li[data-lang="en"][data-lang-index="2"],
-  html[data-lang="en"] #post-list li[data-lang="en"][data-lang-index="3"],
-  html[data-lang="en"] #post-list li[data-lang="en"][data-lang-index="4"] { display: block; }
-
-  /* Mostra post aggiuntivi caricati con JS */
-  #post-list li.js-visible { display: block !important; }
-
-  /* Testo del bottone "Load More" gestito via CSS */
-  html:not([data-lang="en"]) .lm-it { display: inline; }
-  html:not([data-lang="en"]) .lm-en { display: none; }
-  html[data-lang="en"] .lm-en { display: inline; }
-  html[data-lang="en"] .lm-it { display: none; }
-
-  /* Subtitle language switching */
-  .subtitle-en { display: none; }
-  html[data-lang="en"] .subtitle-it { display: none; }
-  html[data-lang="en"] .subtitle-en { display: inline; }
-
-  .post-item-wrapper {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .pixel-icon-wrapper {
-    flex-shrink: 0;
-    border-radius: 0.75em;
-    width: 5.5em;
-    height: 5.5em;
-    min-width: 5.5em;
-    min-height: 5.5em;
-    object-fit: contain;
-    object-position: center;
-    background-color: #ffffff;
-  }
-  .post-item-content {
-    flex: 1;
-    min-width: 0;
-  }
-</style>
-
-<div class="site-hero-wrapper">
-  <div class="site-hero"></div>
-  <span class="site-hero-credit">Inspired by M.C. Escher</span>
-</div>
-
+{%- assign archives = site.pages | where: 'layout', 'archive' -%}
+{%- assign months_it = "gen feb mar apr mag giu lug ago set ott nov dic" | split: " " -%}
 <div class="home">
+  <header class="home-intro">
+    <figure>
+      <img class="site-hero" src="{{ '/assets/escher-684.webp' | relative_url }}"
+           width="684" height="431" alt="" fetchpriority="high">
+      <figcaption>
+        <span data-ui-lang="it"><span class="home-sr-only">Mani e scale impossibili. </span>Ispirato a M.C. Escher</span>
+        <span data-ui-lang="en"><span class="home-sr-only">Hands and impossible staircases. </span>Inspired by M.C. Escher</span>
+      </figcaption>
+    </figure>
+    <div class="home-copy">{{ content }}</div>
+  </header>
 
-  {{ content }}
-
-  {% if site.paginate %}
-    {% assign posts = paginator.posts %}
-  {% else %}
-    {% assign posts = site.posts %}
-  {% endif %}
-
-  {%- if posts.size > 0 -%}
-    <h2 class="post-list-heading" id="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
-    <ul class="post-list" id="post-list">
-      {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-      {%- assign it_count = 0 -%}
-      {%- assign en_count = 0 -%}
-      {%- for post in posts -%}
-      {%- assign p_lang = post.lang | default: 'it' -%}
-      {%- if p_lang == 'en' -%}{%- assign en_count = en_count | plus: 1 -%}{%- assign lang_idx = en_count -%}
-      {%- else -%}{%- assign it_count = it_count | plus: 1 -%}{%- assign lang_idx = it_count -%}{%- endif -%}
-      <li data-lang="{{ p_lang }}" data-lang-index="{{ lang_idx }}">
-        {%- assign words = post.content | strip_html | number_of_words -%}
-        {%- assign reading_time = words | divided_by: 200 -%}
-        {%- if reading_time == 0 %}{% assign reading_time = 1 %}{% endif -%}
-        <div class="post-item-wrapper">
-          {% if post.pixel_icon %}
-            {% assign icon_url = '/assets/pixel_art/' | append: post.pixel_icon | relative_url %}
-            <img class="pixel-icon-wrapper" src="{{ icon_url }}" alt="Icona" {% unless post.smooth_image %}style="image-rendering: pixelated;"{% endunless %}>
-          {% endif %}
-          <div class="post-item-content">
-            <span class="post-meta">{{ post.date | date: date_format }} &middot; {{ reading_time }} min</span>
-            <h3><a class="post-link" href="{{ post.url | relative_url }}">{{ post.display_title | default: post.title | escape }}</a></h3>
-            {%- if post.description -%}
-              <p class="post-excerpt">{{ post.description }}</p>
-            {%- endif -%}
-          </div>
-        </div>
-      </li>
-      {%- endfor -%}
-    </ul>
-
-    <div class="post-pagination" id="post-pagination" style="display:none">
-      <button id="load-more-posts" onclick="loadMorePosts()">
-        <span class="lm-it">Altri post</span>
-        <span class="lm-en">More posts</span>
-      </button>
+  <section class="home-feed" aria-labelledby="home-feed-title">
+    <h2 class="home-sr-only" id="home-feed-title">
+      <span data-ui-lang="it">Articoli</span><span data-ui-lang="en">Articles</span>
+    </h2>
+    <input class="home-sr-only" type="radio" name="home-view" id="home-latest" checked>
+    <input class="home-sr-only" type="radio" name="home-view" id="home-start">
+    <input class="home-sr-only" type="radio" name="home-view" id="home-archive">
+    <div class="home-tabs">
+      <label for="home-latest"><span data-ui-lang="it">Ultimi</span><span data-ui-lang="en">Latest</span></label>
+      <label for="home-start"><span data-ui-lang="it">Da dove iniziare</span><span data-ui-lang="en">Start here</span></label>
+      <label for="home-archive">
+        {%- for archive in archives -%}
+          {%- assign posts = site.posts | where: 'lang', archive.lang -%}
+          <span data-ui-lang="{{ archive.lang }}">{{ archive.title | escape }} ({{ posts.size }})</span>
+        {%- endfor -%}
+      </label>
     </div>
-  {%- endif -%}
+
+    {%- for archive in archives -%}
+      {%- assign posts = site.posts | where: 'lang', archive.lang -%}
+      <div class="home-results" data-ui-lang="{{ archive.lang }}" lang="{{ archive.lang }}">
+        <ul class="post-list home-by-date" role="list">
+          {%- for post in posts -%}
+            {%- if forloop.index > 4 -%}
+              {% include home-post.html entry=post archive_only=true %}
+            {%- else -%}
+              {% include home-post.html entry=post %}
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        <ul class="post-list home-picked" role="list">
+          {%- for ref in page.start_here -%}
+            {%- assign pick = posts | where: 'ref', ref | first -%}
+            {%- if pick %}{% include home-post.html entry=pick %}{% endif -%}
+          {%- endfor -%}
+        </ul>
+        <a class="archive-all" href="{{ archive.url | relative_url }}#posts">
+          {% if archive.lang == 'en' %}All articles{% else %}Tutti gli articoli{% endif %}
+        </a>
+        <a class="archive-jump home-paths" href="{{ archive.url | relative_url }}#paths">
+          {% if archive.lang == 'en' %}Reading paths{% else %}Percorsi di lettura{% endif %} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    {%- endfor -%}
+  </section>
 </div>
-
-<script>
-(function() {
-  var PAGE_SIZE = 4;
-  var currentLang = document.documentElement.getAttribute('data-lang') || 'it';
-  var postsShown = PAGE_SIZE; // CSS mostra i primi PAGE_SIZE inizialmente
-
-  function getVisibleItems() {
-    return Array.from(document.querySelectorAll('#post-list li[data-lang="' + currentLang + '"]'));
-  }
-
-  function filterPostsByLang(lang) {
-    currentLang = lang;
-    postsShown = PAGE_SIZE;
-
-    localStorage.setItem('lang', lang);
-    document.documentElement.setAttribute('data-lang', lang);
-
-    // Nascondi eventuali post in eccesso espansi precedentemente
-    document.querySelectorAll('#post-list li.js-visible').forEach(function(li) {
-      li.classList.remove('js-visible');
-    });
-
-    var items = getVisibleItems();
-    var btn = document.getElementById('load-more-posts');
-    var pag = document.getElementById('post-pagination');
-    
-    if (items.length > PAGE_SIZE) {
-      pag.style.display = '';
-      btn.style.display = '';
-    } else {
-      pag.style.display = 'none';
-    }
-  }
-
-  window.filterPostsByLang = filterPostsByLang;
-
-  window.loadMorePosts = function() {
-    var items = getVisibleItems();
-    var end = postsShown + PAGE_SIZE;
-    for (var i = postsShown; i < end && i < items.length; i++) {
-      items[i].classList.add('js-visible');
-    }
-    postsShown = end;
-    if (postsShown >= items.length) {
-      document.getElementById('load-more-posts').style.display = 'none';
-    }
-  };
-
-  // Initial render
-  filterPostsByLang(currentLang);
-})();
-</script>

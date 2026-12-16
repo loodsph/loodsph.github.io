@@ -48,6 +48,7 @@
           </svg>
         </button>
 
+        {% unless page.layout == 'post' and page_translation_url == nil %}
         <button class="lang-toggle"
                 aria-label="Switch language / Cambia lingua"
                 title="IT / EN"
@@ -57,7 +58,9 @@
           <span class="lang-en">EN</span>
         </button>
 
-        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        {% endunless %}
+
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-label="Menu" aria-controls="nav-links" />
         <label for="nav-trigger">
           <span class="menu-icon">
             <svg viewBox="0 0 18 15" width="18px" height="15px">
@@ -66,17 +69,15 @@
           </span>
         </label>
 
-        <div class="trigger">
-          {%- assign manifesto_it = site.posts | where: "ref", "manifesto" | where: "lang", "it" | first -%}
-          {%- assign manifesto_en = site.posts | where: "ref", "manifesto" | where: "lang", "en" | first -%}
-          {%- if manifesto_it or manifesto_en -%}
-          {%- if manifesto_it -%}
-          <a class="page-link manifesto-link-it" href="{{ manifesto_it.url | relative_url }}">Manifesto</a>
-          {%- endif -%}
-          {%- if manifesto_en -%}
-          <a class="page-link manifesto-link-en" href="{{ manifesto_en.url | relative_url }}">Manifesto</a>
-          {%- endif -%}
-          {%- endif -%}
+        <div class="trigger" id="nav-links">
+          {%- assign archives = site.pages | where: 'layout', 'archive' -%}
+          {%- for archive in archives -%}
+            <a class="page-link" data-ui-lang="{{ archive.lang }}" href="{{ archive.url | relative_url }}"{% if page.url == archive.url %} aria-current="page"{% endif %}>{{ archive.title | escape }}</a>
+          {%- endfor -%}
+          {%- assign manifestos = site.posts | where: "ref", "manifesto" -%}
+          {%- for manifesto in manifestos -%}
+            <a class="page-link" data-ui-lang="{{ manifesto.lang }}" href="{{ manifesto.url | relative_url }}">Manifesto</a>
+          {%- endfor -%}
           {%- for path in page_paths -%}
             {%- assign my_page = site.pages | where: "path", path | first -%}
             {%- if my_page.title and my_page.nav_exclude != true -%}
@@ -104,7 +105,7 @@
       }
 
       root.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
+      try { localStorage.setItem('theme', newTheme); } catch (e) {}
     });
 
     // Language toggle
@@ -116,16 +117,13 @@
         var root = document.documentElement;
         var cur = root.getAttribute('data-lang') || 'it';
         var next = cur === 'it' ? 'en' : 'it';
-        root.setAttribute('data-lang', next);
-        localStorage.setItem('lang', next);
-
+        try { localStorage.setItem('lang', next); } catch (e) {}
         var translationUrl = btn.getAttribute('data-translation-url');
         if (translationUrl) {
-          // On a post page with a translation: navigate to it
-          window.location.href = translationUrl;
-        } else if (typeof filterPostsByLang === 'function') {
-          // On home: filter posts in place
-          filterPostsByLang(next);
+          window.location.href = translationUrl{% if page.layout == 'archive' %} + window.location.hash{% endif %};
+        } else {
+          root.lang = next;
+          root.setAttribute('data-lang', next);
         }
       });
     })();

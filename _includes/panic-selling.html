@@ -1,0 +1,293 @@
+<div id="market-timing-widget">
+{% include chartjs.html %}
+
+<style>
+#market-timing-widget {
+--bg-gradient: linear-gradient(165deg, #0a0a0f 0%, #0f1118 40%, #0d0f16 100%);
+--text-main: #e8e8ec;
+--text-muted: rgba(255, 255, 255, 0.72);
+--c-green: #00E676;
+--c-orange: #FF6D00;
+--c-red: #ff6075;
+--c-blue: #4FC3F7;
+--border-color: rgba(255, 255, 255, 0.08);
+--card-bg: rgba(255, 255, 255, 0.025);
+
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-sizing: border-box;
+  line-height: 1.5;
+  margin: 32px 0;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+#market-timing-widget * { box-sizing: border-box; }
+
+.mtw-header { max-width: 920px; margin: 0 auto 36px; }
+.mtw-eyebrow { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--c-orange); font-family: 'DM Mono', monospace; margin-bottom: 10px; font-weight: 500; }
+.mtw-title { font-size: clamp(26px, 4vw, 38px); font-weight: 700; line-height: 1.15; margin: 0 0 10px; background: linear-gradient(135deg, #ffffff 30%, rgba(255,255,255,0.6)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -0.02em; }
+.mtw-desc { font-size: 15px; color: var(--text-muted); line-height: 1.6; max-width: 660px; margin: 0; }
+.mtw-mono { font-family: 'DM Mono', monospace; }
+
+.mtw-controls { max-width: 920px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; gap: 20px; }
+.mtw-control-group { flex: 1 1 340px; }
+.mtw-control-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.68); margin-bottom: 10px; font-family: 'DM Mono', monospace; }
+.mtw-btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.mtw-btn { padding: 8px 16px; border-radius: 6px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.5); cursor: pointer; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; transition: all 0.2s; white-space: nowrap; }
+.mtw-btn:hover { background: rgba(255,255,255,0.06); }
+.mtw-btn.active-orange { border-color: var(--c-orange); background: rgba(255,109,0,0.12); color: var(--c-orange); }
+.mtw-btn.active-red { border-color: var(--c-red); background: rgba(255,23,68,0.10); color: var(--c-red); }
+
+.mtw-scorecards { max-width: 920px; margin: 0 auto 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+.mtw-card { min-width: 0; flex: 1 1 185px; background: var(--card-bg); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 18px 20px; position: relative; overflow: hidden; }
+.mtw-card-line { position: absolute; top: 0; left: 0; right: 0; height: 2px; opacity: 0.8; }
+.mtw-card-title { font-size: 11px; color: rgba(255,255,255,0.7); margin-bottom: 8px; font-family: 'DM Mono', monospace; letter-spacing: 0.5px; }
+.mtw-card-val { font-size: 25px; font-weight: 700; font-family: 'DM Mono', monospace; letter-spacing: -0.02em; }
+.mtw-card-stats { display: flex; gap: 12px; margin-top: 8px; font-size: 11px; font-family: 'DM Mono', monospace; color: rgba(255,255,255,0.68); }
+.mtw-card-diff { margin-top: 8px; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--c-red); opacity: 0.8; }
+
+#mtw-chart { max-width: 100%; }
+.mtw-chart-container {
+  max-width: 920px;
+  margin: 0 auto 32px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 24px 12px 16px;
+  height: 400px;
+  touch-action: pan-y; /* Permette lo scroll verticale nativo su mobile */
+}
+
+.mtw-section { max-width: 920px; margin: 0 auto 32px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 20px; }
+.mtw-section-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+.mtw-days-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.mtw-day-pill { border-radius: 6px; padding: 6px 12px; font-family: 'DM Mono', monospace; font-size: 12px; display: flex; gap: 10px; align-items: center; }
+.mtw-day-pill.crisis { background: rgba(255,23,68,0.06); border: 1px solid rgba(255,23,68,0.18); }
+.mtw-day-pill.normal { background: rgba(255,109,0,0.06); border: 1px solid rgba(255,109,0,0.15); }
+
+.mtw-insight { margin-top: 16px; padding: 12px 16px; background: rgba(255,109,0,0.04); border: 1px solid rgba(255,109,0,0.1); border-radius: 8px; font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+.mtw-spotlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
+.mtw-spot-card { background: rgba(255,255,255,0.025); border-radius: 8px; padding: 12px 16px; border: 1px solid rgba(255,255,255,0.05); }
+
+.mtw-takeaway { max-width: 920px; margin: 0 auto 24px; padding: 20px 24px; background: linear-gradient(135deg, rgba(0,230,118,0.04), rgba(0,230,118,0.01)); border: 1px solid rgba(0,230,118,0.12); border-radius: 12px; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.6); }
+
+.mtw-footer { max-width: 920px; margin: 0 auto; text-align: center; font-size: 10px; color: rgba(255,255,255,0.65); font-family: 'DM Mono', monospace; letter-spacing: 1px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.04); }
+
+/* --- OTTIMIZZAZIONI MOBILE --- */
+@media (max-width: 600px) {
+  #market-timing-widget {
+    padding: 24px 16px;
+    margin: 24px 0;
+  }
+  .mtw-btn {
+    padding: 12px 14px;
+    font-size: 14px;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .mtw-card {
+    padding: 16px 12px;
+  }
+  .mtw-card-val {
+    font-size: 22px;
+  }
+  .mtw-card-stats {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mtw-eyebrow, .mtw-control-label {
+    font-size: 11px;
+  }
+  .mtw-spotlight-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .mtw-chart-container {
+    height: 300px;
+    padding: 16px 8px 12px;
+  }
+}
+</style>
+
+{% assign english = false %}{% if page.lang == 'en' %}{% assign english = true %}{% endif %}
+<div class="mtw-header">
+  <div class="mtw-eyebrow">S&amp;P 500 · 1995–2025</div>
+  <h3 class="mtw-title">{% if english %}The cost of market timing{% else %}Il costo del market timing{% endif %}</h3>
+  <p class="mtw-desc">{% if english %}Starting with $10,000, dividends reinvested. Year-end balances in USD.{% else %}Partenza con 10.000 dollari e dividendi reinvestiti. Saldi di fine anno in USD.{% endif %}</p>
+</div>
+
+<div class="mtw-controls">
+  <div class="mtw-control-group">
+    <div class="mtw-control-label">{% if english %}Best days missed{% else %}Sedute migliori perse{% endif %}</div>
+    <div class="mtw-btn-group" id="mtw-missed-btns">
+      {% assign options = "5,10,20,30" | split: "," %}
+      {% for days in options %}
+      <button type="button" class="mtw-btn" data-val="{{ days }}">{{ days }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="mtw-control-group">
+    <div class="mtw-control-label">{% if english %}Sell at the year's low{% else %}Vendita al minimo dell’anno{% endif %}</div>
+    <div class="mtw-btn-group" id="mtw-panic-btns"></div>
+  </div>
+</div>
+<div class="mtw-scorecards" id="mtw-scorecards"></div>
+<div class="mtw-chart-container">
+  <canvas id="mtw-chart" role="img" aria-label="{% if english %}Year-end balances for three strategies, logarithmic scale{% else %}Saldi di fine anno per tre strategie, scala logaritmica{% endif %}"></canvas>
+</div>
+<div class="mtw-takeaway" id="mtw-takeaway-text" aria-live="polite"></div>
+
+<div class="mtw-section">
+  <div class="mtw-section-header">
+    <div class="mtw-control-label" id="mtw-days-title"></div>
+    <div class="mtw-mono" id="mtw-days-pct" style="font-size:12px;color:var(--c-orange)"></div>
+  </div>
+  <div class="mtw-days-grid" id="mtw-days-grid"></div>
+  <div class="mtw-insight">
+    {% if english %}Each percentage is the change in the price index from the previous close. Red outlines mark days when the previous close was at least 10% below the highest close so far in the sample.
+    {% else %}Ogni percentuale indica la variazione dell’indice dei prezzi dalla chiusura precedente. Il bordo rosso segnala che alla vigilia l’indice era almeno il 10% sotto il massimo di chiusura raggiunto fino a quel momento nel campione.{% endif %}
+  </div>
+</div>
+
+<div class="mtw-section">
+  <div class="mtw-control-label">{% if english %}The 2025 rebound{% else %}Il rimbalzo del 2025{% endif %}</div>
+  <div class="mtw-spotlight-grid" id="mtw-spotlight"></div>
+  <div class="mtw-insight">
+    {% if english %}The index fell from 6,144.15 on 19 February to 4,982.77 on 8 April. On 27 June it closed at a new high of 6,173.07. These moves exclude dividends. The full-year total return includes them.
+    {% else %}L’indice è sceso da 6.144,15 punti il 19 febbraio a 4.982,77 l’8 aprile. Il 27 giugno ha chiuso a un nuovo massimo di 6.173,07 punti. Queste variazioni escludono i dividendi. Il rendimento totale dell’anno li include.{% endif %}
+  </div>
+</div>
+<div class="mtw-footer">{% if english %}Historical illustration. Returns during time out of the market are estimated.{% else %}Simulazione storica. I rendimenti dei periodi fuori mercato sono stimati.{% endif %}</div>
+</div>
+
+<script>
+(function() {
+  const en = '{{ page.lang }}' === 'en';
+  const locale = en ? 'en-US' : 'it-IT';
+  const history = {{ site.data.panic_selling | jsonify }};
+  const annualReturns = {{ site.data.market_years | map: "spTotalPct" | jsonify }};
+  const firstYear = {{ site.data.market_years.first.year }};
+  const initial = 10000;
+  const byId = id => document.getElementById('mtw-' + id);
+  const money = n => n.toLocaleString(locale, { style:'currency', currency:'USD', maximumFractionDigits:0 });
+  const pct = n => n.toLocaleString(locale, { style:'percent', minimumFractionDigits:2, maximumFractionDigits:2, signDisplay:'exceptZero' });
+  const formatDate = new Intl.DateTimeFormat(locale, {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+  const date = iso => formatDate.format(new Date(iso));
+  const total = year => 1 + annualReturns[year-firstYear]/100;
+  const gain = d => d.close/d.prev - 1;
+  const down = d => d.prev <= 0.9 * d.peakBefore;
+  const names = ['Dot-com', en ? 'Financial crisis' : 'Crisi finanziaria', 'COVID', '2022', en ? 'Tariffs' : 'Dazi'];
+  let missed = 5, selected = 1, chart;
+
+  // Distribute the annual dividend factor geometrically over actual sessions.
+  // Removing a window divides out the return between the two closing prices.
+  function simulate(days, window) {
+    const rows = [{year:history.years[0].year-1, invested:initial, missedBest:initial, panicSeller:initial}];
+    let previousClose = history.initialClose;
+    for (const {year, sessions, close} of history.years) {
+      const rate = total(year);
+      const dividend = Math.pow(rate / (close / previousClose), 1 / sessions);
+      const missedFactor = days.filter(d => Number(d.date.slice(0,4)) === year)
+        .reduce((factor,d) => factor * (d.close / d.prev) * dividend, 1);
+      const panicFactor = Number(window.sell.slice(0,4)) === year
+        ? (window.buyClose / window.sellClose) * Math.pow(dividend, history.cashSessions) : 1;
+      const prev = rows[rows.length-1];
+      rows.push({
+        year,
+        invested:prev.invested * rate,
+        missedBest:prev.missedBest * rate / missedFactor,
+        panicSeller:prev.panicSeller * rate / panicFactor
+      });
+      previousClose = close;
+    }
+    return rows;
+  }
+
+  function showSpotlight() {
+    const april = history.best.find(d => d.date === '2025-04-09');
+    const info = [
+      [en?'Feb 19 – Apr 8':'19 feb – 8 apr', april.prev/april.peakBefore-1],
+      [en?'April 9':'9 aprile', gain(april)],
+      [en?'Apr 8 – Jun 27':'8 apr – 27 giu', history.recovery.close/april.prev-1],
+      [en?'Total return 2025':'Totale 2025', total(2025)-1]
+    ];
+    byId('spotlight').innerHTML = info.map(([label,change]) =>
+      '<div class="mtw-spot-card"><div class="mtw-control-label">'+label+'</div><strong class="mtw-mono" style="color:var(--c-'+(change<0?'red':'green')+')">'+pct(change)+'</strong></div>'
+    ).join('');
+  }
+
+  function update() {
+    const days = history.best.slice(0,missed);
+    const window = history.windows[selected];
+    const rows = simulate(days, window);
+    const end = rows[rows.length-1];
+    const labels = [
+      'Buy & Hold',
+      en ? 'Missed top '+missed+' days' : 'Senza le migliori '+missed+' sedute',
+      (en ? 'Sold ' : 'Vendita ') + window.sell.slice(0,4)
+    ];
+    const keys = ['invested','missedBest','panicSeller'];
+    const colors = ['#00E676','#FF852F','#ff6075'];
+    for (const btn of byId('missed-btns').children) {
+      const active = Number(btn.dataset.val) === missed;
+      btn.classList.toggle('active-orange', active);
+      btn.setAttribute('aria-pressed',active);
+    }
+    Array.from(byId('panic-btns').children).forEach((btn,i) => {
+      btn.classList.toggle('active-red',i===selected);
+      btn.setAttribute('aria-pressed',i===selected);
+    });
+    byId('scorecards').innerHTML = keys.map((key,i) => {
+      const value = end[key];
+      const cagr = Math.pow(value/initial,1/history.years.length)-1;
+      const gap = i ? '<div class="mtw-card-diff">'+money(value-end.invested)+' vs Buy &amp; Hold</div>' : '';
+      return '<div class="mtw-card"><div class="mtw-card-line" style="background:'+colors[i]+'"></div>'+
+        '<div class="mtw-card-title">'+labels[i]+'</div><div class="mtw-card-val" style="color:'+colors[i]+'">'+money(value)+'</div>'+
+        '<div class="mtw-card-stats"><span>CAGR '+pct(cagr)+'</span><span>Tot. '+pct(value/initial-1)+'</span></div>'+gap+'</div>';
+    }).join('');
+    byId('days-title').textContent = en ? 'Best '+missed+' sessions' : 'Le '+missed+' sedute migliori';
+    byId('days-pct').textContent = days.filter(down).length + (en?' of ':' su ') + missed + (en?' after a drop of 10% or more':' dopo un calo di almeno il 10%');
+    byId('days-grid').innerHTML = days.map(d =>
+      '<div class="mtw-day-pill '+(down(d)?'crisis':'normal')+'"><span>'+d.date+'</span><strong style="color:var(--c-green)">'+pct(gain(d))+'</strong></div>'
+    ).join('');
+    byId('takeaway-text').textContent = en
+      ? 'Missing the best '+missed+' days leaves me with '+money(end.missedBest)+'. In the separate panic scenario I sell on '+date(window.sell)+' and buy back on '+date(window.buy)+' after '+history.cashSessions+' sessions. I finish with '+money(end.panicSeller)+' versus '+money(end.invested)+' if I stay invested.'
+      : 'Perdendo le migliori '+missed+' sedute mi ritrovo con '+money(end.missedBest)+'. Nell’altro scenario resto fuori dal mercato per '+history.cashSessions+' sedute. Vendo in chiusura ('+date(window.sell)+') e rientro in chiusura ('+date(window.buy)+'). Finisco con '+money(end.panicSeller)+'. Restando investito avrei avuto '+money(end.invested)+'.';
+
+    const datasets = keys.map((key,i) => ({
+      label:labels[i], data:rows.map(r=>r[key]), borderColor:colors[i], borderDash:[[],[6,4],[2,4]][i],
+      backgroundColor:colors[i]+'0c', borderWidth:2, fill:true, pointRadius:0, pointHoverRadius:4
+    }));
+    if (chart) {
+      chart.data.datasets = datasets;
+      chart.update();
+      return;
+    }
+    chart = new Chart(byId('chart'), {
+      type:'line', data:{labels:rows.map(r=>r.year), datasets},
+      options:{
+        color:'#ccc',responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.parsed.y)}}},
+        scales:{x:{ticks:{color:'#aaa'}},y:{type:'logarithmic',ticks:{color:'#aaa',callback:v=>money(v)}}}
+      }
+    });
+  }
+
+  history.windows.forEach((w,i) => {
+    const btn = document.createElement('button');
+    btn.type='button';
+    btn.className='mtw-btn';
+    btn.textContent=names[i]+(names[i]===w.sell.slice(0,4)?'':' '+w.sell.slice(0,4));
+    btn.onclick=()=>{selected=i;update();};
+    byId('panic-btns').append(btn);
+  });
+  for (const btn of byId('missed-btns').children) {
+    btn.onclick=()=>{missed=Number(btn.dataset.val);update();};
+  }
+  showSpotlight();
+  update();
+})();
+</script>

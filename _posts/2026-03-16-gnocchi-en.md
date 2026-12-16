@@ -141,7 +141,6 @@ To understand how interconnected the variables we talked about are, I wrote a pr
 
 The percentage of ingredients refers to the weight of the **cooked** potatoes. Microwave cooking causes them to lose some water (typically 20%). Therefore, potatoes should be weighed peeled **after** cooking.
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
 
 <style>
     #gnocco-sim {

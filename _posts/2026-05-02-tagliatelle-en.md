@@ -43,8 +43,7 @@ Commercial flours have physiological residual moisture (around 12-14%). In 100 g
 
 <!-- ==================== RHEOLOGICAL SIMULATOR ==================== -->
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% include chartjs.html %}
 
 <style>
 #tagliatella-sim {
