@@ -5,6 +5,7 @@ paths:
     en: Kitchen science
     icon: gnocchi.png
     steps:
+      - { ref: moka, it: Moka, en: Moka pot }
       - { ref: gnocchi, it: Gnocchi, en: Gnocchi }
       - { ref: tagliatelle, it: Tagliatelle, en: Tagliatelle }
       - { ref: protein-cake, it: Tortino proteico, en: Protein cake }
@@ -53,6 +54,10 @@ next:
     to: gnocchi
     it: Nel tortino ho provato a togliere l’amido. Con gli gnocchi mi interessa capire cosa gli succede durante la cottura.
     en: I tried leaving starch out of my cake. With gnocchi, I wanted to know what happens to it as the potatoes cook.
+  moka:
+    to: gnocchi
+    it: Dopo il caffè, un altro problema di temperatura. Quanto continua a cuocere una patata fuori dal microonde?
+    en: Another kitchen puzzle about heat. How long does a potato keep cooking after it leaves the microwave?
   bugs-bunny:
     to: propranolol
     it: Se un ricordo può cambiare, che cosa succede all’emozione che ci portiamo dietro?

@@ -1,0 +1,33 @@
+{% assign mk_en = false %}{% if page.lang == 'en' %}{% assign mk_en = true %}{% endif %}
+<figure id="mk-{{ include.chart }}" class="mk" lang="{{ page.lang }}">
+  <div class="mk-heading">
+    <strong>{{ include.title }}</strong>
+    <span>{{ include.kind }}</span>
+  </div>
+  <div class="mk-body" hidden>
+    <div class="mk-controls"></div>
+    <div class="mk-plot"><canvas role="img" aria-label="{{ include.title | escape }}"></canvas></div>
+    <div class="mk-results" aria-live="polite" aria-atomic="true"></div>
+  </div>
+  <div class="mk-fallback">
+    {% case include.chart %}
+    {% when 'caldaia' %}
+      {% if mk_en %}With 150 g of water, 15 g of coffee and a 400 W hotplate, the first 10 g of water leave the boiler at about 70 °C. The mean extract temperature from 50 g to the first gurgle is 80.5 °C, while the water left in the boiler reaches 117 °C by the first gurgle.{% else %}Con 150 g di acqua, 15 g di caffè e una piastra da 400 W, i primi 10 g d’acqua lasciano la caldaia a circa 70 °C. Dai 50 g al primo gorgoglio la temperatura media dell’estratto è di 80,5 °C, mentre l’acqua rimasta in caldaia arriva a 117 °C al primo gorgoglio.{% endif %}
+    {% when 'getto' %}
+      {% if mk_en %}The first drops reach about 11% dissolved solids. By the first gurgle the stream is below 1%.{% else %}Le prime gocce arrivano a circa l’11% di solidi disciolti. Al primo gorgoglio il getto è sotto l’1%.{% endif %}
+    {% when 'manopole' %}
+      {% if mk_en %}Standard moka: 83 g in the cup, 3.6% dissolved solids, 19.7% extraction yield. Dose moves the strength, grind moves the yield, water level moves the temperature.{% else %}Moka standard: 83 g in tazza, TDS 3,6%, resa 19,7%. La dose incide soprattutto sulla forza, la macinatura sulla resa, il livello dell’acqua sulla temperatura.{% endif %}
+    {% endcase %}
+    {% if mk_en %}The interactive version requires JavaScript.{% else %}La versione interattiva richiede JavaScript.{% endif %}
+  </div>
+  <figcaption>
+    {% case include.chart %}
+    {% when 'caldaia' %}
+      {% if mk_en %}My thermo-fluid model: dry air plus saturated vapour in the boiler, Darcy flow through a coffee bed whose permeability falls as it swells. Six parameters are fitted to the 400 W runs of <a href="https://doi.org/10.1016/j.applthermaleng.2008.05.014">Navarini et al. (2009)</a>, shown as rings (mean of ten runs). At 600 W the model overestimates the final boiler temperature by about 4 °C. The extract temperature is the temperature of the coffee bed.{% else %}Le linee mostrano il modello, i cerchi le medie di dieci prove di <a href="https://doi.org/10.1016/j.applthermaleng.2008.05.014">Navarini et al. (2009)</a> a 400 W con 150 g d’acqua. Su queste prove ho calibrato sei parametri. A 600 W il modello sovrastima di circa 4 °C la temperatura finale in caldaia. La temperatura dell’estratto è quella del pannello di caffè.{% endif %}
+    {% when 'getto' %}
+      {% if mk_en %}Composition of the stream leaving the spout, gram by gram. Extraction parameters come from the literature and were not fitted to the moka. The model uses a hypothetical flow and temperature after the first gurgle.{% else %}Composizione del getto che esce dal camino, grammo per grammo. I parametri di estrazione vengono dalla letteratura e non sono stati calibrati sulla moka. Dopo il primo gorgoglio la portata e la temperatura sono ipotesi del modello.{% endif %}
+    {% when 'manopole' %}
+      {% if mk_en %}Each point is a full simulation. The grey curves move one knob at a time from the standard moka (ring). The shaded band marks the 18–22% yield range for filter coffee. The mean stream temperature includes every drop, starting with the first.{% else %}Ogni punto è una simulazione completa. Le curve grigie muovono una manopola alla volta a partire dalla moka standard (il cerchio). La fascia evidenzia il 18–22% di resa usato come riferimento per il caffè filtro. Qui la temperatura media tiene conto di tutto il getto, fin dalla prima goccia.{% endif %}
+    {% endcase %}
+  </figcaption>
+</figure>
