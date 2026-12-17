@@ -25,14 +25,24 @@ jobs:
       - name: Controlla i link esterni
         uses: lycheeverse/lychee-action@v2
         with:
-          # 403 e 429: molti editori bloccano i bot o limitano le richieste, non sono link rotti.
+          # 403, 412 e 429: molti editori bloccano i bot o limitano le richieste, non sono link rotti.
+          # --insecure: alcuni siti universitari hanno certificati incompleti ma funzionano nel browser.
+          # Esclusi: il blog stesso (lo controlla ci.yml) e i siti che rispondono ai bot con
+          # errori finti (FDA dà 404, World Bank 500) o che bloccano le richieste dagli Stati Uniti.
           args: >-
             --no-progress
             --max-concurrency 8
             --max-retries 3
             --timeout 30
-            --accept "200..=299,403,429"
+            --insecure
+            --root-dir "${{ github.workspace }}/_site"
+            --accept "200..=299,403,412,429"
             --exclude "^https?://loodsph\.github\.io"
+            --exclude "^file://"
             --exclude "^https?://(www\.)?(linkedin|twitter|x)\.com"
+            --exclude "^https?://(www\.)?fda\.gov"
+            --exclude "^https?://data\.worldbank\.org"
+            --exclude "^https?://(www\.)?washingtonpost\.com"
+            --exclude "^https?://(www\.)?iss\.it"
             "_site/**/*.html"
           fail: true
