@@ -10,6 +10,12 @@ pixel_icon: "free_will.png"
 smooth_image: true
 lang: it
 ref: propranolol
+redirect_from:
+  - /farmacologia/filosofia/2026/05/02/propranolol.html
+image:
+  path: /assets/social/propranolol.png
+  width: 1200
+  height: 630
 ---
 
 ## Parte filosofica
@@ -34,11 +40,11 @@ Già le sento le critiche: *"Non servono i farmaci per risolvere i problemi, è 
 
 Datemi il beneficio del dubbio:
 
-I farmaci, come visto in [post precedenti](https://loodsph.github.io/farmacologia/2026/03/31/cytisine.html), agiscono legando i recettori. Il **Propranololo** è un farmaco che riduce la frequenza cardiaca in chi lo assume, bloccando alcuni recettori stimolati dall'adrenalina (in particolare blocca i recettori β-adrenergici). Questi recettori sono presenti anche nel cervello. Tutti abbiamo sperimentato la "scarica di adrenalina" (non è realmente adrenalina, ma facciamo a capirci). Il Propranololo ha l'interessante capacità (per via della sua lipofilia) di arrivare nel cervello e legare questi recettori.
+I farmaci, come visto in [post precedenti]({% post_url 2026-04-02-cytisine %}), agiscono legando i recettori. Il **Propranololo** è un farmaco che riduce la frequenza cardiaca in chi lo assume, bloccando alcuni recettori stimolati dall'adrenalina (in particolare blocca i recettori β-adrenergici). Questi recettori sono presenti anche nel cervello. Tutti abbiamo sperimentato la "scarica di adrenalina" (non è realmente adrenalina, ma facciamo a capirci). Il Propranololo ha l'interessante capacità (per via della sua lipofilia) di arrivare nel cervello e legare questi recettori.
 
 A seguito di un evento traumatico, un lutto, ma anche una delusione d'amore (ironico che un farmaco per il cuore aiuti anche nei "cuori spezzati") vengono rilasciate massicce dosi di neurotrasmettitori.
 
-Un ricordo è una [cosa complessa](https://loodsph.github.io/complexity/filosofia/psychology/2026/01/13/bugs-bunny.html). Quando richiamiamo un ricordo si attivano varie aree del cervello: l'**ippocampo**, l'area più "razionale" che elabora i fatti, e l'**amigdala**, l'area più "emozionale" che richiama le emozioni legate al ricordo. Interferire con l'amigdala non modifica i fatti, ma le emozioni che ci associamo.
+Un ricordo è una [cosa complessa]({% post_url 2026-01-18-bugs-bunny %}). Quando richiamiamo un ricordo si attivano varie aree del cervello: l'**ippocampo**, l'area più "razionale" che elabora i fatti, e l'**amigdala**, l'area più "emozionale" che richiama le emozioni legate al ricordo. Interferire con l'amigdala non modifica i fatti, ma le emozioni che ci associamo.
 
 Il trauma ha un senso. Ci fa scappare quando ci troviamo in una situazione già vissuta che sappiamo essere pericolosa. È una cosa importante: evitare a ogni costo i traumi moderati è un problema. Vivere sotto una campana di vetro non è una buona idea. Può però accadere che la risposta sia sproporzionata, e io non credo che soffrire inutilmente serva a qualcosa.
 
@@ -46,7 +52,7 @@ Quando richiamiamo un ricordo si attiva l'amigdala mandando tutti quei segnali d
 
 ## I tre tempi del propranololo
 
-[Hanno provato](https://pubmed.ncbi.nlm.nih.gov/26454715/) somministrando il farmaco subito dopo un trauma, ma non ha prodotto evidenze inconsistenti. Forse perché la scarica in quel momento è troppo forte.
+[Hanno provato](https://pubmed.ncbi.nlm.nih.gov/26454715/) somministrando il farmaco subito dopo un trauma, ma i risultati sono stati contrastanti. Forse perché la scarica in quel momento è troppo forte.
 
 Poi si è provato a somministrarlo dopo, quando si richiama il ricordo rileggendo un testo scritto o in una seduta psicologica breve (10-15 minuti). In alcuni casi, i risultati sono stati straordinari: la maggior parte dei partecipanti ha perso i criteri diagnostici clinici per il **PTSD** (sindrome da stress post-traumatico). Nel complesso, però, la letteratura è ancora contrastante e non c'è consenso.
 

@@ -10,6 +10,12 @@ pixel_icon: "cytisine.png"
 smooth_image: true
 lang: en
 ref: cytisine
+redirect_from:
+  - /farmacologia/2026/03/31/cytisine-en.html
+image:
+  path: /assets/social/cytisine-en.png
+  width: 1200
+  height: 630
 ---
 
 ## Premise
@@ -781,7 +787,7 @@ Select two drugs to compare their efficacy, duration, and cost:
 
 ## The situation in Italy (2026 update)
 
-In December 2025, the <a href="https://www.aifa.gov.it/" aria-label="Official Website of the Italian Medicines Agency">AIFA approved the reimbursement</a> of Recigar® (industrial cytisine) by the NHS (SSN). From March 2026, the first cycle is free for those undergoing a structured program at an anti-smoking center, complete with a therapeutic plan and behavioral support. For everyone else, a cycle costs about €90 — still a tenth of the price of varenicline.
+In December 2025, the <a href="https://www.aifa.gov.it/documents/20142/2694929/Comunicato_AIFA_59-2025.pdf#page=3" aria-label="AIFA press release no. 59 of 19 December 2025 (PDF, in Italian)">AIFA approved the reimbursement</a> of Recigar® (industrial cytisine) by the NHS (SSN). From March 2026, the first cycle is free for those undergoing a structured program at an anti-smoking center, complete with a therapeutic plan and behavioral support. For everyone else, a cycle costs about €90 — still a tenth of the price of varenicline.
 
 Cytisine is also available as a **compounded preparation** (prepared by the pharmacist in the pharmacy's lab) at about half the price — something I know quite well for obvious reasons — or as Defucitan®, another industrial cytisine-based drug available since 2023.
 

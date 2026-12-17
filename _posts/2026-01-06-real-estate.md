@@ -3,13 +3,19 @@ layout: post
 title: "L'unico investimento sicuro (?)"
 seo_title: "Investire nel mattone: conviene comprare casa? Analisi dati ISTAT"
 date: 2026-01-11 22:00:00 +0100
-categories: [economia, coding]
+categories: [finanza]
 tags: [immobiliare, inflazione, dataviz, javascript]
 description: "Rompo il mattone."
 pixel_icon: "mario.png"
 smooth_image: true
 lang: it
 ref: real-estate
+redirect_from:
+  - /economia/coding/2026/01/11/real-estate.html
+image:
+  path: /assets/social/real-estate.png
+  width: 1200
+  height: 630
 ---
 
 Cerco di entrare in punta di piedi in questo argomento. In Italia, la proprietà immobiliare è quasi una religione. Un credo è dogmatico per definizione e analizzare i dogmi è uno degli obiettivi qui.

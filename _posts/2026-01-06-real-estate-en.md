@@ -3,13 +3,19 @@ layout: post
 title: "The only safe investment (?)"
 seo_title: "Investing in real estate: is buying a house worth it? ISTAT data analysis"
 date: 2026-01-11 22:00:00 +0100
-categories: [economia, coding]
+categories: [finanza]
 tags: [immobiliare, inflazione, dataviz, javascript]
 description: "I'm demolishing the property myth."
 pixel_icon: "mario.png"
 smooth_image: true
 lang: en
 ref: real-estate
+redirect_from:
+  - /economia/coding/2026/01/11/real-estate-en.html
+image:
+  path: /assets/social/real-estate-en.png
+  width: 1200
+  height: 630
 ---
 
 I'll try to tread carefully on this topic. In Italy, property ownership is almost a religion. A creed is dogmatic by definition, and analysing dogmas is one of the objectives here.

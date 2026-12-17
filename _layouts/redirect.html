@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>The Stack Trace</title>
+  <link rel="canonical" href="{{ page.redirect.to }}">
+  <meta name="robots" content="noindex">
+  {%- comment -%}Il redirect via JavaScript conserva l’ancora (#sezione) dei vecchi link.{%- endcomment %}
+  <script>location.replace({{ page.redirect.to | jsonify }} + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.redirect.to }}"></noscript>
+</head>
+<body>
+  <p><a href="{{ page.redirect.to }}">{{ page.redirect.to }}</a></p>
+</body>
+</html>

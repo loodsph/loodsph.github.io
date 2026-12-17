@@ -1,0 +1,11 @@
+# Le sole categorie ammesse negli articoli. Il test _tests/posts.py lo controlla.
+blog: { it: Blog, en: Blog }
+cucina: { it: Cucina, en: Cooking }
+farmacologia: { it: Farmacologia, en: Pharmacology }
+filosofia: { it: Filosofia, en: Philosophy }
+finanza: { it: Finanza, en: Finance }
+musica: { it: Musica, en: Music }
+psicologia: { it: Psicologia, en: Psychology }
+scienza: { it: Scienza, en: Science }
+statistica: { it: Statistica, en: Statistics }
+tecnologia: { it: Tecnologia, en: Technology }

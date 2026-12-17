@@ -10,6 +10,12 @@ pixel_icon: "tagliatelle.png"
 smooth_image: true
 lang: en
 ref: tagliatelle
+redirect_from:
+  - /cucina/scienza/2026/05/18/tagliatelle-en.html
+image:
+  path: /assets/social/tagliatelle-en.png
+  width: 1200
+  height: 630
 ---
 
 As you might have guessed: I like to cook. Why? I could make a whole speech about cooking as applied chemistry, but the reality is that I like to eat. *That's it.*

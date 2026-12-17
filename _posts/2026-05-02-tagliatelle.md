@@ -10,6 +10,12 @@ pixel_icon: "tagliatelle.png"
 smooth_image: true
 lang: it
 ref: tagliatelle
+redirect_from:
+  - /cucina/scienza/2026/05/18/tagliatelle.html
+image:
+  path: /assets/social/tagliatelle.png
+  width: 1200
+  height: 630
 ---
 
 Come credo si sia capito: mi piace cucinare. Perché? Potrei fare tutto un discorso sulla cucina come chimica applicata, ma la realtà è che mi piace mangiare. *That's it.*

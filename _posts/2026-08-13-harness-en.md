@@ -4,7 +4,7 @@ title: "Melodic techno in Logic Pro: sound design, mixing, and mastering"
 display_title: "Harness"
 seo_title: "Melodic techno in Logic Pro: sound design, mixing, and mastering"
 date: 2026-08-13
-categories: [musica, produzione]
+categories: [musica]
 tags: [music-production, melodic-techno, sound-design, logic-pro, mixing, mastering]
 description: "How I produced Harness in Logic Pro: oscillators, sub and mid bass, sidechain, arrangement, mixing, and mastering a melodic techno track."
 lang: en
@@ -12,10 +12,12 @@ ref: harness
 pixel_icon: "harness.png"
 smooth_image: true
 image:
-  path: /assets/images/harness-social.png
+  path: /assets/social/harness.png
   width: 1200
   height: 630
   alt: "Luminous waveforms cross a dark soundscape in the cover image for Harness"
+redirect_from:
+  - /musica/produzione/2026/08/13/harness-en.html
 ---
 
 One of my (many) weak spots when it comes to music is **producing a specific sound**. Playing something I hear in my head is a problem I know how to deal with, more or less; building *that* bass, *that* synth, or *that* atmosphere from a waveform is another story. So I decided to put together a techno track.

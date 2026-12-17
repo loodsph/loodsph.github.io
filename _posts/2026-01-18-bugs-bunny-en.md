@@ -3,13 +3,19 @@ layout: post
 title: That day at Disneyland
 seo_title: "False memories and reconstructive memory: the Bugs Bunny experiment"
 date: 2026-01-13 10:00:00 +0100
-categories: [complexity, filosofia, psychology]
+categories: [psicologia, filosofia]
 tags: [neuroscience, cognitive-bias, false-memories, elizabeth-loftus]
 description: "Remember?"
 pixel_icon: "bugs_bunny.png"
 smooth_image: true
 lang: en
 ref: bugs-bunny
+redirect_from:
+  - /complexity/filosofia/psychology/2026/01/13/bugs-bunny-en.html
+image:
+  path: /assets/social/bugs-bunny-en.png
+  width: 1200
+  height: 630
 ---
 ## Memory is not a Hard Drive
 

@@ -10,6 +10,12 @@ pixel_icon: "protein-cake-pixel.png"
 smooth_image: true
 lang: en
 ref: protein-cake
+redirect_from:
+  - /cucina/scienza/2026/12/05/protein-cake-en.html
+image:
+  path: /assets/social/protein-cake-en.png
+  width: 1200
+  height: 630
 ---
 
 *Nutritional optimization, protein foams and calories well spent.*

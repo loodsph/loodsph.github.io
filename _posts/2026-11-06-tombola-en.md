@@ -10,6 +10,12 @@ lang: en
 ref: tombola
 pixel_icon: "tombola.png"
 smooth_image: true
+redirect_from:
+  - /statistica/2026/11/06/tombola-en.html
+image:
+  path: /assets/social/tombola-en.png
+  width: 1200
+  height: 630
 ---
 
 ## Abstract

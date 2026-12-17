@@ -9,6 +9,12 @@ description: "Morality: store in a cool, dry place away from direct sunlight. Be
 pixel_icon: "ai-miei-tempi.png"
 lang: en
 ref: ai-miei-tempi
+redirect_from:
+  - /psicologia/statistica/2026/12/13/ai-miei-tempi-en.html
+image:
+  path: /assets/social/ai-miei-tempi-en.png
+  width: 1200
+  height: 630
 ---
 
 I've reached that age when twenty-year-olds start to strike me as ~~fucking idiots~~ a bit thick.

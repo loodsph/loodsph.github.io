@@ -9,6 +9,12 @@ description: "Moralità: da conservare in luogo fresco e asciutto, al riparo dal
 pixel_icon: "ai-miei-tempi.png"
 lang: it
 ref: ai-miei-tempi
+redirect_from:
+  - /psicologia/statistica/2026/12/13/ai-miei-tempi.html
+image:
+  path: /assets/social/ai-miei-tempi.png
+  width: 1200
+  height: 630
 ---
 
 Ho raggiunto quell'età in cui comincio a trovare i ragazzi di vent'anni abbastanza ~~rincoglioniti~~ rimbambiti.

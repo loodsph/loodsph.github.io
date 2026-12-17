@@ -10,6 +10,12 @@ pixel_icon: "protein-cake-pixel.png"
 smooth_image: true
 lang: it
 ref: protein-cake
+redirect_from:
+  - /cucina/scienza/2026/12/05/protein-cake.html
+image:
+  path: /assets/social/protein-cake.png
+  width: 1200
+  height: 630
 ---
 
 *Ottimizzazione nutrizionale, schiume proteiche e calorie ben spese.*

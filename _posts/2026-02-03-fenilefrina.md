@@ -3,13 +3,19 @@ layout: post
 title: Farmaci e raffreddore
 seo_title: "Fenilefrina orale e pseudoefedrina per il naso chiuso"
 date: 2026-02-03 10:00:00 +0100
-categories: [science, health]
+categories: [farmacologia]
 tags: [chemistry, medicine, phenylephrine, pseudoephedrine]
 description: "Cosa funziona e cosa no."
 pixel_icon: "raffreddore.png"
 smooth_image: true
 lang: it
 ref: cold-medicine
+redirect_from:
+  - /science/health/2026/02/03/fenilefrina.html
+image:
+  path: /assets/social/fenilefrina.png
+  width: 1200
+  height: 630
 ---
 
 >“Il raffreddore passa in una settimana senza farmaci e in sette giorni con i farmaci.”

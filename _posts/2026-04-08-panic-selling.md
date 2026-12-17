@@ -10,6 +10,12 @@ pixel_icon: "panic.png"
 smooth_image: true
 lang: it
 ref: panic-selling
+redirect_from:
+  - /finanza/2026/04/08/panic-selling.html
+image:
+  path: /assets/social/panic-selling.png
+  width: 1200
+  height: 630
 ---
 
 La mia strategia per i momenti di crisi l'ho imparata dalla finanza (forse un po' troppo oversharing qui).

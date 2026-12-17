@@ -3,13 +3,19 @@ layout: post
 title: Quel giorno a Disneyland
 seo_title: "Falsi ricordi e memoria ricostruttiva: l'esperimento di Bugs Bunny"
 date: 2026-01-13 10:00:00 +0100
-categories: [complexity, filosofia, psychology]
+categories: [psicologia, filosofia]
 tags: [neuroscience, cognitive-bias, false-memories, elizabeth-loftus]
 description: "Ricordi?"
 pixel_icon: "bugs_bunny.png"
 smooth_image: true
 lang: it
 ref: bugs-bunny
+redirect_from:
+  - /complexity/filosofia/psychology/2026/01/13/bugs-bunny.html
+image:
+  path: /assets/social/bugs-bunny.png
+  width: 1200
+  height: 630
 ---
 ## La Memoria non è un Hard Disk
 
@@ -39,7 +45,7 @@ Quando gli viene suggerita l'idea (tramite la pubblicità falsa), il cervello "i
 
 Noi siamo vittime inconsapevoli. Il nostro cervello sta sinceramente creando un ricordo falso basato su associazioni logiche (per lui), ma storicamente errate.
 
-Ecco perché trovo tutta la narrazione sui dei “bei tempi andati” abastanza ingenua. La nostalgia per un tempo che, di fatto, si è vissuto solo per interposta persona. Un distillato, inevitabilmente “falso”, di ricordi altrui. La critica ai “giovani di oggi” che si passa da generazione in generazione dai tempi di Socrate.
+Ecco perché trovo tutta la narrazione sui “bei tempi andati” abbastanza ingenua. La nostalgia per un tempo che, di fatto, si è vissuto solo per interposta persona. Un distillato, inevitabilmente “falso”, di ricordi altrui. La critica ai “giovani di oggi” che si passa da generazione in generazione dai tempi di Socrate.
 
 >Un ricordo non è vero solo perché è vivido.
  La memoria serve a darci un senso di identità coerente, non a fornirci prove documentali per un processo.

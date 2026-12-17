@@ -3,13 +3,19 @@ layout: post
 title: Intelligent Design
 seo_title: "Gray-Scott model and morphogenesis: the mathematics of emergence"
 date: 2026-01-13 10:00:00 +0100
-categories: [complexity, filosofia, math]
+categories: [scienza, filosofia]
 tags: [gray-scott, turing, emergenza, chaos-theory]
 description: "Everything is too perfect — or maybe not"
 pixel_icon: "disegno_intelligente.png"
 smooth_image: true
 lang: en
 ref: intelligent-design
+redirect_from:
+  - /complexity/filosofia/math/2026/01/13/intelligent-design-en.html
+image:
+  path: /assets/social/intelligent-design-en.png
+  width: 1200
+  height: 630
 ---
 
 I've designed an experiment you can run in a few minutes on a screen.

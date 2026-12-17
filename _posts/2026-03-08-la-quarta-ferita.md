@@ -3,18 +3,24 @@ layout: post
 title: "La quarta ferita narcisistica"
 seo_title: "Reti neurali e pensiero: la quarta ferita narcisistica spiegata"
 date: 2026-03-08
-categories: [filosofia, coding]
+categories: [filosofia, tecnologia]
 tags: [AI, reti neurali, filosofia, complessità]
 description: "Da Galileo all'AI"
 pixel_icon: "neural_network.png"
 smooth_image: true
 lang: it
 ref: fourth-wound
+redirect_from:
+  - /filosofia/coding/2026/03/08/la-quarta-ferita.html
+image:
+  path: /assets/social/la-quarta-ferita.png
+  width: 1200
+  height: 630
 ---
 
 In principio fu Galileo, a spiegarci che l'universo non ruota intorno a noi. Poi venne Darwin, a spiegarci che non siamo creature speciali, a immagine e somiglianza di un essere superiore — abbiamo solo casualmente preso un ramo evolutivo diverso. Poi toccò a Freud spiegarci che abbiamo un inconscio molto ingombrante e che non siamo padroni a casa nostra.
 
-Ora tocca all'AI spiegarci che la capacità di pensare non ha nulla di mistico, di speciale, di insondabile. L'idea che avanzate capacità cognitive si possano raggiungere solo tramite una struttura imperscrutabile e incredibilmente complessa appare ormai datata. Una rudimentale e parziale riproduzione del cervello umano ha già superato il test di Turing. Non solo non siamo più in grado di capire se chi abbiamo di fronte sia un umano o una macchina, ma questa è più in grado di noi di risolvere il 98% dei problemi.
+Ora tocca all'AI spiegarci che la capacità di pensare non ha nulla di mistico, di speciale, di insondabile. L'idea che avanzate capacità cognitive si possano raggiungere solo tramite una struttura imperscrutabile e incredibilmente complessa appare ormai datata. Una rudimentale e parziale riproduzione del cervello umano ha già superato il test di Turing. Spesso non siamo più in grado di capire se chi abbiamo di fronte sia un umano o una macchina.
 
 Tre ferite narcisistiche — cosmologica, biologica, psicologica — e ora una quarta: **quella cognitiva**.
 

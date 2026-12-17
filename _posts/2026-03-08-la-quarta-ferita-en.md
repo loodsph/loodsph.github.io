@@ -3,18 +3,24 @@ layout: post
 title: "The fourth narcissistic wound"
 seo_title: "Neural networks and thought: the fourth narcissistic wound explained"
 date: 2026-03-08
-categories: [filosofia, coding]
+categories: [filosofia, tecnologia]
 tags: [AI, reti neurali, filosofia, complessità]
 description: "From Galileo to AI"
 pixel_icon: "neural_network.png"
 smooth_image: true
 lang: en
 ref: fourth-wound
+redirect_from:
+  - /filosofia/coding/2026/03/08/la-quarta-ferita-en.html
+image:
+  path: /assets/social/la-quarta-ferita-en.png
+  width: 1200
+  height: 630
 ---
 
 In the beginning it was Galileo, explaining to us that the universe does not revolve around us. Then came Darwin, explaining to us that we are not special creatures made in the image and likeness of a superior being — we simply randomly took a different evolutionary branch. Then it was Freud's turn to explain that we have a very cumbersome unconscious and that we are not masters of our own house.
 
-Now it's AI's turn to explain that the ability to think has nothing mystical, special, or unfathomable about it. The idea that advanced cognitive abilities can only be achieved through an impenetrable and incredibly complex structure now appears dated. A rudimentary and partial reproduction of the human brain has already passed the Turing test. Not only are we no longer able to tell whether the entity in front of us is a human or a machine, but it is more capable than us of solving 98% of problems.
+Now it's AI's turn to explain that the ability to think has nothing mystical, special, or unfathomable about it. The idea that advanced cognitive abilities can only be achieved through an impenetrable and incredibly complex structure now appears dated. A rudimentary and partial reproduction of the human brain has already passed the Turing test. Often we can no longer tell whether the entity in front of us is a human or a machine.
 
 Three narcissistic wounds — cosmological, biological, psychological — and now a fourth: **the cognitive one**.
 

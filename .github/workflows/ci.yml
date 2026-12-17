@@ -1,0 +1,46 @@
+# Compila il sito e lancia i test a ogni push e pull request.
+# GitHub Pages pubblica comunque per conto suo: se questo controllo fallisce,
+# GitHub ti manda una mail e l'errore va corretto con un nuovo commit.
+name: Build e test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Build Jekyll
+        run: bundle exec jekyll build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dipendenze Python
+        run: pip install pyyaml
+
+      - name: Risorse locali e link interni
+        run: python3 _tests/local_assets.py _site
+
+      - name: Front matter degli articoli
+        run: python3 _tests/posts.py
+
+      - name: Cifre nel testo coerenti con i dati
+        run: python3 _tests/numeri_articoli.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Modelli JavaScript
+        run: node --test _tests/*.test.cjs

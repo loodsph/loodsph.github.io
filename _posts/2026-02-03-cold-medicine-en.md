@@ -3,13 +3,19 @@ layout: post
 title: Cold medicine
 seo_title: "Oral phenylephrine and pseudoephedrine for a stuffy nose"
 date: 2026-02-03 10:00:00 +0100
-categories: [science, health]
+categories: [farmacologia]
 tags: [chemistry, medicine, phenylephrine, pseudoephedrine]
 description: "What works and what doesn't."
 pixel_icon: "raffreddore.png"
 smooth_image: true
 lang: en
 ref: cold-medicine
+redirect_from:
+  - /science/health/2026/02/03/cold-medicine-en.html
+image:
+  path: /assets/social/cold-medicine-en.png
+  width: 1200
+  height: 630
 ---
 
 >"The cold goes away in a week without medication and in seven days with medication."

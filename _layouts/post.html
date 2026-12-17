@@ -40,6 +40,15 @@ layout: default
     {{ content }}
   </div>
 
+  {%- assign reply_subject = page.display_title | default: page.title | prepend: 'Re: ' | url_encode | replace: '+', '%20' -%}
+  <aside class="post-reply">
+    {%- if page.lang == 'en' %}
+    <p>Spotted a mistake, have a question or a story of your own? <a href="mailto:{{ site.email }}?subject={{ reply_subject }}">Write to me</a>.</p>
+    {%- else %}
+    <p>Hai trovato un errore, hai una domanda o una storia da raccontarmi? <a href="mailto:{{ site.email }}?subject={{ reply_subject }}">Scrivimi</a>.</p>
+    {%- endif %}
+  </aside>
+
   {%- assign same_lang_posts = site.posts | where: "lang", page.lang | sort: "date" -%}
   {%- assign suggestion = site.data.reading.next[page.ref] -%}
   {%- assign archive = site.pages | where: "layout", "archive" | where: "lang", page.lang | first -%}

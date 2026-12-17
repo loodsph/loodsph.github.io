@@ -3,16 +3,22 @@ layout: post
 title: "Reverse engineering gnocchi"
 seo_title: "The chemistry of perfect gnocchi: potatoes, starch, and thermodynamics"
 date: 2026-03-16 15:00:00 +0100
-categories: [science, cooking]
+categories: [cucina, scienza]
 tags: [chemistry, thermodynamics, food-science, gnocchi]
 description: "A practical analysis of tradition to get the best out of it"
 pixel_icon: "gnocchi.png"
 smooth_image: true
 lang: en
 ref: gnocchi
+redirect_from:
+  - /science/cooking/2026/03/16/gnocchi-en.html
+image:
+  path: /assets/social/gnocchi-en.png
+  width: 1200
+  height: 630
 ---
 
-There is a scene in *Ratatouille* that perfectly illustrates the [neurobiology of memory](https://loodsph.github.io/complexity/filosofia/psychology/2026/01/13/bugs-bunny.html). A simple dish that, in a fraction of a second, physically brings him back to his childhood kitchen. It's the [Proust effect](https://en.wikipedia.org/wiki/Proustian_memory), pure biochemistry.
+There is a scene in *Ratatouille* that perfectly illustrates the [neurobiology of memory]({% post_url 2026-01-18-bugs-bunny-en %}). A simple dish that, in a fraction of a second, physically brings him back to his childhood kitchen. It's the [Proust effect](https://en.wikipedia.org/wiki/Proustian_memory), pure biochemistry.
 
 For me, that trigger has the shape and texture of gnocchi.
 

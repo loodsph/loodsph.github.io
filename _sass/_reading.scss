@@ -165,6 +165,16 @@ details.post-toc {
   li + li { border-top: 1px solid var(--border-color); }
 }
 
+.post-reply {
+  margin-top: 2.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--brand-color);
+  border-radius: 0 8px 8px 0;
+  background: var(--intro-bg);
+  p { margin: 0; }
+  a { font-weight: 600; }
+}
+
 .related-posts {
   margin-top: 3rem;
   border-top: 1px solid var(--border-color);

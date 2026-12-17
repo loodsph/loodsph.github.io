@@ -10,6 +10,12 @@ pixel_icon: "ketamine.png"
 smooth_image: true
 lang: en
 ref: ketamine
+redirect_from:
+  - /farmacologia/2026/10/25/ketamine-en.html
+image:
+  path: /assets/social/ketamine-en.png
+  width: 1200
+  height: 630
 ---
 
 I find ketamine an extremely fascinating molecule.

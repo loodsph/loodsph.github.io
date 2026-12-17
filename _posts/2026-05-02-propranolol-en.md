@@ -10,6 +10,12 @@ pixel_icon: "free_will.png"
 smooth_image: true
 lang: en
 ref: propranolol
+redirect_from:
+  - /farmacologia/filosofia/2026/05/02/propranolol-en.html
+image:
+  path: /assets/social/propranolol-en.png
+  width: 1200
+  height: 630
 ---
 
 ## Philosophical part
@@ -34,11 +40,11 @@ I can already hear the criticisms: *"You don't need drugs to solve problems, it'
 
 Give me the benefit of the doubt:
 
-Drugs, as seen in [previous posts](https://loodsph.github.io/farmacologia/2026/03/31/cytisine.html), act by binding to receptors. **Propranolol** is a drug that reduces heart rate in those who take it by blocking some receptors stimulated by adrenaline (in particular, it blocks β-adrenergic receptors). These receptors are also present in the brain. We have all experienced an "adrenaline rush" (it's not really adrenaline, but you get the point). Propranolol has the interesting ability (due to its lipophilicity) to reach the brain and bind to these receptors.
+Drugs, as seen in [previous posts]({% post_url 2026-04-02-cytisine-en %}), act by binding to receptors. **Propranolol** is a drug that reduces heart rate in those who take it by blocking some receptors stimulated by adrenaline (in particular, it blocks β-adrenergic receptors). These receptors are also present in the brain. We have all experienced an "adrenaline rush" (it's not really adrenaline, but you get the point). Propranolol has the interesting ability (due to its lipophilicity) to reach the brain and bind to these receptors.
 
 Following a traumatic event, a bereavement, but also a heartbreak (ironic that a heart drug also helps with "broken hearts"), massive doses of neurotransmitters are released.
 
-A memory is a [complex thing](https://loodsph.github.io/complexity/filosofia/psychology/2026/01/13/bugs-bunny.html). When we recall a memory, various areas of the brain activate: the **hippocampus**, the more "rational" area that processes facts, and the **amygdala**, the more "emotional" area that recalls the emotions linked to the memory. Interfering with the amygdala doesn't change the facts, but the emotions we associate with them.
+A memory is a [complex thing]({% post_url 2026-01-18-bugs-bunny-en %}). When we recall a memory, various areas of the brain activate: the **hippocampus**, the more "rational" area that processes facts, and the **amygdala**, the more "emotional" area that recalls the emotions linked to the memory. Interfering with the amygdala doesn't change the facts, but the emotions we associate with them.
 
 Trauma makes sense. It makes us run away when we find ourselves in a previously experienced situation that we know is dangerous. It's an important thing: avoiding moderate trauma at all costs is a problem. Living in a bubble is not a good idea. However, it can happen that the response is disproportionate, and I don't believe that suffering uselessly serves any purpose.
 

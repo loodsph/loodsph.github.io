@@ -6,8 +6,11 @@ author: Ludovico
 email: epinephrine04@gmail.com
 url: "https://loodsph.github.io"
 theme: minima
+permalink: /:year/:month/:day/:title:output_ext
+
 plugins:
   - jekyll-seo-tag
+  - jekyll-redirect-from
   - jekyll-sitemap
   - jekyll-feed
 

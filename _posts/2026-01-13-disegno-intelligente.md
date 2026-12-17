@@ -3,13 +3,19 @@ layout: post
 title: Il disegno intelligente
 seo_title: "Modello Gray-Scott e morfogenesi: la matematica dell'emergenza"
 date: 2026-01-13 10:00:00 +0100
-categories: [complexity, filosofia, math]
+categories: [scienza, filosofia]
 tags: [gray-scott, turing, emergenza, chaos-theory]
 description: "Tutto è troppo perfetto, o forse no"
 pixel_icon: "disegno_intelligente.png"
 smooth_image: true
 lang: it
 ref: intelligent-design
+redirect_from:
+  - /complexity/filosofia/math/2026/01/13/disegno-intelligente.html
+image:
+  path: /assets/social/disegno-intelligente.png
+  width: 1200
+  height: 630
 ---
 
 Ho disegnato un esperimento che si può fare in pochi minuti su uno schermo.
