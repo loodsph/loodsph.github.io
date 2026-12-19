@@ -8,8 +8,8 @@ image:
   height: 630
 ---
 <h1>
-  <span data-ui-lang="it">Sbagliare, ragionare, riprovare<span class="home-period">.</span></span>
-  <span data-ui-lang="en">Make mistakes, reason, try again<span class="home-period">.</span></span>
+  <span data-ui-lang="it">Sbagliare, ragionare, riprovare.</span>
+  <span data-ui-lang="en">Make mistakes, reason, try again.</span>
 </h1>
 <p>
   <span data-ui-lang="it">Lavoro in laboratorio. A casa faccio più o meno la stessa cosa, <span class="home-ending">con gli gnocchi e con le mie convinzioni.</span></span>
