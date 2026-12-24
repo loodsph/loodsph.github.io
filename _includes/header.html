@@ -31,7 +31,7 @@
 
     {%- if page_paths -%}
       <nav class="site-nav">
-        <button class="theme-toggle" aria-label="Cambia tema chiaro/scuro" title="Cambia tema">
+        <button class="theme-toggle" aria-label="{% if page.lang == 'en' %}Toggle light and dark mode{% else %}Cambia tema chiaro/scuro{% endif %}">
           <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -110,6 +110,15 @@
 
     // Language toggle
     (function() {
+      function localizeControls(lang) {
+        var theme = document.querySelector('.theme-toggle');
+        theme.title = lang === 'en' ? 'Toggle light and dark mode' : 'Cambia tema chiaro/scuro';
+        theme.setAttribute('aria-label', theme.title);
+        {% if page.url == '/404.html' %}
+        document.title = (lang === 'en' ? 'Page not found' : 'Pagina non trovata') + ' | ' + {{ site.title | jsonify }};
+        {% endif %}
+      }
+      localizeControls(document.documentElement.lang);
       var btn = document.querySelector('.lang-toggle');
       if (!btn) return;
 
@@ -124,6 +133,7 @@
         } else {
           root.lang = next;
           root.setAttribute('data-lang', next);
+          localizeControls(next);
         }
       });
     })();

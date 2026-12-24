@@ -413,7 +413,7 @@ Premi play. Aspetta qualche migliaio di iterazioni (è veloce).
 </script>
 {% endraw %}
 
-Dal nulla emergono macchie, strisce, labirinti, strutture che si dividono come cellule. Pattern che sembrano progettati da un artista, o copiati dalla pelle di un leopardo, dalle conchiglie marine, dalle impronte digitali.
+Togliete la spunta alla perturbazione iniziale e ripartite. Con $u=1$ e $v=0$ ovunque, lo schermo resta uniforme. Rimettete la spunta e ripartite. Al centro ho cambiato le concentrazioni e ho aggiunto un po’ di rumore. È da questa [perturbazione di ampiezza finita](https://arxiv.org/abs/patt-sol/9304003) che, con i parametri adatti, emergono macchie e labirinti.
 
 Chi li ha disegnati? **Nessuno.**
 
@@ -426,10 +426,6 @@ Le equazioni sembrano complesse, ma sono quasi banali:
 $\dfrac{\partial u}{\partial t} = D_u \nabla^2 u - uv^2 + F(1-u)$
 
 $\dfrac{\partial v}{\partial t} = D_v \nabla^2 v + uv^2 - (F + k)v$ 
-
-Matematicamente, il sistema Gray-Scott descrive come due quantità cambiano nel tempo e nello spazio.
-
-# **Il Modello Matematico del Gray-Scott**
 
 Matematicamente, il sistema Gray-Scott descrive come **due quantità cambiano nel tempo e nello spazio**.
 
@@ -511,13 +507,13 @@ Non c’è caso. Non c’è progetto. **C’è matematica.**
 
 ## Turing e la morfogenesi
 
-Nel 1952, Alan Turing — sì, lo stesso Turing della macchina di Turing e della decifrazione di Enigma — pubblicò un paper rivoluzionario intitolato *“The Chemical Basis of Morphogenesis”*.
+Nel 1952, Alan Turing — sì, lo stesso Turing della macchina di Turing e della decifrazione di Enigma — pubblicò un paper rivoluzionario intitolato [The Chemical Basis of Morphogenesis](https://doi.org/10.1098/rstb.1952.0012).
 
-Turing dimostrò matematicamente che se hai due sostanze (un “attivatore” e un “inibitore”) che diffondono a velocità diverse, l’equilibrio uniforme diventa instabile. Piccole fluttuazioni casuali vengono amplificate invece che smorzate. E il sistema “precipita” spontaneamente in configurazioni strutturate.
+Turing mostrò che, in certe condizioni, la diffusione può rendere instabile un equilibrio uniforme che senza diffusione sarebbe stabile. Alcune piccole fluttuazioni allora crescono. Avere due sostanze che si diffondono a velocità diverse, da solo, non basta.
 
-Sessant’anni dopo, i biologi hanno trovato esattamente questi meccanismi in azione: nelle strisce delle zebre, nelle dita delle mani, nella disposizione dei follicoli piliferi.
+Il nome qui gioca un brutto scherzo. Nel [pesce zebra](https://elifesciences.org/articles/14239) si sono studiate sperimentalmente le interazioni tra cellule pigmentate che contribuiscono a formare le strisce. Per la zebra con gli zoccoli la somiglianza con lo schermo resta un’analogia.
 
-La natura usa lo stesso trucco del nostro modello Gray-Scott. Non perché qualcuno l’abbia programmata così, ma perché è una conseguenza matematica inevitabile di come funzionano reazione e diffusione.
+Come si formano le strisce sul singolo animale e come si sono evolute nella sua popolazione sono due domande diverse. Per la seconda entra in gioco anche la **selezione naturale**. Se una variante ereditaria influisce sul numero di discendenti, la sua frequenza può cambiare nel corso delle generazioni.
 
 ## Diventare adulti
 

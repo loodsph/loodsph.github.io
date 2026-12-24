@@ -1,0 +1,44 @@
+<div id="cmp-text" aria-live="polite"></div>
+<script>
+(function () {
+  // Lindson et al. (2023), Summary of findings. OR and 95% credible interval vs control.
+  const estimates = {
+    citisina: [2.21, 1.66, 2.97], vareniclina: [2.33, 2.02, 2.68],
+    nrt: [1.93, 1.61, 2.34], bupropione: [1.43, 1.26, 1.62]
+  };
+  const selects = [...document.querySelectorAll('#cmp-widget select')];
+  const output = document.getElementById('cmp-text');
+  const fmt = n => n.toLocaleString('{{ page.lang }}', {minimumFractionDigits: 2});
+  const position = n => (n - 1) * 50 + '%';
+  function compare() {
+    output.replaceChildren();
+    for (const select of selects) {
+      const [or, lo, hi] = estimates[select.value];
+      const row = document.createElement('div');
+      row.style.marginBottom = '1em';
+      const label = document.createElement('strong');
+      label.textContent = select.selectedOptions[0].text;
+      row.append(label, ' · OR ' + fmt(or) + ' (' + fmt(lo) + '–' + fmt(hi) + ')');
+      const track = document.createElement('div');
+      track.setAttribute('aria-hidden', 'true');
+      track.style.cssText = 'position:relative;height:1.2em;margin:.4em 0;border-inline:1px solid currentColor;background:linear-gradient(to right,transparent 49.8%,currentColor 50%,transparent 50.2%)';
+      const interval = document.createElement('div');
+      interval.style.cssText = 'position:absolute;top:calc(50% - 2px);height:4px;background:currentColor';
+      interval.style.left = position(lo);
+      interval.style.width = (hi - lo) * 50 + '%';
+      const point = document.createElement('span');
+      point.style.cssText = 'position:absolute;top:50%;transform:translate(-50%,-50%);width:1em;height:1em;border-radius:50%;background:#16887d;border:1px solid currentColor';
+      point.style.left = position(or);
+      track.append(interval, point);
+      row.append(track);
+      output.append(row);
+    }
+    const axis = document.createElement('div');
+    axis.style.cssText = 'display:flex;justify-content:space-between';
+    axis.innerHTML = '<span>1</span><span>2</span><span>3</span>';
+    output.append(axis);
+  }
+  selects.forEach(select => select.addEventListener('change', compare));
+  compare();
+})();
+</script>

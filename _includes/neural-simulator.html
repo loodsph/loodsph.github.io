@@ -1,0 +1,255 @@
+<script>
+(function() {
+    const english = '{{ page.lang }}' === 'en';
+    const WIDTH = 400, HEIGHT = 400;
+    const CANNON_X = 30, CANNON_Y = HEIGHT - 30;
+    const LOSS_THRESHOLD = 5.0, GRAD_CLIP = 5.0, EPS = 1e-4;
+    const BATCH_X_MIN = 80, BATCH_X_MAX = 380, BATCH_Y_MIN = 30, BATCH_Y_MAX = 320;
+
+    class NeuralNetwork {
+        constructor(layerSizes) {
+            this.layerSizes = layerSizes;
+            this.weights = []; this.biases = [];
+            this.nodeValues = []; this.activations = []; this.preActivations = [];
+            for (let i = 0; i < layerSizes.length - 1; i++) {
+                const fi = layerSizes[i], fo = layerSizes[i+1];
+                const s = Math.sqrt(2.0 / (fi + fo));
+                this.weights.push(new Array(fi*fo).fill(0).map(() => (Math.random()*2-1)*s));
+                this.biases.push(new Array(fo).fill(0));
+            }
+        }
+        predict(inputs) {
+            this.activations = [[...inputs]]; this.preActivations = [null];
+            let current = [...inputs];
+            for (let i = 0; i < this.weights.length; i++) {
+                const inS = this.layerSizes[i], outS = this.layerSizes[i+1];
+                const W = this.weights[i], B = this.biases[i];
+                const pre = new Array(outS), post = new Array(outS);
+                for (let o = 0; o < outS; o++) {
+                    let sum = B[o];
+                    for (let n = 0; n < inS; n++) sum += current[n] * W[n*outS+o];
+                    pre[o] = sum;
+                    post[o] = (i === this.weights.length-1) ? sum : Math.tanh(sum);
+                }
+                this.preActivations.push(pre); this.activations.push(post); current = post;
+            }
+            this.nodeValues = this.activations; return current;
+        }
+        backward(outputGradients, lr, destination = this) {
+            let delta = [...outputGradients];
+            for (let i = this.weights.length-1; i >= 0; i--) {
+                const inS = this.layerSizes[i], outS = this.layerSizes[i+1];
+                const prevAct = this.activations[i], W = this.weights[i];
+                const nextDelta = new Array(inS).fill(0);
+                for (let n = 0; n < inS; n++) {
+                    for (let o = 0; o < outS; o++) nextDelta[n] += delta[o] * W[n*outS+o];
+                    if (i > 0) { const a = this.activations[i][n]; nextDelta[n] *= (1-a*a); }
+                }
+                for (let o = 0; o < outS; o++) {
+                    destination.biases[i][o] -= lr * delta[o];
+                    for (let n = 0; n < inS; n++) destination.weights[i][n*outS+o] -= lr * delta[o] * prevAct[n];
+                }
+                delta = nextDelta;
+            }
+        }
+        clone() {
+            const c = Object.create(NeuralNetwork.prototype);
+            c.layerSizes = this.layerSizes;
+            c.weights = this.weights.map(l => [...l]); c.biases = this.biases.map(l => [...l]); return c;
+        }
+        mutate(rate) {
+            for (let i = 0; i < this.weights.length; i++) {
+                for (let j = 0; j < this.weights[i].length; j++) if (Math.random()<0.1) this.weights[i][j] += (Math.random()*2-1)*rate;
+                for (let j = 0; j < this.biases[i].length; j++) if (Math.random()<0.1) this.biases[i][j] += (Math.random()*2-1)*rate;
+            }
+        }
+    }
+
+    function sigmoid(x) { return 1.0/(1.0+Math.exp(-x)); }
+    function mapOutputsToPhysics(raw) {
+        return { angle: sigmoid(raw[0]||0)*1.45+0.05, force: sigmoid(raw[1]||0)*40+5 };
+    }
+    function getInputs(tx, ty, size) {
+        const inp = new Array(size).fill(0);
+        if (size>0) inp[0]=(tx-CANNON_X)/200; if (size>1) inp[1]=-(ty-CANNON_Y)/200; return inp;
+    }
+    function calcTraj(angle, force, tx, ty) {
+        let sx=CANNON_X,sy=CANNON_Y,vx=Math.cos(angle)*force,vy=-Math.sin(angle)*force,minD=Infinity;
+        const path=[];
+        for (let t=0;t<180;t++) { sx+=vx;sy+=vy;vy+=0.5; path.push({x:sx,y:sy}); const d=Math.hypot(sx-tx,sy-ty); if(d<minD)minD=d; if(sy>HEIGHT+50||sx>WIDTH+50)break; }
+        return {path,minDist:minD};
+    }
+    function lossFor(raw,tx,ty) { const p=mapOutputsToPhysics(raw); return calcTraj(p.angle,p.force,tx,ty).minDist**2; }
+    function outGrads(raw,tx,ty) {
+        const g=[];
+        for (let i=0;i<raw.length;i++) { const pl=[...raw],mn=[...raw]; pl[i]+=EPS;mn[i]-=EPS; g.push(Math.max(-GRAD_CLIP,Math.min(GRAD_CLIP,(lossFor(pl,tx,ty)-lossFor(mn,tx,ty))/(2*EPS)))); }
+        return g;
+    }
+    function genBatch(n) {
+        const t=[]; for(let i=0;i<n;i++) t.push({x:BATCH_X_MIN+Math.random()*(BATCH_X_MAX-BATCH_X_MIN),y:BATCH_Y_MIN+Math.random()*(BATCH_Y_MAX-BATCH_Y_MIN)}); return t;
+    }
+
+    const netCanvas=document.getElementById('nnNetworkCanvas'), netCtx=netCanvas.getContext('2d');
+    const simCanvas=document.getElementById('nnSimCanvas'), simCtx=simCanvas.getContext('2d');
+    const lossText=document.getElementById('nnLossText'), epochText=document.getElementById('nnEpochText');
+    const statusText=document.getElementById('nnStatusText'), methodBadge=document.getElementById('nnMethodBadge');
+    const speedInput=document.getElementById('nnSpeedRange'), speedValD=document.getElementById('nnSpeedVal');
+    const lrInput=document.getElementById('nnLrRange'), lrValD=document.getElementById('nnLrVal');
+    const lrBox=document.getElementById('nnLrControlBox');
+    const bsInput=document.getElementById('nnBatchRange'), bsValD=document.getElementById('nnBatchVal');
+    const bsBox=document.getElementById('nnBatchSizeBox');
+    const mToggle=document.getElementById('nnMethodToggle'), bToggle=document.getElementById('nnBatchToggle');
+    const lEvo=document.getElementById('nnLabelEvo'), lBp=document.getElementById('nnLabelBp');
+    const lSingle=document.getElementById('nnLabelSingle'), lBatch=document.getElementById('nnLabelBatch');
+    const sEditor=document.getElementById('nnStructureEditor');
+
+    let brain,bestBrain,bestError,target={x:300,y:150};
+    let curLoss=Infinity,batchLoss=Infinity,isTraining=true;
+    let speed=5,spdAcc=0,lr=0.005,epoch=0;
+    let useBP=true,useBatch=false,batchSize=16,batchTargets=[];
+    let topo=[2,4,4,2];
+
+    speedInput.addEventListener('input',e=>{speed=parseFloat(e.target.value);speedValD.innerText=speed;});
+    lrInput.addEventListener('input',e=>{lr=Math.pow(10,parseFloat(e.target.value));lrValD.innerText=lr.toPrecision(3);});
+    bsInput.addEventListener('input',e=>{batchSize=parseInt(e.target.value);bsValD.innerText=batchSize;batchTargets=[];batchLoss=Infinity;bestError=Infinity;});
+    mToggle.addEventListener('change',e=>{useBP=e.target.checked;updateUI();resetSim();});
+    bToggle.addEventListener('change',e=>{useBatch=e.target.checked;updateUI();resetSim();});
+    document.getElementById('nnResetBtn').addEventListener('click',()=>resetSim());
+
+    function updateUI() {
+        if(useBP){lBp.className='nn-toggle-label active-bp';lEvo.className='nn-toggle-label inactive';methodBadge.className='nn-method-badge backprop';methodBadge.innerText=useBatch?(english?'Batch Backprop':'Backprop Batch'):'Backprop';lrBox.classList.remove('hidden');}
+        else{lBp.className='nn-toggle-label inactive';lEvo.className='nn-toggle-label active-evo';methodBadge.className='nn-method-badge evolution';methodBadge.innerText=useBatch?(english?'Batch Evolution':'Evoluzione Batch'):(english?'Evolution':'Evoluzione');lrBox.classList.add('hidden');}
+        if(useBatch){lBatch.className='nn-toggle-label active-batch';lSingle.className='nn-toggle-label inactive';bsBox.classList.remove('hidden');}
+        else{lBatch.className='nn-toggle-label inactive';lSingle.className='nn-toggle-label active-batch';bsBox.classList.add('hidden');}
+    }
+
+    function renderEditor() {
+        sEditor.innerHTML='';
+        topo.forEach((cnt,idx)=>{
+            const isIn=idx===0,isOut=idx===topo.length-1,isHid=!isIn&&!isOut;
+            const col=document.createElement('div');
+            col.className=`nn-layer-column ${isIn?'input-layer':isHid?'hidden-layer':'output-layer'}`;
+            const t=document.createElement('div');t.className='nn-layer-title';
+            t.innerText=isIn?'Input':isOut?'Output':'Hidden '+idx; col.appendChild(t);
+            const bp=document.createElement('button');bp.className='nn-btn-circle';bp.innerText='+';
+            bp.onclick=()=>updTopo('inc',idx); col.appendChild(bp);
+            const cd=document.createElement('div');cd.className='nn-neuron-count';cd.innerText=cnt; col.appendChild(cd);
+            const bm=document.createElement('button');bm.className='nn-btn-circle';bm.innerText='-';
+            bm.onclick=()=>updTopo('dec',idx); if(cnt<=1)bm.disabled=true; col.appendChild(bm);
+            if(isHid){const bd=document.createElement('button');bd.className='nn-btn-remove-layer';bd.innerHTML='&times;';bd.onclick=()=>updTopo('del',idx);col.appendChild(bd);}
+            sEditor.appendChild(col);
+        });
+        const ba=document.createElement('button');ba.className='nn-btn-add-layer';ba.innerText='+';
+        ba.onclick=()=>updTopo('add'); sEditor.insertBefore(ba,sEditor.lastChild);
+    }
+
+    function updTopo(a,i){
+        if(a==='inc')topo[i]++;else if(a==='dec'&&topo[i]>1)topo[i]--;
+        else if(a==='add')topo.splice(topo.length-1,0,3);else if(a==='del')topo.splice(i,1);
+        initBrain();renderEditor();
+    }
+    function initBrain(){brain=new NeuralNetwork(topo);bestBrain=brain.clone();bestError=Infinity;curLoss=Infinity;batchLoss=Infinity;isTraining=true;epoch=0;spdAcc=0;batchTargets=[];}
+    function resetSim(){initBrain();}
+
+    function trainSingleBP(n){const inp=getInputs(target.x,target.y,brain.layerSizes[0]);for(let k=0;k<n;k++){const r=brain.predict(inp);brain.backward(outGrads(r,target.x,target.y),lr);epoch++;}if(n>0){const o=brain.predict(inp),p=mapOutputsToPhysics(o);curLoss=calcTraj(p.angle,p.force,target.x,target.y).minDist;}}
+    function distance(net, point) {
+        const input = getInputs(point.x, point.y, net.layerSizes[0]);
+        const shot = mapOutputsToPhysics(net.predict(input));
+        return calcTraj(shot.angle, shot.force, point.x, point.y).minDist;
+    }
+    function trainSingleEvo(n) {
+        if (!Number.isFinite(bestError)) bestError = distance(bestBrain, target);
+        for (let k=0; k<n; k++) {
+            const candidate = bestBrain.clone();
+            candidate.mutate(0.2);
+            const error = distance(candidate, target);
+            if (error < bestError) { bestBrain = candidate; bestError = error; }
+            epoch++;
+        }
+        brain = bestBrain;
+        curLoss = bestError;
+    }
+    function meanDistance(net, batch) {
+        return batch.reduce((sum, point) => sum + distance(net, point), 0) / batch.length;
+    }
+    function trainBatchBP(n) {
+        for (let k=0; k<n; k++) {
+            batchTargets = genBatch(batchSize);
+            // Evaluate all gradients at the same weights. Accumulate scaled steps on a copy.
+            const next = brain.clone();
+            for (const point of batchTargets) {
+                const input = getInputs(point.x, point.y, brain.layerSizes[0]);
+                const raw = brain.predict(input);
+                brain.backward(outGrads(raw, point.x, point.y), lr / batchTargets.length, next);
+            }
+            brain = next;
+            epoch++;
+        }
+        if (n > 0) {
+            batchLoss = meanDistance(brain, batchTargets);
+            curLoss = distance(brain, target);
+        }
+    }
+    function trainBatchEvo(n) {
+        for (let k=0; k<n; k++) {
+            batchTargets = genBatch(batchSize);
+            const candidate = bestBrain.clone();
+            candidate.mutate(0.2);
+            // Scores are comparable only on the same set of targets.
+            const incumbentLoss = meanDistance(bestBrain, batchTargets);
+            const candidateLoss = meanDistance(candidate, batchTargets);
+            if (candidateLoss < incumbentLoss) bestBrain = candidate;
+            batchLoss = Math.min(incumbentLoss, candidateLoss);
+            epoch++;
+        }
+        brain = bestBrain;
+        curLoss = distance(brain, target);
+    }
+
+    function drawNet(nn){
+        netCtx.clearRect(0,0,WIDTH,HEIGHT);netCtx.font="bold 12px 'Segoe UI',sans-serif";netCtx.textAlign="center";netCtx.textBaseline="middle";
+        netCtx.fillStyle="#aaa";if(nn.layerSizes[0]>0)netCtx.fillText("X",80,25);if(nn.layerSizes[0]>1)netCtx.fillText("Y",320,25);netCtx.fillText("INPUT",200,25);
+        const lc=nn.layerSizes.length,gap=(HEIGHT-80)/(lc-1),nc=[];
+        for(let l=0;l<lc;l++){const ln=[],cnt=nn.layerSizes[l],xg=WIDTH/(cnt+1),y=50+l*gap;for(let n=0;n<cnt;n++)ln.push({x:xg*(n+1),y});nc.push(ln);}
+        for(let l=0;l<lc-1;l++){const cu=nc[l],nx=nc[l+1],W=nn.weights[l];for(let i=0;i<cu.length;i++)for(let j=0;j<nx.length;j++){const w=W[i*nx.length+j],aw=Math.abs(w);if(aw<0.05)continue;netCtx.beginPath();netCtx.moveTo(cu[i].x,cu[i].y);netCtx.lineTo(nx[j].x,nx[j].y);netCtx.strokeStyle=w>0?`rgba(60,160,255,${Math.min(aw,0.85)})`:`rgba(255,100,100,${Math.min(aw,0.85)})`;netCtx.lineWidth=aw*2.5;netCtx.stroke();}}
+        const cls=['#32CD32','#FFD700','#D3D3D3'];
+        for(let l=0;l<lc;l++){const co=(l===0)?cls[0]:(l===lc-1)?"#b0b0b0":cls[1],sc=(l===0)?"rgba(50,205,50,0.6)":(l===lc-1)?"rgba(255,255,255,0.2)":"rgba(255,215,0,0.6)";for(let n=0;n<nc[l].length;n++){const p=nc[l][n];let v=0;if(nn.nodeValues[l]&&nn.nodeValues[l][n]!==undefined)v=nn.nodeValues[l][n];netCtx.shadowBlur=Math.abs(v)*15;netCtx.shadowColor=sc;netCtx.beginPath();netCtx.arc(p.x,p.y,15,0,Math.PI*2);netCtx.fillStyle=co;netCtx.fill();netCtx.shadowBlur=0;netCtx.strokeStyle="#fff";netCtx.lineWidth=2;netCtx.stroke();netCtx.fillStyle="#111";netCtx.font="bold 10px monospace";netCtx.fillText(v.toFixed(1),p.x,p.y+1);}}
+        netCtx.fillStyle="#aaa";netCtx.font="bold 12px 'Segoe UI',sans-serif";if(nn.layerSizes[lc-1]>0)netCtx.fillText("ANG",80,385);if(nn.layerSizes[lc-1]>1)netCtx.fillText(english?"FORCE":"FORZA",320,385);netCtx.fillText("OUTPUT",200,385);
+    }
+
+    function drawScene(path,angle){
+        simCtx.clearRect(0,0,WIDTH,HEIGHT);
+        if(useBatch&&batchTargets.length>0)for(const bt of batchTargets){simCtx.beginPath();simCtx.arc(bt.x,bt.y,3,0,Math.PI*2);simCtx.fillStyle="rgba(206,147,216,0.35)";simCtx.fill();}
+        for(const[r,c]of[[20,"#fff"],[16,"#111"],[12,"#00bcd4"],[8,"#f44336"],[4,"#ffeb3b"]]){simCtx.beginPath();simCtx.arc(target.x,target.y,r,0,Math.PI*2);simCtx.fillStyle=c;simCtx.fill();}
+        simCtx.save();simCtx.translate(CANNON_X,CANNON_Y);simCtx.beginPath();simCtx.arc(0,0,12,Math.PI,0);simCtx.fillStyle="#ccc";simCtx.fill();simCtx.rotate(-angle);simCtx.beginPath();simCtx.moveTo(0,-4);simCtx.lineTo(24,-4);simCtx.lineTo(24,-8);simCtx.lineTo(34,0);simCtx.lineTo(24,8);simCtx.lineTo(24,4);simCtx.lineTo(0,4);simCtx.closePath();simCtx.fillStyle="#eee";simCtx.fill();simCtx.strokeStyle="#111";simCtx.lineWidth=1;simCtx.stroke();simCtx.restore();
+        if(path&&path.length>1){simCtx.beginPath();simCtx.moveTo(path[0].x,path[0].y);for(let i=1;i<path.length;i++)simCtx.lineTo(path[i].x,path[i].y);const gr=simCtx.createLinearGradient(CANNON_X,CANNON_Y,target.x,target.y);gr.addColorStop(0,"rgba(200,240,255,0.9)");gr.addColorStop(1,"rgba(200,240,255,0.1)");simCtx.strokeStyle=gr;simCtx.lineWidth=3;simCtx.lineCap="round";simCtx.lineJoin="round";simCtx.shadowColor="#4fc3f7";simCtx.shadowBlur=10;simCtx.stroke();simCtx.shadowBlur=0;}
+    }
+
+    function loop(){
+        if(isTraining){
+            spdAcc+=speed;const it=Math.floor(spdAcc);spdAcc-=it;
+            if(useBatch){statusText.innerText=useBP?"BATCH BP...":"BATCH EVO...";statusText.style.color="#ce93d8";statusText.style.background="rgba(40,0,40,0.8)";statusText.style.border="1px solid #ce93d8";if(useBP)trainBatchBP(it);else trainBatchEvo(it);}
+            else{if(useBP){statusText.innerText="BACKPROP...";statusText.style.color="#66bb6a";statusText.style.background="rgba(0,40,0,0.8)";statusText.style.border="1px solid #66bb6a";trainSingleBP(it);}else{statusText.innerText=english?"EVOLUTION...":"EVOLUZIONE...";statusText.style.color="#ffa726";statusText.style.background="rgba(40,25,0,0.8)";statusText.style.border="1px solid #ffa726";trainSingleEvo(it);}if(curLoss<LOSS_THRESHOLD)isTraining=false;}
+        }else{statusText.innerText="LOCKED";statusText.style.color="#4fc3f7";statusText.style.background="rgba(0,40,40,0.8)";statusText.style.border="1px solid #4fc3f7";}
+        const pi=getInputs(target.x,target.y,brain.layerSizes[0]),fo=brain.predict(pi),fp=mapOutputsToPhysics(fo);
+        const res=calcTraj(fp.angle,fp.force,target.x,target.y);
+        drawNet(brain);drawScene(res.path,fp.angle);
+        lossText.innerHTML=useBatch?`PROBE: ${curLoss.toFixed(1)}<br>BATCH: ${batchLoss.toFixed(1)}`:`ERROR: ${curLoss.toFixed(1)}`;
+        epochText.innerText=useBatch?`step: ${epoch}`:`epoch: ${epoch}`;
+        requestAnimationFrame(loop);
+    }
+
+    simCanvas.addEventListener('pointerdown', e => {
+        const rect = simCanvas.getBoundingClientRect();
+        target.x = (e.clientX - rect.left) * simCanvas.width / rect.width;
+        target.y = (e.clientY - rect.top) * simCanvas.height / rect.height;
+        if (!useBatch) {
+            curLoss = bestError = Infinity;
+            isTraining = true;
+            epoch = 0;
+        }
+    });
+
+    initBrain();updateUI();renderEditor();loop();
+})();
+</script>

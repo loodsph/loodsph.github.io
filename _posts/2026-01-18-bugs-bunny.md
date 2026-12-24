@@ -23,18 +23,11 @@ Il primo errore che facciamo è pensare al cervello come a un computer o una vid
 
 La realtà è molto più affascinante: la memoria è **ricostruttiva**. Ogni volta che ricordiamo qualcosa, non stiamo "riproducendo" il passato, lo stiamo ricostruendo nel presente. In questo processo, il cervello inserisce pezzi, modifica dettagli e adatta il ricordo a ciò che sa oggi.
 
-## [Esperimento](https://www.jstor.org/stable/20182936)
+## L’esperimento
 
-A un gruppo di persone, che avevano visitato Disneyland da bambini, è stato mostrato del materiale pubblicitario. In queste pubblicità, si vedeva chiaramente Bugs Bunny sorridente che accoglieva i visitatori nel magico mondo Disney.
+Nel [secondo esperimento di Braun, Ellis e Loftus (2002)](https://faculty.washington.edu/eloftus/Articles/BraunPsychMarket02.pdf#page=17) alcuni partecipanti videro una finta pubblicità di Disneyland con Bugs Bunny.
 
-Dopo aver guardato questo materiale, ai partecipanti venne chiesto: "Ti ricordi di aver incontrato Bugs Bunny durante la tua visita a Disneyland?"
-
-Una percentuale significativa dei partecipanti (in alcuni studi fino al 30-40%) non solo rispose di "Sì", ma fornì dettagli incredibilmente vividi:
-"Sì, mi ricordo che mi ha stretto la mano."
-"Ricordo che mi ha abbracciato."
-"Ricordo che gli ho toccato le orecchie lunghe."
-
-Erano ricordi emozionanti, chiari, reali.
+Avete presente una stretta di mano? Il **16%** di chi aveva visto la pubblicità con Bugs disse di ricordare di avergli stretto la mano da bambino al parco. Negli altri due gruppi lo disse il **7%**. Sono le risposte a una domanda precisa. Il dato non ci dice quante persone sapessero raccontare l’incontro nei dettagli.
 
 C'è solo un piccolo dettaglio: **Bugs Bunny non è un personaggio Disney**.
 

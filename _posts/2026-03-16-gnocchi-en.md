@@ -18,7 +18,7 @@ image:
   height: 630
 ---
 
-There is a scene in *Ratatouille* that perfectly illustrates the [neurobiology of memory]({% post_url 2026-01-18-bugs-bunny-en %}). A simple dish that, in a fraction of a second, physically brings him back to his childhood kitchen. It's the [Proust effect](https://en.wikipedia.org/wiki/Proustian_memory), pure biochemistry.
+There is a scene in *Ratatouille* that perfectly illustrates the [neurobiology of memory]({% post_url 2026-01-18-bugs-bunny-en %}). In a fraction of a second, a simple dish takes the critic Anton Ego back to his childhood kitchen. It's the [Proust effect](https://en.wikipedia.org/wiki/Proustian_memory), pure biochemistry.
 
 For me, that trigger has the shape and texture of gnocchi.
 
@@ -30,7 +30,7 @@ And when I want to do something, I do the only thing I know how to do: I break i
 <br>
 > I've screwed up enough to know how to cook my own peace of mind.
 
-<img src="/assets/gnocchi2.jpg" alt="Gnocchi" style="border-radius: 16px; width: 100%;" />
+<img src="/assets/gnocchi2.jpg" alt="Gnocchi" width="960" height="1280" style="border-radius: 16px; width: 100%; height: auto;" />
 
 Let's start:
 
@@ -40,14 +40,13 @@ The goal is to create a solid structure that withstands boiling, but instantly c
 
 Why do we cook potatoes? To trigger a specific process: **starch gelatinization**.
 
-Raw starch is organized into compact, crystalline granules (amylose and amylopectin) that are insoluble in cold water. As the temperature rises above 60-70°C, in the presence of water, the hydrogen bonds between these molecules weaken. Water penetrates the granules, which swell enormously until they burst, releasing amylose and forming a viscous network: the gel.
+With water and heat, starch granules swell and lose some of their crystalline order. This is [gelatinization](https://pmc.ncbi.nlm.nih.gov/articles/PMC11914672/). For potato starch, 60–70 °C is a rough guide to where it can start. The timing and temperature also depend on how much water is available and the structure of the tissue.
 
 Here lies the trick with gnocchi: **we need water to gelatinize the starch, but we want the absolute bare minimum**.
 
 I've always seen potatoes boiled in water (though it works just fine in **other** preparations), a recipe dating back to when cooking methods could be counted on the fingers of one hand. I remember the somewhat uncomposed reactions when I questioned this sacred dogma.
 
-If we boil potatoes in water, the starch granules become saturated, explode, and create a watery glue. You will have to add tons of flour to dry the dough, resulting in rubber bullets.
-The *endogenous* water (the one naturally contained inside the potato) is thermodynamically perfect and sufficient to gelatinize the starch to the right point, provided no additional water enters from the outside. That's why the microwave is the answer.
+If the potatoes absorb too much water during cooking, I end up adding more flour than I need. There go my rubber bullets. In the microwave I can use the water already in the potato and let some of it evaporate without immersing it.
 
 ### Microwave physics: standing waves and operational protocol
 
@@ -89,7 +88,7 @@ Potato cells are held together by pectin, a biological glue. The reaction of pec
 * **Acidic environment:** strengthens the pectin. Potatoes remain firm.
 * **Basic (alkaline) environment:** breaks down pectin rapidly, turning the potato into a slimy mush.
 
-The exclusive use of the microwave keeps the chemical environment of the potato perfectly neutral, allowing the pectin to yield structurally in the most correct way for processing.
+In the microwave, I avoid adding acids or bases in the cooking water. A potato has its own pH. Microwaving it does not automatically bring that pH to 7.
 
 There is a detail that can ruin everything, masterfully popularized by Dario Bressanini. In potatoes, there is an enzyme called **pectinesterase** (PME). Its thermal "comfort zone" is between 50°C and 70°C.
 
@@ -106,20 +105,18 @@ Traditional recipes often include egg. In engineering terms, the egg is not an i
 Egg proteins coagulate at about 65°C, creating a rigid scaffold that "saves" the gnocco from falling apart in the pot (usually caused by using overly watery potatoes or kneading poorly). It works very well, but has a cost: it adds toughness and weight. If you use the microwave method, the egg is completely redundant and adds more water (90% of egg white is water), which undoes all the efforts made so far.
 </details>
 
-### The pot equation: Osmosis, Kinetics, and Thermal Shock
+### The pot equation
 
-The boiling moment is the final structural test. The variables are three: **Water, Pasta, and Salt**. The classic Italian proportion is 1 liter of water, 100g of pasta, 10g of salt. For gnocchi, physics forces us to make some small adjustments.
-
-* **The ban on salt in the dough (Osmosis):** **Never** salt the dough. Salt is hygroscopic: it literally pulls water out of the potato cells. Once the dough is salted, a countdown starts. After a few minutes, it will start to "weep," forcing you to use more flour. You only salt the water.
-* **The thermal mass (The Shock):** 1 liter of water for every 100g of gnocchi is not a waste, it is a requirement for thermal stability. Gnocchi cook in 90-120 seconds (when they "float back to the top"). When you plunge a cold mass into boiling water, the temperature of the system plummets. If you have little water, it will take a minute to return to a boil. During that minute at 90°C, the gnocco does not cook, but begins to disintegrate, dispersing starch. You need a huge thermal mass (abundant boiling water) to absorb the thermal shock without stopping boiling.
-* **Hacking the salt concentration (Kinetics):** Dry pasta cooks in 10-12 minutes, having plenty of time to absorb the 10g of salt dissolved in the liter of water. Gnocchi float (and therefore are cooked, as thermal expansion has reduced their density) in 1-2 minutes. The exposure time is minimal. If you haven't salted the dough to avoid ruining it, you must increase the concentration gradient in the water to flavor them in such a short time. Bring the salt to **12-15g per liter of water**.
+* **Salt.** I salt the cooking water. When the dough gets sticky, I first look at how much water the potatoes retained and how much I worked the dough. After cooking and mashing, it’s a stretch to assume every cell is intact and blame osmosis.
+* **Water.** For the same batch of gnocchi, more water means a smaller temperature drop when I add them. To return to the boil I still have to replace the heat transferred to the gnocchi. For a given amount of energy, the time depends on burner power and heat loss.
+* **Cooking.** Gnocchi still cook at 90 °C. Don’t panic if the water stops boiling for a moment. When they float, I taste one. Size and texture affect cooking time. I like 12–15 g of salt per litre of cooking water.
 
 ### Cavities and Porosity
 
 The purpose of "indenting with your fingers" (or other evil methods like the gnocchi board or the tines of a fork) is not just an aesthetic requirement:
 
-1. **Heat exchange:** The grooves drastically increase the surface/volume ratio. This allows the cooking water to transfer heat more quickly to the core of the gnocco, reducing the time spent in the pot (which is the moment we risk collapse). A bit like how coarse salt takes longer to dissolve because the water has less surface area to come into contact with compared to fine salt and therefore works with more "effort."
-2. **Porosity:** The ridges act as micro-channels that alter the surface tension of the sauce, trapping it by capillarity. A smooth gnocco literally lets the condiment slide off due to reduced viscous friction (which is why those indented on a wooden board taste better). Exactly what happens with smooth and ridged penne pasta.
+1. **Heat transfer.** Pressing a hollow into a gnocco makes its centre thinner, so heat has less distance to travel.
+2. **Sauce.** The grooves give sauce little pockets to settle in. A fork changes the shape of the gnocco. Surface tension is a property of the fluid interface.
 
 ### Flour and the time variable (T)
 
@@ -143,7 +140,7 @@ Methodical cooking means replacing hope with understanding.
 
 ### The Simulator
 
-To understand how interconnected the variables we talked about are, I wrote a predictive model. Play with the parameters below. You will immediately notice how the initial error (using a watery potato or letting it sit in boiling water too long) forces you to add flour and knead more, triggering a chain reaction that destroys the final structure by increasing the gluten load and mechanical damage to the starch.
+Try changing the potato while keeping the amount of flour fixed. How much does the score change? I chose the coefficients to illustrate how I think the variables interact. I haven’t calibrated them against texture measurements or blind tastings. The score from 0 to 100 only has meaning within this simulator.
 
 The percentage of ingredients refers to the weight of the **cooked** potatoes. Microwave cooking causes them to lose some water (typically 20%). Therefore, potatoes should be weighed peeled **after** cooking.
 
@@ -424,7 +421,7 @@ The percentage of ingredients refers to the weight of the **cooked** potatoes. M
     <div class="gs-header">
         <div class="gs-header-text">
             <h3>Structural Degradation Index</h3>
-            <p>Predictive model based on the physico-chemical variables of the dough.</p>
+            <p>Illustrative model with coefficients chosen by the author.</p>
         </div>
     </div>
 
@@ -466,7 +463,7 @@ The percentage of ingredients refers to the weight of the **cooked** potatoes. M
 
             <div class="gs-readout">
                 <span class="gs-score" id="sim-score">20</span><span class="gs-score-unit">/100</span>
-                <p class="gs-verdict" id="sim-feedback">Perfect thermodynamic balance. They will melt in your mouth.</p>
+                <p class="gs-verdict" id="sim-feedback">In the softest range of this model. Time for the fork test.</p>
             </div>
 
             <div class="gs-gauge-wrap">
@@ -596,7 +593,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let c, msg;
             if (score < 20) {
                 c = C.green;
-                msg = 'Perfect thermodynamic balance. They will melt in your mouth.';
+                msg = 'In the softest range of this model. Time for the fork test.';
             } else if (score < 45) {
                 c = C.yellow;
                 msg = domType === 'burden'  ? 'Acceptable structure, but the mass of flour is heavy.'

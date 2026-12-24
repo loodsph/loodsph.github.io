@@ -1,0 +1,70 @@
+<script>
+(() => {
+  // ISTAT, Q4 2023, tables 3, 6, 7, 9 and 10. Columns: all, new, existing.
+  const areas = {{ site.data.house_prices | jsonify }};
+  const cpi = {
+    {% for row in site.data.market_years %}{% if row.year >= 2010 and row.year <= 2023 %}{{ row.year }}: {{ row.itCPI }}, {% endif %}{% endfor %}
+  };
+  const en = '{{ page.lang }}' === 'en';
+  const names = {Italia:'Italy', 'Nord-Ovest':'North-West', 'Nord-Est':'North-East',
+    Centro:'Centre', 'Sud e Isole':'South and Islands', Milano:'Milan', Roma:'Rome', Torino:'Turin'};
+  const area = document.getElementById('areaSelect');
+  const type = document.getElementById('typeSelect');
+  const base = document.getElementById('baseYearSelect');
+  areas.forEach(({area: name}) => area.add(new Option(en ? names[name] : name, name)));
+  const format = n => n.toLocaleString(en ? 'en' : 'it', {minimumFractionDigits:1, maximumFractionDigits:1});
+  let chart;
+
+  function update() {
+    const source = areas.find(a => a.area === area.value);
+    const column = type.selectedIndex;
+    const prices = Object.fromEntries(Object.entries(source.index).map(([year, values]) => [year, values[column]]));
+    // For regions and cities ISTAT gives the change since 2010, rounded to one decimal.
+    if (source.change2010to2023) prices[2010] = prices[2023] / (1 + source.change2010to2023[column] / 100);
+    const years = Object.keys(prices).map(Number).filter(year => cpi[year] > 0).sort((a,b) => a-b);
+    const selected = Number(base.value);
+    const start = years.includes(selected) ? selected : years[0];
+    base.replaceChildren(...years.map(year => new Option(year, year, false, year === start)));
+    const nominal = years.map(x => ({x, y: 100 * prices[x] / prices[start]}));
+    const real = nominal.map(({x,y}) => ({x, y: y * cpi[start] / cpi[x]}));
+    const last = real[real.length - 1];
+    document.getElementById('convergenceText').textContent = en
+      ? 'Both series equal 100 in ' + start + '.' : 'Entrambe le serie valgono 100 nel ' + start + '.';
+    document.getElementById('trendText').textContent = en
+      ? 'Real index in ' + last.x + ' = ' + format(last.y)
+      : 'Indice reale nel ' + last.x + ' = ' + format(last.y);
+    if (chart) chart.destroy();
+    chart = new Chart(document.getElementById('myChart'), {
+      type:'line',
+      data:{datasets:[
+        {label:en ? 'Nominal' : 'Nominale', data:nominal, borderColor:'#60a5fa', backgroundColor:'#60a5fa'},
+        {label:en ? 'Real' : 'Reale', data:real, borderColor:'#f87171', backgroundColor:'#f87171', borderDash:[5,5]}
+      ]},
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        interaction:{mode:'index', intersect:false},
+        plugins:{
+          legend:{display:true, labels:{color:'#e5e7eb'}},
+          tooltip:{callbacks:{
+            title:items => String(items[0].parsed.x),
+            label:ctx => ctx.dataset.label + ' ' + format(ctx.parsed.y)
+          }}
+        },
+        scales:{
+          x:{type:'linear', min:years[0], max:last.x, ticks:{stepSize:1, callback:String, color:'#d1d5db'}, grid:{color:'#374151'}},
+          y:{ticks:{color:'#d1d5db'}, grid:{color:'#374151'}}
+        }
+      }
+    });
+  }
+  [area,type,base].forEach(select => select.addEventListener('change', update));
+  window.setChartParams = name => {
+    area.value = name;
+    type.value = 'Totale';
+    base.value = '2010';
+    update();
+    document.getElementById('chart-container-wrapper').scrollIntoView({behavior:'smooth', block:'center'});
+  };
+  update();
+})();
+</script>

@@ -1,7 +1,15 @@
 title: The Stack Trace
 description: >-
   Un blog su scienza, finanza e pensiero critico. Analisi approfondite di chimica, farmacologia, economia e complessità — con visualizzazioni interattive.
+description_en: >-
+  A blog about science, finance and critical thinking. In-depth explorations of chemistry, pharmacology, economics and complexity with interactive visualizations.
 lang: it
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
 author: Ludovico
 email: epinephrine04@gmail.com
 url: "https://loodsph.github.io"

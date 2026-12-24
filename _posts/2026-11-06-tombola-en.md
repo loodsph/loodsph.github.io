@@ -187,8 +187,6 @@ There are four rules:
 - numbers in each column increase from top to bottom;
 - cards are sold in sets of six that together contain each of the 90 numbers exactly once.
 
-*To add: a source for the rules used by commercial card sets.*
-
 A card row therefore contains at most one number from each tens group. This is the opposite of the board, where a row lies almost entirely within a single tens group.
 
 ### How the cards are generated

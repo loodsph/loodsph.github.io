@@ -40,11 +40,11 @@ The goal is a tagliatella that:
 
 From this it is clear that the ideal is a mix of flours. Through reasoning on rheology, I empirically found that a **70% 00 flour and 30% semolina** is a good mix. Right total flour strength and good roughness.
 
-Now the eggs: on average an egg (50 g) is 75% water by weight. Ideal hydration is around 30-35%. So just do egg weight × 2 and we have the weight of the flour mix to add.
+I aim for **water to make up 30–35% of the total dough weight**. My rule of thumb is to weigh the eggs without their shells and double that number to get the weight of flour.
 
 <details markdown="1">
   <summary>Some chemistry nerdiness</summary>
-Commercial flours have physiological residual moisture (around 12-14%). In 100 g of flour (mix), there is already about 13 g of water. By adding a medium 50 g egg (made up of 75% water), we introduce another 37.5 g of liquids. We reach a total of about 50.5 g of water for 150 g of total mass. This generates an absolute hydration of **33.6%**, positioning the system exactly in the middle of the optimal range.
+A 100 g portion of flour at 13% moisture already contains 13 g of water. A 50 g egg at 75% water adds 37.5 g. That makes 50.5 g of water in 150 g of dough, or **33.7% by mass**. Dividing the same total water by 100 g of flour gives 50.5%. The water added by the egg alone is 37.5% of the flour weight.
 </details>
 
 <!-- ==================== RHEOLOGICAL SIMULATOR ==================== -->
@@ -390,7 +390,7 @@ Commercial flours have physiological residual moisture (around 12-14%). In 100 g
                 <div class="ts-panel-title">Physical Parameters</div>
 
                 <div class="ts-field">
-                    <label>Hydration · <span class="ts-val" id="tw-hydration-val">33</span><span class="ts-unit">%</span></label>
+                    <label>Water in dough · <span class="ts-val" id="tw-hydration-val">33</span><span class="ts-unit">%</span></label>
                     <input type="range" id="tw-hydration" min="25" max="55" value="33" step="1">
                     <div class="ts-range-labels"><span>25% Dry</span><span>55% Liquid</span></div>
                 </div>
@@ -566,7 +566,7 @@ Commercial flours have physiological residual moisture (around 12-14%). In 100 g
                 interaction: { mode: 'index', intersect: false },
                 scales: {
                     x: {
-                        title: { display: true, text: 'Hydration (%)', color: 'gray', font: { size: 10 } },
+                        title: { display: true, text: 'Water in dough (%)', color: 'gray', font: { size: 10 } },
                         grid: { color: 'rgba(128,128,128,0.15)' },
                         ticks: { color: 'gray', font: { size: 9 } }
                     },
@@ -761,11 +761,9 @@ Commercial flours have physiological residual moisture (around 12-14%). In 100 g
 
 No salt in the dough. It goes in the cooking water. (Some traditional recipes have a bit of salt in the dough, but it's too little to have a negative effect and too little to make sense for taste.)
 
-The proteins of the gluten network (gliadins and glutenins) have surface electrical charges that slightly repel each other in solution. Adding NaCl, Na⁺ and Cl⁻ ions arrange themselves around the proteins and shield these charges (**Debye effect**). Electrostatic repulsion is reduced. Result: a more structured and less extensible gluten network.
+Salt ions screen some of the electrostatic interactions between proteins. In solution this is called **Debye screening**. In pasta dough the flour and the amount of salt matter too. Researchers have [measured changes in gluten structure and dough strength](https://pubmed.ncbi.nlm.nih.gov/30724234/).
 
-Fine for bread, not for dough to be rolled out.
-
-Second problem: the osmotic gradient. During resting (which we will see in the procedure) the water redistributes by diffusion from the more hydrated areas to the less ones. Salt draws water by osmosis and interferes with diffusion. The dough arrives at the rolling pin more uneven.
+Water redistributes as the dough rests. Dissolved salt changes water activity and can affect protein hydration. Osmosis would require a semipermeable membrane between two solutions.
 
 I recover the flavor during cooking. Zero cost.
 

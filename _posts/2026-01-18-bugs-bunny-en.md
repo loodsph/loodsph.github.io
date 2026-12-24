@@ -23,18 +23,11 @@ The first mistake we make is thinking of the brain as a computer or a video came
 
 The reality is much more fascinating: memory is **reconstructive**. Every time we remember something, we are not "playing back" the past, we are rebuilding it in the present. In this process, the brain inserts pieces, modifies details, and adapts the memory to what it knows today.
 
-## [Experiment](https://www.jstor.org/stable/20182936)
+## The experiment
 
-A group of people, who had visited Disneyland as children, were shown some advertising material. In these ads, a smiling Bugs Bunny could clearly be seen welcoming visitors to the magical world of Disney.
+In [Braun, Ellis and Loftus’s second experiment (2002)](https://faculty.washington.edu/eloftus/Articles/BraunPsychMarket02.pdf#page=17), some participants saw a fake Disneyland ad featuring Bugs Bunny.
 
-After looking at this material, the participants were asked: "Do you remember meeting Bugs Bunny during your visit to Disneyland?"
-
-A significant percentage of the participants (in some studies up to 30-40%) not only answered "Yes", but provided incredibly vivid details:
-"Yes, I remember he shook my hand."
-"I remember he hugged me."
-"I remember touching his long ears."
-
-They were emotional, clear, real memories.
+Remember shaking hands with him at the park as a child? **16%** of those who saw the Bugs ad said they did, compared with **7%** in each of the other two groups. That figure counts answers to a specific question. It doesn’t tell us how many people could describe the encounter in detail.
 
 There is only one small detail: **Bugs Bunny is not a Disney character**.
 

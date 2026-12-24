@@ -38,6 +38,12 @@ nav_exclude: true
 
 <div class="error-container">
   <h1 class="error-code">404</h1>
-  <p class="error-message">Questa pagina non esiste.</p>
-  <a href="{{ '/' | relative_url }}" class="error-link">Torna alla home</a>
+  <p class="error-message">
+    <span data-ui-lang="it">Questa pagina non esiste.</span>
+    <span data-ui-lang="en">This page does not exist.</span>
+  </p>
+  <a href="{{ '/' | relative_url }}" class="error-link">
+    <span data-ui-lang="it">Torna alla home</span>
+    <span data-ui-lang="en">Back to home</span>
+  </a>
 </div>

@@ -403,7 +403,7 @@ Press play. Wait a few thousand iterations (it's quick).
 </script>
 {% endraw %}
 
-From nothing, spots emerge, stripes, labyrinths, structures that divide like cells. Patterns that look designed by an artist, or copied from a leopard's skin, from seashells, from fingerprints.
+Uncheck the initial perturbation and reset. With $u=1$ and $v=0$ everywhere, the screen stays uniform. Check the box and reset again. I’ve changed the concentrations at the centre and added a little noise. With suitable parameters, that [finite perturbation](https://arxiv.org/abs/patt-sol/9304003) gives rise to spots and labyrinths.
 
 Who drew them? **Nobody.**
 
@@ -416,10 +416,6 @@ The equations look complex, but are almost trivial:
 $\dfrac{\partial u}{\partial t} = D_u \nabla^2 u - uv^2 + F(1-u)$
 
 $\dfrac{\partial v}{\partial t} = D_v \nabla^2 v + uv^2 - (F + k)v$ 
-
-Mathematically, the Gray-Scott system describes how two quantities change in time and space.
-
-# **The Gray-Scott Mathematical Model**
 
 Mathematically, the Gray-Scott system describes how **two quantities change in time and space**.
 
@@ -501,13 +497,13 @@ There is no chance. There is no design. **There is mathematics.**
 
 ## Turing and morphogenesis
 
-In 1952, Alan Turing — yes, the same Turing of the Turing machine and the breaking of Enigma — published a revolutionary paper titled *"The Chemical Basis of Morphogenesis"*.
+In 1952, Alan Turing — yes, the same Turing of the Turing machine and the breaking of Enigma — published a revolutionary paper titled [The Chemical Basis of Morphogenesis](https://doi.org/10.1098/rstb.1952.0012).
 
-Turing demonstrated mathematically that if you have two substances (an "activator" and an "inhibitor") diffusing at different speeds, the uniform equilibrium becomes unstable. Small random fluctuations are amplified rather than dampened. And the system "falls" spontaneously into structured configurations.
+Turing showed that under certain conditions diffusion can destabilize a uniform equilibrium that would be stable without diffusion. Some small fluctuations then grow. Different diffusion rates alone are insufficient.
 
-Sixty years later, biologists found exactly these mechanisms in action: in zebra stripes, in the fingers of hands, in the arrangement of hair follicles.
+The name can trip us up here. In [zebrafish](https://elifesciences.org/articles/14239), researchers have studied how pigment cells interact to form stripes. For the zebra with hooves, the resemblance to the screen remains an analogy.
 
-Nature uses the same trick as our Gray-Scott model. Not because someone programmed it that way, but because it is a mathematically inevitable consequence of how reaction and diffusion work.
+How stripes form on one animal and how they evolved in its population are two different questions. **Natural selection** matters for the second. If a heritable variant affects reproductive success, its frequency can change over generations.
 
 ## Growing up
 

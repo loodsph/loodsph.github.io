@@ -40,11 +40,11 @@ L'obiettivo è una tagliatella che:
 
 Da qui si è capito che l'ideale è un mix di farine. Da ragionamenti sulla reologia ho empiricamente trovato che un **70% di farina 00 e 30% di semola** sia un buon mix. Giusta forza totale della farina e buona rugosità.
 
-Ora le uova: mediamente un uovo (50 g) ha il 75% di peso in acqua. L'idratazione ideale è intorno al 30-35%. Quindi basta fare il peso delle uova × 2 e abbiamo il peso del mix di farina da aggiungere.
+Per la mia sfoglia punto al 30–35% di **acqua sul peso totale dell’impasto**. La mia regola pratica è pesare le uova senza guscio e raddoppiare quel peso per ottenere i grammi di farina.
 
 <details markdown="1">
   <summary>Nerdate un po' chimiche</summary>
-Le farine commerciali hanno un'umidità residua fisiologica (circa il 12-14%). Su 100 g di farina (mix), ci sono già circa 13 g di acqua. Aggiungendo un uovo medio da 50 g (costituito al 75% da acqua), inseriamo altri 37,5 g di liquidi. Arriviamo a un totale di circa 50,5 g di acqua su 150 g di massa complessiva. Questo genera un'idratazione assoluta del **33,6%**, posizionando il sistema esattamente al centro del range ottimale.
+Su 100 g di farina al 13% di umidità ho già 13 g d’acqua. Un uovo da 50 g al 75% d’acqua ne aggiunge 37,5. Totale, 50,5 g d’acqua su 150 g d’impasto. La frazione in massa è quindi **33,7%**. Se divido la stessa acqua totale per i 100 g di farina ottengo invece il 50,5%. L’acqua aggiunta con il solo uovo è il 37,5% del peso della farina.
 </details>
 
 <!-- ==================== SIMULATORE REOLOGICO ==================== -->
@@ -390,7 +390,7 @@ Le farine commerciali hanno un'umidità residua fisiologica (circa il 12-14%). S
                 <div class="ts-panel-title">Parametri Fisici</div>
 
                 <div class="ts-field">
-                    <label>Idratazione · <span class="ts-val" id="tw-hydration-val">33</span><span class="ts-unit">%</span></label>
+                    <label>Acqua nell’impasto · <span class="ts-val" id="tw-hydration-val">33</span><span class="ts-unit">%</span></label>
                     <input type="range" id="tw-hydration" min="25" max="55" value="33" step="1">
                     <div class="ts-range-labels"><span>25% Secco</span><span>55% Liquido</span></div>
                 </div>
@@ -566,7 +566,7 @@ Le farine commerciali hanno un'umidità residua fisiologica (circa il 12-14%). S
                 interaction: { mode: 'index', intersect: false },
                 scales: {
                     x: {
-                        title: { display: true, text: 'Idratazione (%)', color: 'gray', font: { size: 10 } },
+                        title: { display: true, text: 'Acqua nell’impasto (%)', color: 'gray', font: { size: 10 } },
                         grid: { color: 'rgba(128,128,128,0.15)' },
                         ticks: { color: 'gray', font: { size: 9 } }
                     },
@@ -761,17 +761,15 @@ Le farine commerciali hanno un'umidità residua fisiologica (circa il 12-14%). S
 
 Niente sale nell'impasto. Va nell'acqua di cottura. (In alcune ricette tradizionali un po' di sale nell'impasto c'è, ma è troppo poco per avere un effetto negativo e troppo poco per avere senso nel gusto.)
 
-Le proteine del reticolo glutinico (gliadine e glutenine) hanno cariche elettriche superficiali che in soluzione si respingono leggermente. Aggiungendo NaCl, gli ioni Na⁺ e Cl⁻ si dispongono attorno alle proteine e schermano queste cariche (**effetto Debye**). La repulsione elettrostatica si riduce. Risultato: maglia glutinica più strutturata e meno estensibile.
+Gli ioni del sale schermano parte delle interazioni elettrostatiche tra le proteine. In soluzione si parla di **schermaggio di Debye**. Nella sfoglia contano anche la farina e la quantità di sale. Si possono [misurare cambiamenti nella struttura del glutine e nella tenacità dell’impasto](https://pubmed.ncbi.nlm.nih.gov/30724234/).
 
-Va bene per il pane, per una sfoglia da laminare no.
-
-Secondo problema: il gradiente osmotico. Durante il riposo (che vedremo nel procedimento) l'acqua si redistribuisce per diffusione dalle zone più idratate a quelle meno. Il sale richiama acqua per osmosi e interferisce con la diffusione. La sfoglia arriva al matterello più disuniforme.
+Durante il riposo l’acqua si redistribuisce. Il sale disciolto cambia l’attività dell’acqua e può modificare l’idratazione delle proteine. Qui manca la membrana semipermeabile che servirebbe per parlare di osmosi tra due soluzioni.
 
 Il sapore lo recupero in cottura. Costo zero.
 
 ## PROCEDIMENTO
 
-Difficile pensare a una planetaria: il gancio farebbe fatica a prelevare bene polveri e uova con quantitativi piccoli di impasto (per impasti più abbondanti non credo ci siano problemi, ma non ho mai provato). Anche robot tipo bimby non andrebbero bene, alzerebbe troppo la temperatura. Si può pensare di fare un primo passaggio a vel 5 o 6 per 20s, non credo nulla di più. Il resto va fatto a mano.
+Difficile pensare a una planetaria: il gancio farebbe fatica a prelevare bene polveri e uova con quantitativi piccoli di impasto (per impasti più abbondanti non credo ci siano problemi, ma non ho mai provato). Anche i robot tipo Bimby alzerebbero troppo la temperatura. Si può pensare di fare un primo passaggio a vel 5 o 6 per 20s, non credo nulla di più. Il resto va fatto a mano.
 
 Le mani stirano e ripiegano la maglia glutinica allineando i legami proteici. Questa cosa risulterà importante anche dopo.
 

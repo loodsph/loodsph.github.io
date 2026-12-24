@@ -30,7 +30,7 @@ I have no intention of taking someone else’s work, remixing it, and then sayin
 
 You have to start somewhere, so I choose **F minor**. A minor key feels fairly natural for what I have in mind. The overall structure is already more or less clear as well: a few minutes, two drops — the second one deeper — a fairly prominent melody, and very simple harmony.
 
-I don’t want to turn this post into “then at bar 17 I added a hi-hat,” though. I’ll keep mainly the things that struck me as interesting or less than obvious along the way. I can work out that removing the kick in the breakdown makes sense without getting my ears dirty; what I care about is understanding **why certain things work** and, perhaps, ending up with a slightly better idea of what I’m looking for when I open a synth and find fifty knobs in front of me.
+I don’t want to turn this post into “then at bar 17 I added a hi-hat,” though. I’ll keep mainly the things that struck me as interesting or less than obvious along the way. I can tell just by listening that it makes sense to drop the kick in the breakdown. What I care about is understanding **why certain things work** and, perhaps, ending up with a slightly better idea of what I’m looking for when I open a synth and find fifty knobs in front of me.
 
 [Listen to Harness on SoundCloud](https://soundcloud.com/ludovico-comegna-3641395/harness)<br>
 [Listen to Harness on YouTube](https://www.youtube.com/watch?v=J1XlvVr2OA8)

@@ -34,31 +34,27 @@ This is a very clear example, *imho*, of how external chemistry impacts our beha
 
 ## But what do heart meds have to do with it?
 
-Premise: no official guidelines include the use of these drugs for such purposes. We must wait for the end of more concrete and concordant studies. So far the results are too conflicting.
+A word of caution. This is an area of research. The [VA/DoD guidelines](https://www.ptsd.va.gov/professional/treat/txessentials/clinician_guide_meds.asp) prioritize trauma-focused psychotherapies for post-traumatic stress disorder (PTSD). Evidence is insufficient to recommend for or against beta blockers for PTSD.
 
 I can already hear the criticisms: *"You don't need drugs to solve problems, it's all a matter of willpower"*, *"you are spoiled"*, etc...
 
 Give me the benefit of the doubt:
 
-Drugs, as seen in [previous posts]({% post_url 2026-04-02-cytisine-en %}), act by binding to receptors. **Propranolol** is a drug that reduces heart rate in those who take it by blocking some receptors stimulated by adrenaline (in particular, it blocks β-adrenergic receptors). These receptors are also present in the brain. We have all experienced an "adrenaline rush" (it's not really adrenaline, but you get the point). Propranolol has the interesting ability (due to its lipophilicity) to reach the brain and bind to these receptors.
+Drugs have many targets, including [receptors]({% post_url 2026-04-02-cytisine-en %}). **Propranolol** blocks the β₁ and β₂ receptors that respond to adrenaline and noradrenaline. That helps explain why it can slow the heart. Here’s the part I find even more interesting. It also crosses the blood–brain barrier.
 
-Following a traumatic event, a bereavement, but also a heartbreak (ironic that a heart drug also helps with "broken hearts"), massive doses of neurotransmitters are released.
-
-A memory is a [complex thing]({% post_url 2026-01-18-bugs-bunny-en %}). When we recall a memory, various areas of the brain activate: the **hippocampus**, the more "rational" area that processes facts, and the **amygdala**, the more "emotional" area that recalls the emotions linked to the memory. Interfering with the amygdala doesn't change the facts, but the emotions we associate with them.
+What we call an “adrenaline rush” involves several systems. In the brain, [noradrenaline and the amygdala](https://pubmed.ncbi.nlm.nih.gov/29764974/) help shape memories of emotionally intense events. The hippocampus helps us remember their context. Separating facts from feelings is much easier on paper than in an actual [memory]({% post_url 2026-01-18-bugs-bunny-en %}).
 
 Trauma makes sense. It makes us run away when we find ourselves in a previously experienced situation that we know is dangerous. It's an important thing: avoiding moderate trauma at all costs is a problem. Living in a bubble is not a good idea. However, it can happen that the response is disproportionate, and I don't believe that suffering uselessly serves any purpose.
 
-When we recall a memory, the amygdala activates, sending all those danger signals via adrenaline. This triggers a series of mechanisms that cause the creation of new communications between neurons. These cause the thought and the [consolidation of the memory](https://istss.org/student-perspectives-the-effect-of-beta-blockers-on-traumatic-memory-consolidation-and-reconsolidation-tara-frem-ba/). Propranolol theoretically decreases the possibility of creating these bridges.
+A new memory becomes more stable over time. That’s **consolidation**. Under certain conditions, recalling a memory can make it susceptible to change again. The process of stabilizing it again is called **reconsolidation**. What if dampening noradrenergic signalling at that point changed the emotional response to the memory?
 
 ## The three stages of propranolol
 
-[They tried](https://pubmed.ncbi.nlm.nih.gov/26454715/) administering the drug immediately after a trauma, but it produced inconsistent evidence. Perhaps because the rush at that moment is too strong.
+**Immediately after trauma.** [Pitman and colleagues](https://pubmed.ncbi.nlm.nih.gov/11822998/) studied this possibility within hours of the event. In a [later randomized trial](https://pubmed.ncbi.nlm.nih.gov/22070357/), propranolol did not significantly reduce PTSD symptoms compared with placebo in the full sample.
 
-Then they tried administering it later, when recalling the memory by reading a written text or in a short psychological session (10-15 minutes). In some cases, the results have been extraordinary: most participants lost the clinical diagnostic criteria for **PTSD** (post-traumatic stress disorder). Overall, however, the literature is still conflicting and there is no consensus.
+**During memory reactivation.** Here the participants already had PTSD. [Brunet and colleagues (2018)](https://pubmed.ncbi.nlm.nih.gov/29325446/) observed greater symptom reduction with propranolol than with placebo when given before reactivation. In [Roullet and colleagues (2021)](https://pubmed.ncbi.nlm.nih.gov/33612830/), both groups improved, with no overall advantage for the drug.
 
-For now, the treatment of trauma is not based on reconsolidation, but on **fear extinction**. During prolonged exposure sessions (usually 60-90 minutes), the repetition of the experience without a negative outcome induces a "new" inhibitory memory. This new memory overlaps the old one, but doesn't erase it. The original pathological memories remain latent and can resurface following sudden stress.
-
-If the therapeutic session is short (10-15 minutes), the memory is only reactivated and made labile (reconsolidation). In that instant, propranolol can help rewrite the original trace. If the session lasts beyond 30-45 minutes, reconsolidation is depotentiated and the extinction pathway is triggered. Extinction, however, in order to be learned needs the exact same adrenaline that propranolol blocks: administering it during a long session would risk sabotaging the therapy itself.
+**During exposure therapy.** One hypothesis is that people learn that a cue associated with the trauma can be safe in the present context. This is called *fear extinction*. Timing a session cannot tell us which mechanism is at work or whether the drug will help.
 
 {% raw %}
 <style>
@@ -120,16 +116,6 @@ If the therapeutic session is short (10-15 minutes), the memory is only reactiva
 .pw-toggle.on .pw-toggle-box::after { content: ""; position: absolute; inset: 3px; background: var(--pw-bg); }
 .pw-toggle-label { font-size: 0.8rem; font-weight: 500; }
 .pw-toggle-state { margin-left: auto; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pw-muted); }
-.pw-bars { display: grid; gap: 0.85rem; padding: 1rem; border: 1px solid var(--pw-line); margin-bottom: 0.85rem; background: var(--pw-bg); }
-.pw-bar-row { display: grid; gap: 0.35rem; }
-.pw-bar-header { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.75rem; gap: 0.5rem; }
-.pw-bar-name { font-weight: 500; }
-.pw-bar-region { color: var(--pw-muted); font-size: 0.65rem; font-style: italic; margin-left: 0.3rem; }
-.pw-bar-value { font-variant-numeric: tabular-nums; font-size: 0.72rem; color: var(--pw-muted); white-space: nowrap; }
-.pw-bar-track { height: 12px; background: var(--pw-bg); border: 1px solid var(--pw-line); position: relative; overflow: hidden; }
-.pw-bar-fill { height: 100%; width: 0%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-.pw-bar-fill.amigdala { background: var(--pw-amigdala); }
-.pw-bar-fill.vmpfc { background: var(--pw-vmpfc); }
 .pw-readout { border: 1px solid var(--pw-line); padding: 0.85rem 0.95rem; background: var(--pw-bg); }
 .pw-readout-tag { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pw-muted); margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.5rem; }
 .pw-dot { width: 7px; height: 7px; background: var(--pw-vmpfc); display: inline-block; }
@@ -138,7 +124,7 @@ If the therapeutic session is short (10-15 minutes), the memory is only reactiva
 .pw-dot.neutral { background: var(--pw-muted); }
 .pw-readout-text { font-size: 0.85rem; line-height: 1.55; }
 .pw-readout-text em { font-style: italic; color: var(--pw-amigdala); font-weight: 500; }
-.pw-footer { margin-top: 0.85rem; font-size: 0.62rem; color: var(--pw-muted); text-align: right; letter-spacing: 0.04em; }
+.pw-footer { margin-top: 0.85rem; font-size: 0.8rem; color: var(--pw-ink); text-align: left; }
 .pw-footer::before { content: "→ "; }
 @media (max-width: 480px) {
   .pw { padding: 1rem; font-size: 12.5px; }
@@ -152,15 +138,15 @@ If the therapeutic session is short (10-15 minutes), the memory is only reactiva
   <div class="pw-content">
     <div class="pw-header">
       <div class="pw-title">the three stages of propranolol</div>
-      <div class="pw-tag">simulated scenario</div>
+      <div class="pw-tag">studies and hypotheses</div>
     </div>
     <div class="pw-controls">
       <div>
-        <span class="pw-label">timing of administration</span>
-        <div class="pw-buttons" role="tablist">
+        <span class="pw-label">context</span>
+        <div class="pw-buttons" role="group">
           <button class="pw-btn active" data-time="subito">Right after<br>the trauma</button>
-          <button class="pw-btn" data-time="breve">Short session<br>(10–15 min)</button>
-          <button class="pw-btn" data-time="lunga">Long session<br>(60–90 min)</button>
+          <button class="pw-btn" data-time="breve">Reactivation</button>
+          <button class="pw-btn" data-time="lunga">Exposure</button>
         </div>
       </div>
       <div class="pw-toggle on" id="pwToggle" tabindex="0" role="switch" aria-checked="true">
@@ -169,40 +155,14 @@ If the therapeutic session is short (10-15 minutes), the memory is only reactiva
         <span class="pw-toggle-state" id="pwToggleState">active</span>
       </div>
     </div>
-    <div class="pw-bars">
-      <div class="pw-bar-row">
-        <div class="pw-bar-header">
-          <div>
-            <span class="pw-bar-name">emotional charge of memory</span>
-            <span class="pw-bar-region">amygdala</span>
-          </div>
-          <span class="pw-bar-value" id="pwAmigdalaVal">—</span>
-        </div>
-        <div class="pw-bar-track">
-          <div class="pw-bar-fill amigdala" id="pwAmigdalaFill"></div>
-        </div>
-      </div>
-      <div class="pw-bar-row">
-        <div class="pw-bar-header">
-          <div>
-            <span class="pw-bar-name">safety memory</span>
-            <span class="pw-bar-region">prefrontal cortex</span>
-          </div>
-          <span class="pw-bar-value" id="pwVmpfcVal">—</span>
-        </div>
-        <div class="pw-bar-track">
-          <div class="pw-bar-fill vmpfc" id="pwVmpfcFill"></div>
-        </div>
-      </div>
-    </div>
-    <div class="pw-readout">
+    <div class="pw-readout" aria-live="polite">
       <div class="pw-readout-tag">
         <span class="pw-dot" id="pwDot"></span>
         <span id="pwOutcome">outcome</span>
       </div>
       <div class="pw-readout-text" id="pwDescription">—</div>
     </div>
-    <div class="pw-footer">conceptual model, not clinical</div>
+    <div class="pw-footer">Propranolol is contraindicated in anyone with a history of asthma or bronchospasm. Avoid abrupt withdrawal. Discuss any treatment changes with your doctor. <a href="https://www.medicines.org.uk/emc/product/100820/smpc">Product information</a></div>
   </div>
 </div>
 
@@ -211,35 +171,26 @@ If the therapeutic session is short (10-15 minutes), the memory is only reactiva
   const widget = document.getElementById('propranololoWidget');
   if (!widget) return;
   const scenari = {
-    'subito-on': { amigdala: 88, vmpfc: 0, outcome: 'no effect', dotClass: 'neutral', desc: 'The adrenergic discharge is too intense: the drug cannot interfere with the initial consolidation. The trauma sets in anyway.' },
-    'subito-off': { amigdala: 95, vmpfc: 0, outcome: 'full consolidation', dotClass: 'bad', desc: 'The trauma is stored with full emotional charge. This is the starting condition that brings people to therapy months or years later.' },
-    'breve-on': { amigdala: 32, vmpfc: 8, outcome: 'rewriting', dotClass: 'vmpfc', desc: 'The memory is labile and propranolol intercepts the reconsolidation: the original trace is <em>rewritten</em> with less emotional charge. This is where the most surprising results live.' },
-    'breve-off': { amigdala: 82, vmpfc: 5, outcome: 'unchanged reconsolidation', dotClass: 'neutral', desc: 'Reactivating the memory makes it temporarily labile, but without the drug it sets back as it was. Nothing changes.' },
-    'lunga-on': { amigdala: 78, vmpfc: 12, outcome: 'sabotaged therapy', dotClass: 'warn', desc: 'Paradox. The new inhibitory memory needs the same adrenaline that propranolol blocks: the drug prevents the therapy from consolidating.' },
-    'lunga-off': { amigdala: 55, vmpfc: 78, outcome: 'extinction', dotClass: 'vmpfc', desc: 'Extinction: the prefrontal cortex builds a safety memory that inhibits the amygdala one. The trauma remains latent but is kept at bay — this is the current gold standard.' }
+    'subito-on': {"outcome": "Prevention", "desc": "Early treatment trials have not shown a reliable clinical benefit in preventing PTSD."},
+    'subito-off': {"outcome": "Outcomes vary", "desc": "Acute distress does not mean someone will develop PTSD. Control groups help us understand what happens without the drug."},
+    'breve-on': {"outcome": "Mixed results", "desc": "Brunet found a benefit for symptoms. In the Roullet trial, overall improvement was similar with placebo."},
+    'breve-off': {"outcome": "The control group", "desc": "In the Roullet trial, participants who received a placebo before reactivation also improved."},
+    'lunga-on': {"outcome": "Open question", "desc": "Reactivation studies do not establish whether adding propranolol to exposure therapy helps or hinders treatment."},
+    'lunga-off': {"outcome": "Learning", "desc": "During exposure, a person can learn that a cue once associated with danger is now safe."},
   };
   let state = { time: 'subito', drug: true };
   const buttons = widget.querySelectorAll('.pw-btn');
   const toggle = widget.querySelector('#pwToggle');
   const toggleState = widget.querySelector('#pwToggleState');
-  const amigdalaFill = widget.querySelector('#pwAmigdalaFill');
-  const amigdalaVal = widget.querySelector('#pwAmigdalaVal');
-  const vmpfcFill = widget.querySelector('#pwVmpfcFill');
-  const vmpfcVal = widget.querySelector('#pwVmpfcVal');
   const outcome = widget.querySelector('#pwOutcome');
   const description = widget.querySelector('#pwDescription');
   const dot = widget.querySelector('#pwDot');
   function render() {
     const key = state.time + '-' + (state.drug ? 'on' : 'off');
     const s = scenari[key];
-    amigdalaFill.style.width = s.amigdala + '%';
-    vmpfcFill.style.width = s.vmpfc + '%';
-    amigdalaVal.textContent = s.amigdala + '/100';
-    vmpfcVal.textContent = s.vmpfc + '/100';
     outcome.textContent = s.outcome;
-    description.innerHTML = s.desc;
-    dot.className = 'pw-dot ' + s.dotClass;
-    buttons.forEach(b => b.classList.toggle('active', b.dataset.time === state.time));
+    description.textContent = s.desc;
+    buttons.forEach(b => { b.classList.toggle('active', b.dataset.time === state.time); b.setAttribute('aria-pressed', b.dataset.time === state.time); });
     toggle.classList.toggle('on', state.drug);
     toggle.setAttribute('aria-checked', state.drug);
     toggleState.textContent = state.drug ? 'active' : 'inactive';
@@ -252,8 +203,6 @@ If the therapeutic session is short (10-15 minutes), the memory is only reactiva
 })();
 </script>
 {% endraw %}
-
-In some cases, qualitative interviews corroborated the quantitative data, with patients reporting the downgrading of the event from a source of daily, burning anguish to an "*anesthetized scar*", impossible to forget but incapable of generating vivid pain.
 
 If an external intervention, apparently designed for something else entirely, has an effect on such an important part of everyone's personality, can we really say we are steering the ship?
 

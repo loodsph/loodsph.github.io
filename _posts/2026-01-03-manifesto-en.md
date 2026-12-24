@@ -30,7 +30,7 @@ Smartphones and social media? Without a doubt. It doesn't help to have the bigge
 
 Social media has only amplified a [pre-existing problem]({% post_url 2026-01-18-bugs-bunny-en %}).
 
-This blog is my attempt to think in public, [slowly](https://ofdollarsanddata.com/theres-always-room-for-quality/), about things that interest me, knowing full well that thoughts are always a work in progress. I don't write to put a period, but to have a direction. What deeply interests me is the method. This blog is not an editorial project, it has no plan, it has no target audience. It doesn't look for readers: it filters them.
+This blog is my attempt to think in public, [slowly](https://ofdollarsanddata.com/theres-always-room-for-quality/), about things that interest me, knowing full well that thoughts are always a work in progress. I write to figure out where my thinking is headed. I’m happy to leave the question open. What deeply interests me is the method. This blog is not an editorial project, it has no plan, it has no target audience. It doesn't look for readers: it filters them.
 
 If a post didn't teach me something while I was writing it, I don't publish it.
 

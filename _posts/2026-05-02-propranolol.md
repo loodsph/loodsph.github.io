@@ -26,7 +26,7 @@ Non c'è un omino nell'uomo che prende decisioni, le nostre azioni sono frutto d
 
 Eppure il libero arbitrio è una percezione fortissima e pilastro fondamentale di tutta la nostra società, banalmente per punire i comportamenti violenti.
 
-Quindi giochiamo a questo gioco. Non so se esista, ma avendone percezione mi comporto come se esistesse, come se io abbia realmente potere sul mio agire.
+Quindi giochiamo a questo gioco. Non so se esista, ma avendone percezione mi comporto come se esistesse, come se io avessi realmente potere sul mio agire.
 
 Prendiamo un caso interessante. [Qui](https://www.niskanencenter.org/research-roundup-lead-exposure-causes-crime/) si analizzano gli effetti dell'avvelenamento da Piombo sulle persone. Aumenta l'aggressività e diminuisce il QI. Aumentano letteralmente i reati in una zona contaminata. Si può dire che i comportamenti di persone esposte a questo metallo siano "colpa" loro?
 
@@ -34,31 +34,27 @@ Questo è un esempio chiarissimo, *imho*, di quanto la chimica dall'esterno impa
 
 ## Ma cosa c'entrano i farmaci per il cuore?
 
-Premessa: nessuna linea guida ufficiale contiene l'utilizzo di questi farmaci a tali scopi. Bisogna aspettare la fine di studi più concreti e concordi. Fino ad ora i risultati sono troppo contrastanti.
+Una premessa. Qui parlo di una linea di ricerca. Per il disturbo da stress post-traumatico (PTSD) le [linee guida VA/DoD](https://www.ptsd.va.gov/professional/treat/txessentials/clinician_guide_meds.asp) danno priorità alle psicoterapie focalizzate sul trauma. Le prove sui betabloccanti restano insufficienti per raccomandarne o sconsigliarne l’uso nel PTSD.
 
 Già le sento le critiche: *"Non servono i farmaci per risolvere i problemi, è tutta questione di volontà"*, *"sei viziato"* ecc…
 
 Datemi il beneficio del dubbio:
 
-I farmaci, come visto in [post precedenti]({% post_url 2026-04-02-cytisine %}), agiscono legando i recettori. Il **Propranololo** è un farmaco che riduce la frequenza cardiaca in chi lo assume, bloccando alcuni recettori stimolati dall'adrenalina (in particolare blocca i recettori β-adrenergici). Questi recettori sono presenti anche nel cervello. Tutti abbiamo sperimentato la "scarica di adrenalina" (non è realmente adrenalina, ma facciamo a capirci). Il Propranololo ha l'interessante capacità (per via della sua lipofilia) di arrivare nel cervello e legare questi recettori.
+Tra i tanti bersagli dei farmaci ci sono i [recettori]({% post_url 2026-04-02-cytisine %}). Il **propranololo** blocca i recettori β₁ e β₂ sui quali agiscono adrenalina e noradrenalina. Ecco perché può rallentare il battito cardiaco. Ma c’è una cosa che mi incuriosisce ancora di più. Passa anche la barriera ematoencefalica.
 
-A seguito di un evento traumatico, un lutto, ma anche una delusione d'amore (ironico che un farmaco per il cuore aiuti anche nei "cuori spezzati") vengono rilasciate massicce dosi di neurotrasmettitori.
-
-Un ricordo è una [cosa complessa]({% post_url 2026-01-18-bugs-bunny %}). Quando richiamiamo un ricordo si attivano varie aree del cervello: l'**ippocampo**, l'area più "razionale" che elabora i fatti, e l'**amigdala**, l'area più "emozionale" che richiama le emozioni legate al ricordo. Interferire con l'amigdala non modifica i fatti, ma le emozioni che ci associamo.
+Quella che chiamiamo “scarica di adrenalina” coinvolge più sistemi. Nel cervello, la [noradrenalina e l’amigdala](https://pubmed.ncbi.nlm.nih.gov/29764974/) contribuiscono a modulare il ricordo di eventi emotivamente intensi. L’ippocampo partecipa, tra le altre cose, alla memoria del contesto. Separare i fatti dalle emozioni è molto più facile a parole che dentro un [ricordo]({% post_url 2026-01-18-bugs-bunny %}).
 
 Il trauma ha un senso. Ci fa scappare quando ci troviamo in una situazione già vissuta che sappiamo essere pericolosa. È una cosa importante: evitare a ogni costo i traumi moderati è un problema. Vivere sotto una campana di vetro non è una buona idea. Può però accadere che la risposta sia sproporzionata, e io non credo che soffrire inutilmente serva a qualcosa.
 
-Quando richiamiamo un ricordo si attiva l'amigdala mandando tutti quei segnali di pericolo tramite l'adrenalina. Questa attiva tutta una serie di meccanismi che causano la creazione di nuove comunicazioni tra neuroni. Questi causano il pensiero e il [consolidamento della memoria](https://istss.org/student-perspectives-the-effect-of-beta-blockers-on-traumatic-memory-consolidation-and-reconsolidation-tara-frem-ba/). Il Propranololo teoricamente diminuisce la possibilità di creazione di questi ponti.
+Un ricordo appena formato si stabilizza nel tempo. È il **consolidamento**. In certe condizioni, richiamarlo può renderlo di nuovo modificabile. La fase in cui torna stabile si chiama **riconsolidamento**. E se attenuare il segnale noradrenergico in quel momento cambiasse la risposta emotiva al ricordo?
 
 ## I tre tempi del propranololo
 
-[Hanno provato](https://pubmed.ncbi.nlm.nih.gov/26454715/) somministrando il farmaco subito dopo un trauma, ma i risultati sono stati contrastanti. Forse perché la scarica in quel momento è troppo forte.
+**Subito dopo il trauma.** [Pitman e colleghi](https://pubmed.ncbi.nlm.nih.gov/11822998/) hanno studiato questa possibilità nelle prime ore dopo l’evento. In un [successivo studio randomizzato](https://pubmed.ncbi.nlm.nih.gov/22070357/) il propranololo non ha ridotto in modo significativo i sintomi di PTSD rispetto al placebo nell’intero campione.
 
-Poi si è provato a somministrarlo dopo, quando si richiama il ricordo rileggendo un testo scritto o in una seduta psicologica breve (10-15 minuti). In alcuni casi, i risultati sono stati straordinari: la maggior parte dei partecipanti ha perso i criteri diagnostici clinici per il **PTSD** (sindrome da stress post-traumatico). Nel complesso, però, la letteratura è ancora contrastante e non c'è consenso.
+**Al richiamo del ricordo.** Qui si parte da persone che hanno già il PTSD. [Brunet e colleghi (2018)](https://pubmed.ncbi.nlm.nih.gov/29325446/) hanno osservato una riduzione dei sintomi maggiore con propranololo rispetto al placebo, somministrati prima del richiamo. In [Roullet e colleghi (2021)](https://pubmed.ncbi.nlm.nih.gov/33612830/) i sintomi sono diminuiti in entrambi i gruppi, senza un vantaggio complessivo del farmaco.
 
-Per ora il trattamento del trauma non si basa sul riconsolidamento, bensì sull'**estinzione della paura**. Durante sessioni prolungate di esposizione (solitamente di 60-90 minuti), la ripetizione dell'esperienza senza esito negativo induce una "nuova" memoria inibitoria. Questa nuova memoria si sovrappone a quella vecchia, ma non la cancella. Le memorie patologiche originarie rimangono latenti e possono riemergere a seguito di stress improvviso.
-
-Se la sessione terapeutica è breve (10-15 minuti), il ricordo viene solo riattivato e reso labile (riconsolidamento). In tale istante, il propranololo può aiutare a riscrivere la traccia originale. Se la sessione dura oltre i 30-45 minuti, il riconsolidamento viene depotenziato e si innesca la via dell'estinzione. Anche l'estinzione, però, per essere imparata ha bisogno della stessa adrenalina che il propranololo blocca: somministrarlo durante una seduta lunga rischierebbe di sabotare la terapia stessa.
+**Durante l’esposizione.** Una delle ipotesi è che si possa imparare che un segnale associato al trauma, nel contesto presente, è sicuro. Si parla di *estinzione della paura*. Dal cronometro di una seduta non possiamo dedurre quale meccanismo stia prevalendo, né se il farmaco aiuterà.
 
 {% raw %}
 <style>
@@ -120,16 +116,6 @@ Se la sessione terapeutica è breve (10-15 minuti), il ricordo viene solo riatti
 .pw-toggle.on .pw-toggle-box::after { content: ""; position: absolute; inset: 3px; background: var(--pw-bg); }
 .pw-toggle-label { font-size: 0.8rem; font-weight: 500; }
 .pw-toggle-state { margin-left: auto; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pw-muted); }
-.pw-bars { display: grid; gap: 0.85rem; padding: 1rem; border: 1px solid var(--pw-line); margin-bottom: 0.85rem; background: var(--pw-bg); }
-.pw-bar-row { display: grid; gap: 0.35rem; }
-.pw-bar-header { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.75rem; gap: 0.5rem; }
-.pw-bar-name { font-weight: 500; }
-.pw-bar-region { color: var(--pw-muted); font-size: 0.65rem; font-style: italic; margin-left: 0.3rem; }
-.pw-bar-value { font-variant-numeric: tabular-nums; font-size: 0.72rem; color: var(--pw-muted); white-space: nowrap; }
-.pw-bar-track { height: 12px; background: var(--pw-bg); border: 1px solid var(--pw-line); position: relative; overflow: hidden; }
-.pw-bar-fill { height: 100%; width: 0%; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
-.pw-bar-fill.amigdala { background: var(--pw-amigdala); }
-.pw-bar-fill.vmpfc { background: var(--pw-vmpfc); }
 .pw-readout { border: 1px solid var(--pw-line); padding: 0.85rem 0.95rem; background: var(--pw-bg); }
 .pw-readout-tag { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--pw-muted); margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.5rem; }
 .pw-dot { width: 7px; height: 7px; background: var(--pw-vmpfc); display: inline-block; }
@@ -138,7 +124,7 @@ Se la sessione terapeutica è breve (10-15 minuti), il ricordo viene solo riatti
 .pw-dot.neutral { background: var(--pw-muted); }
 .pw-readout-text { font-size: 0.85rem; line-height: 1.55; }
 .pw-readout-text em { font-style: italic; color: var(--pw-amigdala); font-weight: 500; }
-.pw-footer { margin-top: 0.85rem; font-size: 0.62rem; color: var(--pw-muted); text-align: right; letter-spacing: 0.04em; }
+.pw-footer { margin-top: 0.85rem; font-size: 0.8rem; color: var(--pw-ink); text-align: left; }
 .pw-footer::before { content: "→ "; }
 @media (max-width: 480px) {
   .pw { padding: 1rem; font-size: 12.5px; }
@@ -152,15 +138,15 @@ Se la sessione terapeutica è breve (10-15 minuti), il ricordo viene solo riatti
   <div class="pw-content">
     <div class="pw-header">
       <div class="pw-title">i tre tempi del propranololo</div>
-      <div class="pw-tag">scenario simulato</div>
+      <div class="pw-tag">studi e ipotesi</div>
     </div>
     <div class="pw-controls">
       <div>
-        <span class="pw-label">tempistica della somministrazione</span>
-        <div class="pw-buttons" role="tablist">
+        <span class="pw-label">contesto</span>
+        <div class="pw-buttons" role="group">
           <button class="pw-btn active" data-time="subito">Subito dopo<br>il trauma</button>
-          <button class="pw-btn" data-time="breve">Seduta breve<br>(10–15 min)</button>
-          <button class="pw-btn" data-time="lunga">Seduta lunga<br>(60–90 min)</button>
+          <button class="pw-btn" data-time="breve">Richiamo</button>
+          <button class="pw-btn" data-time="lunga">Esposizione</button>
         </div>
       </div>
       <div class="pw-toggle on" id="pwToggle" tabindex="0" role="switch" aria-checked="true">
@@ -169,40 +155,14 @@ Se la sessione terapeutica è breve (10-15 minuti), il ricordo viene solo riatti
         <span class="pw-toggle-state" id="pwToggleState">attivo</span>
       </div>
     </div>
-    <div class="pw-bars">
-      <div class="pw-bar-row">
-        <div class="pw-bar-header">
-          <div>
-            <span class="pw-bar-name">carica emotiva del ricordo</span>
-            <span class="pw-bar-region">amigdala</span>
-          </div>
-          <span class="pw-bar-value" id="pwAmigdalaVal">—</span>
-        </div>
-        <div class="pw-bar-track">
-          <div class="pw-bar-fill amigdala" id="pwAmigdalaFill"></div>
-        </div>
-      </div>
-      <div class="pw-bar-row">
-        <div class="pw-bar-header">
-          <div>
-            <span class="pw-bar-name">memoria di sicurezza</span>
-            <span class="pw-bar-region">corteccia prefrontale</span>
-          </div>
-          <span class="pw-bar-value" id="pwVmpfcVal">—</span>
-        </div>
-        <div class="pw-bar-track">
-          <div class="pw-bar-fill vmpfc" id="pwVmpfcFill"></div>
-        </div>
-      </div>
-    </div>
-    <div class="pw-readout">
+    <div class="pw-readout" aria-live="polite">
       <div class="pw-readout-tag">
         <span class="pw-dot" id="pwDot"></span>
         <span id="pwOutcome">esito</span>
       </div>
       <div class="pw-readout-text" id="pwDescription">—</div>
     </div>
-    <div class="pw-footer">modello concettuale, non clinico</div>
+    <div class="pw-footer">Il propranololo è controindicato in caso di asma o broncospasmo, anche pregressi. Evitare la sospensione brusca. Consultare il medico prima di modificare la terapia. <a href="https://www.medicines.org.uk/emc/product/100820/smpc">Scheda tecnica</a></div>
   </div>
 </div>
 
@@ -211,35 +171,26 @@ Se la sessione terapeutica è breve (10-15 minuti), il ricordo viene solo riatti
   const widget = document.getElementById('propranololoWidget');
   if (!widget) return;
   const scenari = {
-    'subito-on': { amigdala: 88, vmpfc: 0, outcome: 'nessun effetto', dotClass: 'neutral', desc: 'La scarica adrenergica è troppo intensa: il farmaco non riesce a interferire con il consolidamento iniziale. Il trauma si fissa lo stesso.' },
-    'subito-off': { amigdala: 95, vmpfc: 0, outcome: 'consolidamento pieno', dotClass: 'bad', desc: 'Il trauma viene immagazzinato con piena carica emotiva. È la condizione di partenza che porta in terapia mesi o anni dopo.' },
-    'breve-on': { amigdala: 32, vmpfc: 8, outcome: 'riscrittura', dotClass: 'vmpfc', desc: 'Il ricordo è labile e il propranololo intercetta il riconsolidamento: la traccia originale viene <em>riscritta</em> con meno carica emotiva. È qui che vivono i risultati più sorprendenti.' },
-    'breve-off': { amigdala: 82, vmpfc: 5, outcome: 'riconsolidamento invariato', dotClass: 'neutral', desc: 'Riattivare il ricordo lo rende temporaneamente labile, ma senza farmaco si rifissa così com\'era. Niente cambia.' },
-    'lunga-on': { amigdala: 78, vmpfc: 12, outcome: 'terapia sabotata', dotClass: 'warn', desc: 'Paradosso. La nuova memoria inibitoria ha bisogno della stessa adrenalina che il propranololo blocca: il farmaco impedisce alla terapia di consolidarsi.' },
-    'lunga-off': { amigdala: 55, vmpfc: 78, outcome: 'estinzione', dotClass: 'vmpfc', desc: 'Estinzione: la corteccia prefrontale costruisce una memoria di sicurezza che inibisce quella amigdaloidea. Il trauma resta latente ma viene tenuto a bada — è il gold standard attuale.' }
+    'subito-on': {"outcome": "Prevenzione", "desc": "Gli studi sulla somministrazione precoce non hanno dimostrato un beneficio clinico affidabile nella prevenzione del PTSD."},
+    'subito-off': {"outcome": "Decorso variabile", "desc": "Una forte reazione iniziale non implica che si svilupperà un PTSD. I gruppi di controllo permettono di valutare il decorso senza il farmaco."},
+    'breve-on': {"outcome": "Risultati discordanti", "desc": "Brunet ha osservato un vantaggio sui sintomi. Nello studio di Roullet il miglioramento complessivo era simile con il placebo."},
+    'breve-off': {"outcome": "Il gruppo di controllo", "desc": "Nello studio di Roullet anche chi ha ricevuto il placebo prima del richiamo ha riportato un miglioramento."},
+    'lunga-on': {"outcome": "Questione aperta", "desc": "Gli studi sul richiamo non dimostrano che aggiungere propranololo all’esposizione renda la terapia più o meno efficace."},
+    'lunga-off': {"outcome": "Apprendimento", "desc": "Durante l’esposizione la persona può imparare che un segnale prima associato al pericolo è ora sicuro."},
   };
   let state = { time: 'subito', drug: true };
   const buttons = widget.querySelectorAll('.pw-btn');
   const toggle = widget.querySelector('#pwToggle');
   const toggleState = widget.querySelector('#pwToggleState');
-  const amigdalaFill = widget.querySelector('#pwAmigdalaFill');
-  const amigdalaVal = widget.querySelector('#pwAmigdalaVal');
-  const vmpfcFill = widget.querySelector('#pwVmpfcFill');
-  const vmpfcVal = widget.querySelector('#pwVmpfcVal');
   const outcome = widget.querySelector('#pwOutcome');
   const description = widget.querySelector('#pwDescription');
   const dot = widget.querySelector('#pwDot');
   function render() {
     const key = state.time + '-' + (state.drug ? 'on' : 'off');
     const s = scenari[key];
-    amigdalaFill.style.width = s.amigdala + '%';
-    vmpfcFill.style.width = s.vmpfc + '%';
-    amigdalaVal.textContent = s.amigdala + '/100';
-    vmpfcVal.textContent = s.vmpfc + '/100';
     outcome.textContent = s.outcome;
-    description.innerHTML = s.desc;
-    dot.className = 'pw-dot ' + s.dotClass;
-    buttons.forEach(b => b.classList.toggle('active', b.dataset.time === state.time));
+    description.textContent = s.desc;
+    buttons.forEach(b => { b.classList.toggle('active', b.dataset.time === state.time); b.setAttribute('aria-pressed', b.dataset.time === state.time); });
     toggle.classList.toggle('on', state.drug);
     toggle.setAttribute('aria-checked', state.drug);
     toggleState.textContent = state.drug ? 'attivo' : 'inattivo';
@@ -252,8 +203,6 @@ Se la sessione terapeutica è breve (10-15 minuti), il ricordo viene solo riatti
 })();
 </script>
 {% endraw %}
-
-In alcuni casi, interviste qualitative hanno corroborato il dato quantitativo, con i pazienti che riferivano la declassazione dell'evento da fonte di angoscia quotidiana e bruciante a "*cicatrice anestetizzata*", impossibile da dimenticare ma incapace di generare dolore vivo.
 
 Se un intervento esterno, apparentemente pensato per tutt'altro, ha un effetto su una parte così importante della personalità di ognuno di noi, possiamo realmente dire di essere al timone della barca?
 

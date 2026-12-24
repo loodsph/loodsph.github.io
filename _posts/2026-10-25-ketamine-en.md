@@ -534,6 +534,11 @@ Racemic ketamine contains equal parts of two enantiomers: molecules made of the 
       border-radius: 7px;
       white-space: nowrap;
     }
+    .ket-pill.r-form {
+      color: #a9cfff;
+      background: rgba(99, 164, 255, 0.16);
+      border: 1px solid rgba(99, 164, 255, 0.45);
+    }
     .ket-pill.s-form {
       color: #fde68a;
       background: rgba(245, 185, 66, 0.16);
@@ -585,6 +590,11 @@ Racemic ketamine contains equal parts of two enantiomers: molecules made of the 
         <td class="col-name" data-label="Name">Esketamine</td>
         <td data-label="Key properties to remember">It is <strong>dextrorotatory</strong> and acts as an <strong>NMDA receptor channel blocker</strong>.</td>
       </tr>
+      <tr>
+        <td data-label="Form"><span class="ket-pill r-form">R(−)-ketamine</span></td>
+        <td class="col-name" data-label="Name">Arketamine</td>
+        <td data-label="Key properties to remember">It is <strong>levorotatory</strong> and has <a href="https://pubmed.ncbi.nlm.nih.gov/38295061/">lower affinity for the NMDA receptor</a> than esketamine.</td>
+      </tr>
     </tbody>
   </table>
 </div>
@@ -605,6 +615,7 @@ And indeed, at **high doses** it acts as an anesthetic. Yet at **low doses** it 
 ### Inhibiting inhibition: weights, counterweights, mirrors, and levers
 
 Our brain is a delicate balance of weights and counterweights.
+
 This is the slightly more technical paragraph. One of the most studied hypotheses for subanesthetic doses involves certain **GABAergic interneurons**, the "brakes" of the cortex: their job is to keep excitatory pyramidal neurons in check. In rodents, ketamine appears to quiet down some of these brakes more than it quiets the excitatory neurons they control.[^gaba] It is not an exclusive target (ketamine also plugs NMDA receptors on pyramidal neurons), but the net balance shifts.
 
 If you block the brake—that is, **inhibit inhibition**—you get excitation: disinhibition. In animal models, the released pyramidal neurons increase glutamate release, which activates another receptor, **AMPA**, and sets off cellular signaling pathways linked to neuroplasticity such as **BDNF/TrkB** and **mTORC1**.[^gaba]
@@ -616,9 +627,9 @@ When the dose climbs, the blockade becomes much more widespread and, through a c
 Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. When the fluid level is low, flow goes mainly through the lower pipe (easier to engage, meaning higher affinity); as we raise the dose and the level rises, the upper pipe—which has much larger capacity—kicks in massively, completely changing the net outcome across the network:
 
 {% raw %}
-<div id="para-sim">
+<div id="ketamine-sim">
   <style>
-    #para-sim {
+    #ketamine-sim {
       --bg:#0E1520; --panel:#17202E; --border:#26344A; --text:#E4EAF2;
       --muted:#8A99AD; --teal:#3DD6C4; --coral:#FF6B5C; --gold:#F2C14E;
       --red:#FF4059; --blue:#91BAEE; --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
@@ -626,115 +637,115 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
       background:var(--bg); color:var(--text);
       border:1px solid var(--border); border-radius:22px; padding:24px; margin:2rem 0;
     }
-    #para-sim *, #para-sim *::before, #para-sim *::after { box-sizing:border-box; }
-    #para-sim button, #para-sim input { font:inherit; }
-    #para-sim button { cursor:pointer; color:var(--text); border:1px solid #3b4c64; border-radius:8px; background:#1D293B; padding:8px 12px; }
-    #para-sim button:hover { background:#293950; border-color:#7891ae; }
-    #para-sim button:disabled { opacity:.45; cursor:default; }
-    #para-sim button:focus-visible, #para-sim input:focus-visible, #para-sim summary:focus-visible, #para-sim a:focus-visible {
+    #ketamine-sim *, #ketamine-sim *::before, #ketamine-sim *::after { box-sizing:border-box; }
+    #ketamine-sim button, #ketamine-sim input { font:inherit; }
+    #ketamine-sim button { cursor:pointer; color:var(--text); border:1px solid #3b4c64; border-radius:8px; background:#1D293B; padding:8px 12px; }
+    #ketamine-sim button:hover { background:#293950; border-color:#7891ae; }
+    #ketamine-sim button:disabled { opacity:.45; cursor:default; }
+    #ketamine-sim button:focus-visible, #ketamine-sim input:focus-visible, #ketamine-sim summary:focus-visible, #ketamine-sim a:focus-visible {
       outline:3px solid var(--gold); outline-offset:5px;
     }
-    #para-sim a { color:var(--blue); text-underline-offset:3px; }
-    #para-sim .mono, #para-sim output { font-family:var(--mono); font-variant-numeric:tabular-nums; }
-    #para-sim .eyebrow { font:11px/1.5 var(--mono); letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
-    #para-sim .ps-hero { padding:0 0 20px; display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-    #para-sim .ps-hero .eyebrow { color:var(--teal); }
-    #para-sim .ps-title { font-size:clamp(24px,3.5vw,34px); line-height:1.1; letter-spacing:-.035em; margin:8px 0 10px; font-weight:700; color:var(--text); }
-    #para-sim .intro { max-width:620px; color:#B6C3D3; margin:0; font-size:14.5px; }
-    #para-sim .panel { border:1px solid var(--border); border-radius:14px; background:var(--panel); }
-    #para-sim .dose-panel { padding:20px 22px 17px; margin-bottom:18px; position:relative; overflow:hidden; }
-    #para-sim .dose-panel::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--teal),var(--gold) 45%,var(--coral)); }
-    #para-sim .dose-top { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
-    #para-sim .dose-title { display:flex; gap:19px; align-items:center; }
-    #para-sim .dose-title label { display:block; font-weight:650; font-size:15px; color:var(--text); }
-    #para-sim #ps-dose-value { font-size:36px; line-height:1; letter-spacing:-.04em; color:white; }
-    #para-sim .unit { font-size:18px; color:var(--muted); }
-    #para-sim .dose-hint { color:var(--muted); font-size:11px; }
-    #para-sim .state-badge { display:flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid var(--border); border-radius:30px; font:11px var(--mono); color:var(--teal); }
-    #para-sim .state-badge::before { content:""; width:6px; height:6px; background:currentColor; border-radius:50%; }
-    #para-sim .state-badge[data-state="damage"] { color:var(--red); border-color:#6d3043; background:#331f30; }
-    #para-sim .state-badge[data-state="no-equilibrium"] { color:var(--gold); border-color:#695634; background:#302b24; }
-    #para-sim .range-area { position:relative; margin-top:17px; }
-    #para-sim input[type="range"] { display:block; width:100%; height:30px; margin:0; accent-color:var(--teal); cursor:ew-resize; }
-    #para-sim #ps-dose { appearance:none; -webkit-appearance:none; background:transparent; position:relative; z-index:2; }
-    #para-sim #ps-dose::-webkit-slider-runnable-track { height:6px; border-radius:8px; background:linear-gradient(90deg,#3DD6C4 0%,#3DD6C4 var(--threshold-position,12.3%),#FF6B5C var(--threshold-position,12.3%),#FF6B5C var(--capacity-position,50%),#354154 var(--capacity-position,50%)); }
-    #para-sim #ps-dose::-moz-range-track { height:6px; border-radius:8px; background:linear-gradient(90deg,#3DD6C4 0%,#3DD6C4 var(--threshold-position,12.3%),#FF6B5C var(--threshold-position,12.3%),#FF6B5C var(--capacity-position,50%),#354154 var(--capacity-position,50%)); }
-    #para-sim #ps-dose::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:21px; height:21px; margin-top:-7.5px; border:4px solid #E4EAF2; border-radius:50%; background:#17202E; box-shadow:0 0 0 5px #e4eaf212; }
-    #para-sim #ps-dose::-moz-range-thumb { width:14px; height:14px; border:4px solid #E4EAF2; border-radius:50%; background:#17202E; }
-    #para-sim .ticks { display:flex; justify-content:space-between; font:10px var(--mono); color:var(--muted); margin:1px 7px 11px; }
-    #para-sim .dose-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-    #para-sim .presets { display:flex; flex-wrap:wrap; gap:7px; }
-    #para-sim .presets button { font-size:11px; padding:6px 10px; }
-    #para-sim .threshold-note { color:var(--gold); font:11px var(--mono); }
-    #para-sim .disclaimer { color:var(--muted); font-size:11px; margin:12px 0 0; }
-    #para-sim .dashboard { display:grid; grid-template-columns:1fr; gap:18px; align-items:stretch; }
-    #para-sim .panel-head { display:flex; justify-content:space-between; gap:15px; align-items:start; padding:20px 22px 0; }
-    #para-sim .ps-h2 { font-size:19px; line-height:1.3; font-weight:600; letter-spacing:-.025em; margin:5px 0 0; color:var(--text); }
-    #para-sim .icon-button { font-size:11px; padding:6px 9px; white-space:nowrap; }
-    #para-sim .diagram { width:100%; height:auto; display:block; }
-    #para-sim .diagram text { font-family:system-ui,sans-serif; }
-    #para-sim .diagram .number { font-family:var(--mono); font-variant-numeric:tabular-nums; }
-    #para-sim .diagram .svg-title { font:600 11px var(--mono); letter-spacing:.08em; }
-    #para-sim .diagram .svg-small { font-size:10px; }
-    #para-sim .stream { stroke-dasharray:5 9; animation:psStream 1.1s linear infinite; }
-    #para-sim .stream.slow { animation-duration:1.7s; }
+    #ketamine-sim a { color:var(--blue); text-underline-offset:3px; }
+    #ketamine-sim .mono, #ketamine-sim output { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+    #ketamine-sim .eyebrow { font:11px/1.5 var(--mono); letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
+    #ketamine-sim .ps-hero { padding:0 0 20px; display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    #ketamine-sim .ps-hero .eyebrow { color:var(--teal); }
+    #ketamine-sim .ps-title { font-size:clamp(24px,3.5vw,34px); line-height:1.1; letter-spacing:-.035em; margin:8px 0 10px; font-weight:700; color:var(--text); }
+    #ketamine-sim .intro { max-width:620px; color:#B6C3D3; margin:0; font-size:14.5px; }
+    #ketamine-sim .panel { border:1px solid var(--border); border-radius:14px; background:var(--panel); }
+    #ketamine-sim .dose-panel { padding:20px 22px 17px; margin-bottom:18px; position:relative; overflow:hidden; }
+    #ketamine-sim .dose-panel::before { content:""; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--teal),var(--gold) 45%,var(--coral)); }
+    #ketamine-sim .dose-top { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    #ketamine-sim .dose-title { display:flex; gap:19px; align-items:center; }
+    #ketamine-sim .dose-title label { display:block; font-weight:650; font-size:15px; color:var(--text); }
+    #ketamine-sim #ps-dose-value { font-size:36px; line-height:1; letter-spacing:-.04em; color:white; }
+    #ketamine-sim .unit { font-size:18px; color:var(--muted); }
+    #ketamine-sim .dose-hint { color:var(--muted); font-size:11px; }
+    #ketamine-sim .state-badge { display:flex; align-items:center; gap:8px; padding:7px 10px; border:1px solid var(--border); border-radius:30px; font:11px var(--mono); color:var(--teal); }
+    #ketamine-sim .state-badge::before { content:""; width:6px; height:6px; background:currentColor; border-radius:50%; }
+    #ketamine-sim .state-badge[data-state="excess"] { color:var(--red); border-color:#6d3043; background:#331f30; }
+    #ketamine-sim .state-badge[data-state="no-equilibrium"] { color:var(--gold); border-color:#695634; background:#302b24; }
+    #ketamine-sim .range-area { position:relative; margin-top:17px; }
+    #ketamine-sim input[type="range"] { display:block; width:100%; height:30px; margin:0; accent-color:var(--teal); cursor:ew-resize; }
+    #ketamine-sim #ps-dose { appearance:none; -webkit-appearance:none; background:transparent; position:relative; z-index:2; }
+    #ketamine-sim #ps-dose::-webkit-slider-runnable-track { height:6px; border-radius:8px; background:linear-gradient(90deg,#3DD6C4 0%,#3DD6C4 var(--threshold-position,12.3%),#FF6B5C var(--threshold-position,12.3%),#FF6B5C var(--capacity-position,50%),#354154 var(--capacity-position,50%)); }
+    #ketamine-sim #ps-dose::-moz-range-track { height:6px; border-radius:8px; background:linear-gradient(90deg,#3DD6C4 0%,#3DD6C4 var(--threshold-position,12.3%),#FF6B5C var(--threshold-position,12.3%),#FF6B5C var(--capacity-position,50%),#354154 var(--capacity-position,50%)); }
+    #ketamine-sim #ps-dose::-webkit-slider-thumb { appearance:none; -webkit-appearance:none; width:21px; height:21px; margin-top:-7.5px; border:4px solid #E4EAF2; border-radius:50%; background:#17202E; box-shadow:0 0 0 5px #e4eaf212; }
+    #ketamine-sim #ps-dose::-moz-range-thumb { width:14px; height:14px; border:4px solid #E4EAF2; border-radius:50%; background:#17202E; }
+    #ketamine-sim .ticks { display:flex; justify-content:space-between; font:10px var(--mono); color:var(--muted); margin:1px 7px 11px; }
+    #ketamine-sim .dose-bottom { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    #ketamine-sim .presets { display:flex; flex-wrap:wrap; gap:7px; }
+    #ketamine-sim .presets button { font-size:11px; padding:6px 10px; }
+    #ketamine-sim .threshold-note { color:var(--gold); font:11px var(--mono); }
+    #ketamine-sim .disclaimer { color:var(--muted); font-size:11px; margin:12px 0 0; }
+    #ketamine-sim .dashboard { display:grid; grid-template-columns:1fr; gap:18px; align-items:stretch; }
+    #ketamine-sim .panel-head { display:flex; justify-content:space-between; gap:15px; align-items:start; padding:20px 22px 0; }
+    #ketamine-sim .ps-h2 { font-size:19px; line-height:1.3; font-weight:600; letter-spacing:-.025em; margin:5px 0 0; color:var(--text); }
+    #ketamine-sim .icon-button { font-size:11px; padding:6px 9px; white-space:nowrap; }
+    #ketamine-sim .diagram { width:100%; height:auto; display:block; }
+    #ketamine-sim .diagram text { font-family:system-ui,sans-serif; }
+    #ketamine-sim .diagram .number { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+    #ketamine-sim .diagram .svg-title { font:600 11px var(--mono); letter-spacing:.08em; }
+    #ketamine-sim .diagram .svg-small { font-size:10px; }
+    #ketamine-sim .stream { stroke-dasharray:5 9; animation:psStream 1.1s linear infinite; }
+    #ketamine-sim .stream.slow { animation-duration:1.7s; }
     @keyframes psStream { to { stroke-dashoffset:-56; } }
-    #para-sim.motion-off .stream { animation:none; }
-    #para-sim .diagram-note { color:var(--muted); font-size:11px; line-height:1.6; margin:-3px 22px 14px; }
-    #para-sim .readouts { margin:0 22px 15px; display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--border); border-radius:9px; }
-    #para-sim .readout { padding:11px 12px; min-width:0; }
-    #para-sim .readout+.readout { border-left:1px solid var(--border); }
-    #para-sim .readout dt { color:var(--muted); font-size:10px; margin:0 0 4px; }
-    #para-sim .readout dd { font:20px var(--mono); margin:0; color:var(--teal); }
-    #para-sim .readout:nth-child(2) dd { color:var(--coral); }
-    #para-sim .readout:nth-child(3) dd { color:var(--gold); }
-    #para-sim .readout:nth-child(4) dd { color:var(--red); }
-    #para-sim .readout small { color:var(--muted); font-size:9px; display:block; margin-top:3px; }
-    #para-sim .live-explanation { margin:0 22px 20px; padding:11px 13px; border-left:2px solid var(--gold); background:#101A28; color:#B8C6D7; font-size:12px; min-height:56px; border-radius:0 5px 5px 0; }
-    #para-sim .charts-panel { padding-bottom:7px; }
-    #para-sim .legend { display:flex; gap:15px; flex-wrap:wrap; margin:13px 22px 12px; color:var(--muted); font-size:10px; }
-    #para-sim .legend span::before { content:""; display:inline-block; width:12px; height:3px; margin-right:5px; vertical-align:middle; background:var(--swatch); border-radius:1px; }
-    #para-sim .chart-block { padding:0 19px; margin-bottom:5px; }
-    #para-sim .chart-title { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 4px; }
-    #para-sim .chart-title h4 { font-size:12px; font-weight:500; margin:0; color:var(--text); }
-    #para-sim .chart-title output { font-size:11px; color:var(--muted); }
-    #para-sim .chart { display:block; width:100%; height:auto; overflow:visible; }
-    #para-sim .chart text { font-family:var(--mono); font-size:10px; fill:var(--muted); }
-    #para-sim .chart-note { font-size:10px; color:var(--muted); line-height:1.5; margin:0 22px 12px; }
-    #para-sim .bottom-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; align-items:start; }
-    #para-sim details.settings { padding:0 18px; }
-    #para-sim summary { cursor:pointer; padding:16px 0; font-size:13px; font-weight:600; color:var(--text); }
-    #para-sim summary .eyebrow { margin-left:8px; font-size:9px; }
-    #para-sim .settings-content { border-top:1px solid var(--border); padding:15px 0 18px; }
-    #para-sim .param { margin-bottom:16px; }
-    #para-sim .param-heading { display:flex; justify-content:space-between; gap:12px; font-size:12px; }
-    #para-sim .param-heading output { font-size:14px; }
-    #para-sim .param p { margin:5px 0 3px; color:var(--muted); font-size:11px; }
-    #para-sim #ps-vmax1 { accent-color:var(--teal); }
-    #para-sim #ps-rgsh { accent-color:var(--gold); }
-    #para-sim .param:nth-child(2) output { color:var(--gold); }
-    #para-sim .fixed-params { color:var(--muted); font:10px/1.7 var(--mono); }
-    #para-sim .settings-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    #para-sim .settings-footer button { font-size:11px; }
-    #para-sim .comparison { padding:16px 18px; background:linear-gradient(115deg,#202631,var(--panel)); }
-    #para-sim .comparison .ps-h2 { font-size:16px; margin-top:6px; }
-    #para-sim .comparison p { color:#B8C6D7; font-size:12px; margin:10px 0; }
-    #para-sim .comparison strong { color:var(--text); }
-    #para-sim .comparison .numbers { display:flex; align-items:center; gap:14px; margin:12px 0; }
-    #para-sim .comparison .numbers span { display:block; font:20px var(--mono); }
-    #para-sim .comparison .numbers small { display:block; color:var(--muted); font-size:10px; }
-    #para-sim .comparison .numbers b { color:var(--muted); font-weight:400; }
-    #para-sim .comparison button { font-size:11px; }
-    #para-sim .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    #ketamine-sim.motion-off .stream { animation:none; }
+    #ketamine-sim .diagram-note { color:var(--muted); font-size:11px; line-height:1.6; margin:-3px 22px 14px; }
+    #ketamine-sim .readouts { margin:0 22px 15px; display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--border); border-radius:9px; }
+    #ketamine-sim .readout { padding:11px 12px; min-width:0; }
+    #ketamine-sim .readout+.readout { border-left:1px solid var(--border); }
+    #ketamine-sim .readout dt { color:var(--muted); font-size:10px; margin:0 0 4px; }
+    #ketamine-sim .readout dd { font:20px var(--mono); margin:0; color:var(--teal); }
+    #ketamine-sim .readout:nth-child(2) dd { color:var(--coral); }
+    #ketamine-sim .readout:nth-child(3) dd { color:var(--gold); }
+    #ketamine-sim .readout:nth-child(4) dd { color:var(--red); }
+    #ketamine-sim .readout small { color:var(--muted); font-size:9px; display:block; margin-top:3px; }
+    #ketamine-sim .live-explanation { margin:0 22px 20px; padding:11px 13px; border-left:2px solid var(--gold); background:#101A28; color:#B8C6D7; font-size:12px; min-height:56px; border-radius:0 5px 5px 0; }
+    #ketamine-sim .charts-panel { padding-bottom:7px; }
+    #ketamine-sim .legend { display:flex; gap:15px; flex-wrap:wrap; margin:13px 22px 12px; color:var(--muted); font-size:10px; }
+    #ketamine-sim .legend span::before { content:""; display:inline-block; width:12px; height:3px; margin-right:5px; vertical-align:middle; background:var(--swatch); border-radius:1px; }
+    #ketamine-sim .chart-block { padding:0 19px; margin-bottom:5px; }
+    #ketamine-sim .chart-title { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 4px; }
+    #ketamine-sim .chart-title h4 { font-size:12px; font-weight:500; margin:0; color:var(--text); }
+    #ketamine-sim .chart-title output { font-size:11px; color:var(--muted); }
+    #ketamine-sim .chart { display:block; width:100%; height:auto; overflow:visible; }
+    #ketamine-sim .chart text { font-family:var(--mono); font-size:10px; fill:var(--muted); }
+    #ketamine-sim .chart-note { font-size:10px; color:var(--muted); line-height:1.5; margin:0 22px 12px; }
+    #ketamine-sim .bottom-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; align-items:start; }
+    #ketamine-sim details.settings { padding:0 18px; }
+    #ketamine-sim summary { cursor:pointer; padding:16px 0; font-size:13px; font-weight:600; color:var(--text); }
+    #ketamine-sim summary .eyebrow { margin-left:8px; font-size:9px; }
+    #ketamine-sim .settings-content { border-top:1px solid var(--border); padding:15px 0 18px; }
+    #ketamine-sim .param { margin-bottom:16px; }
+    #ketamine-sim .param-heading { display:flex; justify-content:space-between; gap:12px; font-size:12px; }
+    #ketamine-sim .param-heading output { font-size:14px; }
+    #ketamine-sim .param p { margin:5px 0 3px; color:var(--muted); font-size:11px; }
+    #ketamine-sim #ps-vmax1 { accent-color:var(--teal); }
+    #ketamine-sim #ps-reserve { accent-color:var(--gold); }
+    #ketamine-sim .param:nth-child(2) output { color:var(--gold); }
+    #ketamine-sim .fixed-params { color:var(--muted); font:10px/1.7 var(--mono); }
+    #ketamine-sim .settings-footer { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    #ketamine-sim .settings-footer button { font-size:11px; }
+    #ketamine-sim .comparison { padding:16px 18px; background:linear-gradient(115deg,#202631,var(--panel)); }
+    #ketamine-sim .comparison .ps-h2 { font-size:16px; margin-top:6px; }
+    #ketamine-sim .comparison p { color:#B8C6D7; font-size:12px; margin:10px 0; }
+    #ketamine-sim .comparison strong { color:var(--text); }
+    #ketamine-sim .comparison .numbers { display:flex; align-items:center; gap:14px; margin:12px 0; }
+    #ketamine-sim .comparison .numbers span { display:block; font:20px var(--mono); }
+    #ketamine-sim .comparison .numbers small { display:block; color:var(--muted); font-size:10px; }
+    #ketamine-sim .comparison .numbers b { color:var(--muted); font-weight:400; }
+    #ketamine-sim .comparison button { font-size:11px; }
+    #ketamine-sim .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
     @media(max-width:640px) {
-      #para-sim { padding:16px; }
-      #para-sim .bottom-grid { grid-template-columns:1fr; }
-      #para-sim .readouts { grid-template-columns:repeat(2,1fr); margin-left:15px; margin-right:15px; }
-      #para-sim .readout:nth-child(3) { border-left:0; }
-      #para-sim .readout:nth-child(n+3) { border-top:1px solid var(--border); }
-      #para-sim .diagram-note, #para-sim .live-explanation { margin-left:15px; margin-right:15px; }
+      #ketamine-sim { padding:16px; }
+      #ketamine-sim .bottom-grid { grid-template-columns:1fr; }
+      #ketamine-sim .readouts { grid-template-columns:repeat(2,1fr); margin-left:15px; margin-right:15px; }
+      #ketamine-sim .readout:nth-child(3) { border-left:0; }
+      #ketamine-sim .readout:nth-child(n+3) { border-top:1px solid var(--border); }
+      #ketamine-sim .diagram-note, #ketamine-sim .live-explanation { margin-left:15px; margin-right:15px; }
     }
-    @media(prefers-reduced-motion:reduce) { #para-sim *, #para-sim *::before, #para-sim *::after { animation:none !important; transition:none !important; } }
+    @media(prefers-reduced-motion:reduce) { #ketamine-sim *, #ketamine-sim *::before, #ketamine-sim *::after { animation:none !important; transition:none !important; } }
   </style>
 
   <div class="ps-hero">
@@ -787,9 +798,9 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
         <defs>
           <pattern id="ps-tank-grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#26344A" stroke-width=".5"/></pattern>
           <linearGradient id="ps-water-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#91BAEE" stop-opacity=".28"/><stop offset="1" stop-color="#3F759B" stop-opacity=".12"/></linearGradient>
-          <linearGradient id="ps-gsh-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F2C14E" stop-opacity=".55"/><stop offset="1" stop-color="#F2C14E" stop-opacity=".14"/></linearGradient>
+          <linearGradient id="ps-buffer-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F2C14E" stop-opacity=".55"/><stop offset="1" stop-color="#F2C14E" stop-opacity=".14"/></linearGradient>
           <clipPath id="ps-tank-clip"><rect x="180" y="61" width="228" height="264" rx="4"/></clipPath>
-          <clipPath id="ps-gsh-clip"><rect x="492" y="313" width="120" height="72" rx="3"/></clipPath>
+          <clipPath id="ps-buffer-clip"><rect x="492" y="313" width="120" height="72" rx="3"/></clipPath>
         </defs>
         <text x="27" y="47" fill="#3DD6C4" class="svg-title">PATH 1 · GABA BRAKES</text>
         <text x="27" y="66" fill="#8A99AD" class="svg-small">High sensitivity · low capacity</text>
@@ -823,18 +834,19 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
         <path d="M392 280V151" stroke="#FF6B5C" stroke-opacity=".35" stroke-dasharray="3 5"/>
         <text x="394" y="218" fill="#A7B7CA" class="svg-small" text-anchor="end">Engaged too</text>
         <text x="394" y="233" fill="#8A99AD" class="svg-small" text-anchor="end">whenever C &gt; 0</text>
-        <text x="577" y="231" fill="#FF6B5C" class="number" font-size="15" id="ps-napqi-flow">0.402</text>
+        <text x="577" y="231" fill="#FF6B5C" class="number" font-size="15" id="ps-pyramidal-flow">0.402</text>
         <text x="577" y="247" fill="#8A99AD" class="svg-small">pyramidal block</text>
         <rect x="489" y="309" width="126" height="79" rx="4" fill="#141D28"/>
-        <g clip-path="url(#ps-gsh-clip)"><rect id="ps-gsh-water" x="492" y="332.4" width="120" height="52.6" fill="url(#ps-gsh-gradient)"/></g>
+        <g clip-path="url(#ps-buffer-clip)"><rect id="ps-buffer-water" x="492" y="332.4" width="120" height="52.6" fill="url(#ps-buffer-gradient)"/></g>
         <path d="M488 308V383Q488 390 495 390H609Q616 390 616 383V308" fill="none" stroke="#F2C14E" stroke-width="3"/>
         <path d="M485 313H620" stroke="#F2C14E" stroke-width="1" stroke-dasharray="3 5" opacity=".7"/>
-        <text x="552" y="357" text-anchor="middle" fill="#F5DA97" class="number" font-size="18" id="ps-gsh-usage">73%</text>
+        <text x="552" y="357" text-anchor="middle" fill="#F5DA97" class="number" font-size="18" id="ps-buffer-usage">73%</text>
         <text x="552" y="375" text-anchor="middle" fill="#D9C28F" class="svg-small">margin engaged</text>
         <text x="552" y="412" text-anchor="middle" fill="#F2C14E" class="svg-title">03 · NETWORK BUFFER</text>
-        <text x="552" y="430" text-anchor="middle" fill="#8A99AD" class="number svg-small" id="ps-gsh-capacity">Rnet = 0.55</text>
+        <text x="552" y="430" text-anchor="middle" fill="#8A99AD" class="number svg-small" id="ps-buffer-capacity">Rnet = 0.55</text>
         <path id="ps-spill" d="M613 316H650V438" stroke="#FF4059" fill="none" stroke-linejoin="round" stroke-width="0" class="stream" opacity="0"/>
-        <path id="ps-liver" d="M633 453C637 443 653 444 664 449L679 453C672 457 667 467 653 470L634 467Z" fill="#362431" stroke="#5D3442"/>
+        <path id="ps-alert-icon" d="M650 440 L668 470 H632 Z" fill="#362431" stroke="#5D3442"/>
+        <path d="M650 450v9m0 4v2" stroke="#fff" stroke-width="2"/>
         <text x="650" y="489" text-anchor="middle" fill="#FF4059" class="svg-small">dissociation</text>
         <circle cx="111" cy="453" r="14" fill="#163C3D" stroke="#3DD6C4" stroke-opacity=".45"/>
         <path d="M105 453l4 4 8 -9" fill="none" stroke="#3DD6C4" stroke-width="2"/>
@@ -846,8 +858,8 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
       <dl class="readouts">
         <div class="readout"><dt>GABA brakes · f₁</dt><dd id="ps-f1-value">0.598</dd><small>disinhibitory drive</small></div>
         <div class="readout"><dt>Pyramidal · f₂</dt><dd id="ps-f2-value">0.402</dd><small>excitatory block</small></div>
-        <div class="readout"><dt>Network buffer</dt><dd id="ps-gsh-value">73%</dd><small id="ps-gsh-readout-capacity">of Rnet = 0.55</small></div>
-        <div class="readout"><dt>Disconnection</dt><dd id="ps-damage-value">0.000</dd><small>max(0, f₂ − Rnet)</small></div>
+        <div class="readout"><dt>Network buffer</dt><dd id="ps-buffer-value">73%</dd><small id="ps-buffer-readout-capacity">of Rnet = 0.55</small></div>
+        <div class="readout"><dt>Disconnection</dt><dd id="ps-excess-value">0.000</dd><small>max(0, f₂ − Rnet)</small></div>
       </dl>
       <p class="live-explanation" id="ps-live-explanation">Direct blockade on pyramidal neurons is still contained: releasing the GABAergic brake prevails (subanesthetic disinhibition window).</p>
     </section>
@@ -862,7 +874,7 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
       <div class="legend"><span style="--swatch:var(--teal)">GABA brakes</span><span style="--swatch:var(--coral)">Pyramidal</span><span style="--swatch:var(--gold)">Network threshold</span></div>
       <div class="chart-block"><div class="chart-title"><h4>Engagement of the two NMDA targets</h4><output id="ps-flow-chart-value">D = 1.00×</output></div><svg id="ps-flow-chart" class="chart" viewBox="0 0 520 159" role="img" aria-label="Engagement of the two targets versus dose; the GABAergic brake saturates first."></svg></div>
       <div class="chart-block"><div class="chart-title"><h4>Share on direct pyramidal block · f₂ / D</h4><output id="ps-fraction-value">40.2%</output></div><svg id="ps-fraction-chart" class="chart" viewBox="0 0 520 159" role="img" aria-label="Fraction of the effect falling directly on excitatory pyramidal neurons."></svg></div>
-      <div class="chart-block"><div class="chart-title"><h4>Cortical disconnection / anesthesia</h4><output id="ps-damage-chart-value">0.000</output></div><svg id="ps-damage-chart" class="chart" viewBox="0 0 520 159" role="img" aria-label="Disconnection stays contained within the network buffer; past the threshold it rises steeply."></svg></div>
+      <div class="chart-block"><div class="chart-title"><h4>Cortical disconnection / anesthesia</h4><output id="ps-excess-chart-value">0.000</output></div><svg id="ps-excess-chart" class="chart" viewBox="0 0 520 159" role="img" aria-label="Disconnection stays contained within the network buffer; past the threshold it rises steeply."></svg></div>
       <p class="chart-note">Horizontal axis: dose D (×). Bright line: current dose. Gold: crossing the subanesthetic margin. Hatched area: full saturation.</p>
     </section>
   </div>
@@ -872,7 +884,7 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
       <summary>Explore parameters <span class="eyebrow">Capacity and buffer</span></summary>
       <div class="settings-content">
         <div class="param"><div class="param-heading"><label for="ps-vmax1">Weight of GABAergic brake · Vmax₁</label><output id="ps-vmax1-value" for="ps-vmax1">1.00</output></div><input type="range" id="ps-vmax1" min="0.25" max="2" step="0.05" value="1"><p>A wider lower pipe absorbs a larger share before saturating.</p></div>
-        <div class="param"><div class="param-heading"><label for="ps-rgsh">Network buffer · Rnet</label><output id="ps-rgsh-value" for="ps-rgsh">0.55</output></div><input type="range" id="ps-rgsh" min="0" max="2" step="0.05" value="0.55"><p>Shrink the margin and the dissociative threshold shifts left.</p></div>
+        <div class="param"><div class="param-heading"><label for="ps-reserve">Network buffer · Rnet</label><output id="ps-reserve-value" for="ps-reserve">0.55</output></div><input type="range" id="ps-reserve" min="0" max="2" step="0.05" value="0.55"><p>Shrink the margin and the dissociative threshold shifts left.</p></div>
         <div class="settings-footer"><div class="fixed-params">Fixed: Km₁ = 0.30 · Km₂ = 4.00<br>Vmax₂ = 4.00 · Cmax = 1,000,000</div><button id="ps-reset" type="button">Reset all</button></div>
       </div>
     </details>
@@ -893,32 +905,32 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
 <script>
 (() => {
   'use strict';
-  const root = document.getElementById('para-sim');
+  const root = document.getElementById('ketamine-sim');
   if (!root) return;
   const Modello = (() => {
-    const DEFAULTS = Object.freeze({km1:.3, vmax1:1, km2:4, vmax2:4, rgsh:.55});
+    const DEFAULTS = Object.freeze({km1:.3, vmax1:1, km2:4, vmax2:4, reserve:.55});
     const CMAX = 1e6;
     function fluxes(c,p) {
       return {f1:p.vmax1*c/(p.km1+c), f2:p.vmax2*c/(p.km2+c)};
     }
     function solve(d,p=DEFAULTS) {
-      if (!Number.isFinite(d) || d<0 || !Number.isFinite(p.km1) || p.km1<=0 || !Number.isFinite(p.km2) || p.km2<=0 || !Number.isFinite(p.vmax1) || p.vmax1<=0 || !Number.isFinite(p.vmax2) || p.vmax2<=0 || !Number.isFinite(p.rgsh) || p.rgsh<0) throw new RangeError('Parameters out of domain');
+      if (!Number.isFinite(d) || d<0 || !Number.isFinite(p.km1) || p.km1<=0 || !Number.isFinite(p.km2) || p.km2<=0 || !Number.isFinite(p.vmax1) || p.vmax1<=0 || !Number.isFinite(p.vmax2) || p.vmax2<=0 || !Number.isFinite(p.reserve) || p.reserve<0) throw new RangeError('Parameters out of domain');
       const capacity=p.vmax1+p.vmax2;
       const atMax=fluxes(CMAX,p);
-      if (d>=capacity || d>atMax.f1+atMax.f2) return {equilibrium:false,c:null,f1:null,f2:null,damage:null,fraction:null,capacity,reason:d>=capacity?'capacity':'range'};
-      if (d===0) return {equilibrium:true,c:0,f1:0,f2:0,damage:0,fraction:null,capacity};
+      if (d>=capacity || d>atMax.f1+atMax.f2) return {equilibrium:false,c:null,f1:null,f2:null,excess:null,fraction:null,capacity,reason:d>=capacity?'capacity':'range'};
+      if (d===0) return {equilibrium:true,c:0,f1:0,f2:0,excess:0,fraction:null,capacity};
       let lo=0,hi=CMAX;
       for(let i=0;i<80;i++) {
         const mid=(lo+hi)/2, f=fluxes(mid,p);
         if(f.f1+f.f2<d) lo=mid; else hi=mid;
       }
       const c=(lo+hi)/2, {f1,f2}=fluxes(c,p);
-      return {equilibrium:true,c,f1,f2,damage:Math.max(0,f2-p.rgsh),fraction:f2/d,capacity};
+      return {equilibrium:true,c,f1,f2,excess:Math.max(0,f2-p.reserve),fraction:f2/d,capacity};
     }
     function threshold(p) {
-      if(p.rgsh>=p.vmax2) return Infinity;
-      const c=p.km2*p.rgsh/(p.vmax2-p.rgsh);
-      return fluxes(c,p).f1+p.rgsh;
+      if(p.reserve>=p.vmax2) return Infinity;
+      const c=p.km2*p.reserve/(p.vmax2-p.reserve);
+      return fluxes(c,p).f1+p.reserve;
     }
     return {DEFAULTS,CMAX,fluxes,solve,threshold};
   })();
@@ -929,7 +941,7 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const state={dose:1,p:{...Modello.DEFAULTS},motion:!reduced.matches};
   const charts=[];
-  let targetVisual={c:0,f1:0,f2:0,damage:0,gsh:0}, visual={...targetVisual},frame=0,lastTime=0,statusTimer=0,comparisonFirst=true;
+  let targetVisual={c:0,f1:0,f2:0,excess:0,buffer:0}, visual={...targetVisual},frame=0,lastTime=0,statusTimer=0,comparisonFirst=true;
   function svg(tag,attrs={},parent) { const el=document.createElementNS(NS,tag); Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v)); if(parent)parent.append(el); return el; }
   function text(parent,x,y,copy,attrs={}) {const el=svg('text',{x,y,...attrs},parent);el.textContent=copy;return el;}
   const X=42,Y=13,W=458,H=112,MAXDOSE=10;
@@ -942,16 +954,16 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     const zoneSub=text(chartRoot,410,52,'saturation',{'text-anchor':'middle',style:'font-size:9px;fill:#788BA4'});
     const curves=svg('g',{'clip-path':'url(#ps-'+id+'-clip)'},chartRoot);
     const area=svg('path',{fill:'#FF4059',opacity:.09},curves);
-    const path1=svg('path',{fill:'none',stroke:kind==='damage'?'#FF4059':kind==='fraction'?'#FF6B5C':'#3DD6C4','stroke-width':2.5,'stroke-linejoin':'round'},curves);
+    const path1=svg('path',{fill:'none',stroke:kind==='excess'?'#FF4059':kind==='fraction'?'#FF6B5C':'#3DD6C4','stroke-width':2.5,'stroke-linejoin':'round'},curves);
     const path2=svg('path',{fill:'none',stroke:'#FF6B5C','stroke-width':2.5,'stroke-linejoin':'round'},curves);
     const thresholdLine=svg('line',{y1:Y,y2:Y+H,stroke:'#F2C14E','stroke-width':1,'stroke-dasharray':'3 4',opacity:.8},chartRoot);
     const marker=svg('line',{y1:Y,y2:Y+H,stroke:'#E4EAF2','stroke-width':1,opacity:.7},chartRoot);
-    const point1=svg('circle',{r:3.5,fill:kind==='damage'?'#FF4059':kind==='fraction'?'#FF6B5C':'#3DD6C4',stroke:'#17202E','stroke-width':1.5},chartRoot);
+    const point1=svg('circle',{r:3.5,fill:kind==='excess'?'#FF4059':kind==='fraction'?'#FF6B5C':'#3DD6C4',stroke:'#17202E','stroke-width':1.5},chartRoot);
     const point2=svg('circle',{r:3.5,fill:'#FF6B5C',stroke:'#17202E','stroke-width':1.5},chartRoot);
     const zero=svg('circle',{cx:X,r:3,fill:'#17202E',stroke:'#FF6B5C','stroke-width':1.5},chartRoot);
     const chart={root:chartRoot,kind,grid,zone,zoneLabel,zoneSub,area,path1,path2,thresholdLine,marker,point1,point2,zero,maxY:4};charts.push(chart);return chart;
   }
-  makeChart('flow-chart','flow');makeChart('fraction-chart','fraction');makeChart('damage-chart','damage');
+  makeChart('flow-chart','flow');makeChart('fraction-chart','fraction');makeChart('excess-chart','excess');
   function redrawCurves() {
     const p=state.p,cap=p.vmax1+p.vmax2,t=Modello.threshold(p);
     const samples=[];
@@ -965,9 +977,9 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
       const zoneX=X+cap/MAXDOSE*W;ch.zone.setAttribute('x',zoneX);ch.zone.setAttribute('width',X+W-zoneX);
       ch.zoneLabel.setAttribute('x',(zoneX+X+W)/2);ch.zoneSub.setAttribute('x',(zoneX+X+W)/2);
       const path=key=>samples.filter(s=>s.equilibrium&&s[key]!==null).map((s,i)=>(i?'L':'M')+(X+s.d/MAXDOSE*W).toFixed(2)+' '+y(s[key]).toFixed(2)).join(' ');
-      const key=ch.kind==='flow'?'f1':ch.kind==='fraction'?'fraction':'damage';
+      const key=ch.kind==='flow'?'f1':ch.kind==='fraction'?'fraction':'excess';
       ch.path1.setAttribute('d',path(key));ch.path2.setAttribute('d',ch.kind==='flow'?path('f2'):'');
-      ch.area.setAttribute('d',ch.kind==='damage'?path('damage')+' L'+(X+(cap-1e-4)/MAXDOSE*W)+' '+y(0)+' L'+X+' '+y(0)+' Z':'');
+      ch.area.setAttribute('d',ch.kind==='excess'?path('excess')+' L'+(X+(cap-1e-4)/MAXDOSE*W)+' '+y(0)+' L'+X+' '+y(0)+' Z':'');
       ch.thresholdLine.setAttribute('x1',X+t/MAXDOSE*W);ch.thresholdLine.setAttribute('x2',X+t/MAXDOSE*W);ch.thresholdLine.setAttribute('visibility',Number.isFinite(t)?'visible':'hidden');
       const lowFraction=(p.vmax2/p.km2)/(p.vmax1/p.km1+p.vmax2/p.km2);
       ch.zero.setAttribute('cy',y(lowFraction));ch.zero.setAttribute('visibility',ch.kind==='fraction'?'visible':'hidden');
@@ -975,10 +987,10 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     $('dose').style.setProperty('--threshold-position',Math.min(100,t/MAXDOSE*100)+'%');
     $('dose').style.setProperty('--capacity-position',cap/MAXDOSE*100+'%');
     $('threshold').textContent=Number.isFinite(t)?fmt(t)+'×':'none';
-    $('vmax1-value').textContent=fmt(p.vmax1);$('rgsh-value').textContent=fmt(p.rgsh);
+    $('vmax1-value').textContent=fmt(p.vmax1);$('reserve-value').textContent=fmt(p.reserve);
     $('safe-param').textContent='Km 0.30 / Vmax '+fmt(p.vmax1);
-    $('gsh-capacity').textContent='Rnet = '+fmt(p.rgsh);
-    $('gsh-readout-capacity').textContent='of Rnet = '+fmt(p.rgsh);
+    $('buffer-capacity').textContent='Rnet = '+fmt(p.reserve);
+    $('buffer-readout-capacity').textContent='of Rnet = '+fmt(p.reserve);
     const diameter=14*Math.sqrt(p.vmax1);
     $('pipe1-border').setAttribute('stroke-width',diameter+6);$('pipe1').setAttribute('stroke-width',diameter);$('pipe1-mouth').setAttribute('ry',diameter/2);$('pipe1-mouth').setAttribute('rx',diameter/3.5);
     comparisonFirst=true;updateComparison();
@@ -989,8 +1001,8 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     $('comparison-dose-a').textContent=fmt(d1)+'×';$('comparison-dose-b').textContent=fmt(d2)+'×';
     if(!b.equilibrium) $('comparison-copy').textContent='With this buffer, doubling the starting dose exceeds the total capacity of the model.';
     else {
-      const ratio=b.damage/a.damage;
-      $('comparison-copy').replaceChildren(document.createTextNode('Disconnection: '+fmt(a.damage,3)+' → '+fmt(b.damage,3)+'. '));
+      const ratio=b.excess/a.excess;
+      $('comparison-copy').replaceChildren(document.createTextNode('Disconnection: '+fmt(a.excess,3)+' → '+fmt(b.excess,3)+'. '));
       const strong=document.createElement('strong');strong.textContent='Dose ×2, excess ×'+fmt(ratio,1)+'.';$('comparison-copy').append(strong);
     }
     $('compare-dose').textContent=comparisonFirst?'Show first dose':'Now double it';
@@ -1000,9 +1012,9 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     $('water').setAttribute('y',level);$('water').setAttribute('height',325-level);$('water-line').setAttribute('d','M180 '+level+'H408');
     $('inlet').setAttribute('d','M294 20V'+Math.max(61,level));$('inlet').setAttribute('stroke-width',state.dose>0?Math.sqrt(state.dose)*3:0);
     $('flow1').setAttribute('stroke-width',v.f1>0?12*Math.sqrt(v.f1):0);$('flow2').setAttribute('stroke-width',v.f2>0?13*Math.sqrt(v.f2):0);
-    const gshLevel=385-72*v.gsh;$('gsh-water').setAttribute('y',gshLevel);$('gsh-water').setAttribute('height',385-gshLevel);
-    $('spill').setAttribute('stroke-width',v.damage>0?8*Math.sqrt(v.damage):0);$('spill').setAttribute('opacity',v.damage>1e-8?1:0);
-    $('liver').setAttribute('fill',v.damage>1e-8?'#6D293A':'#362431');$('liver').setAttribute('stroke',v.damage>1e-8?'#FF4059':'#5D3442');
+    const bufferLevel=385-72*v.buffer;$('buffer-water').setAttribute('y',bufferLevel);$('buffer-water').setAttribute('height',385-bufferLevel);
+    $('spill').setAttribute('stroke-width',v.excess>0?8*Math.sqrt(v.excess):0);$('spill').setAttribute('opacity',v.excess>1e-8?1:0);
+    $('alert-icon').setAttribute('fill',v.excess>1e-8?'#6D293A':'#362431');$('alert-icon').setAttribute('stroke',v.excess>1e-8?'#FF4059':'#5D3442');
   }
   function animate(now) {
     const factor=1-Math.exp(-Math.max(0,Math.min(64,now-lastTime))/160);lastTime=now;let distance=0;
@@ -1016,33 +1028,33 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     else if(!frame){lastTime=performance.now();frame=requestAnimationFrame(animate);}
   }
   function render() {
-    const {dose:d,p}=state,s=Modello.solve(d,p),damage=s.equilibrium&&s.damage>1e-9;
+    const {dose:d,p}=state,s=Modello.solve(d,p),excess=s.equilibrium&&s.excess>1e-9;
     $('dose-value').textContent=fmt(d);$('dose').setAttribute('aria-valuetext',fmt(d)+' times the educational reference');
     $('inlet-label').textContent='D = '+fmt(d);$('flow-chart-value').textContent='D = '+fmt(d)+'×';
-    $('f1-value').textContent=s.equilibrium?fmt(s.f1,3):'—';$('f2-value').textContent=s.equilibrium?fmt(s.f2,3):'—';$('damage-value').textContent=s.equilibrium?fmt(s.damage,3):'—';
-    $('fraction-value').textContent=s.fraction===null?'undefined':fmt(s.fraction*100,1)+'%';$('damage-chart-value').textContent=s.equilibrium?fmt(s.damage,3):'undefined';
+    $('f1-value').textContent=s.equilibrium?fmt(s.f1,3):'—';$('f2-value').textContent=s.equilibrium?fmt(s.f2,3):'—';$('excess-value').textContent=s.equilibrium?fmt(s.excess,3):'—';
+    $('fraction-value').textContent=s.fraction===null?'undefined':fmt(s.fraction*100,1)+'%';$('excess-chart-value').textContent=s.equilibrium?fmt(s.excess,3):'undefined';
     $('concentration').textContent=s.equilibrium?'C = '+fmt(s.c):'C undefined';
-    $('napqi-flow').textContent=s.equilibrium?fmt(s.f2,3):'→ '+fmt(p.vmax2);
+    $('pyramidal-flow').textContent=s.equilibrium?fmt(s.f2,3):'→ '+fmt(p.vmax2);
     $('above-scale').setAttribute('opacity',!s.equilibrium||s.c>5.5?1:0);
     $('level-note').textContent=!s.equilibrium?'Model at capacity limit, not in equilibrium':s.c>5.5?'Off scale: exact C value still shown':'Level proportional to C';
     $('mass-balance').textContent=s.equilibrium?'inflow '+fmt(d)+' = outflow '+fmt(s.f1+s.f2):'inflow ≥ capacity '+fmt(s.capacity);
-    const usage=s.equilibrium?(p.rgsh===0?(s.f2>0?1:0):Math.min(1,s.f2/p.rgsh)):1;
-    $('gsh-usage').textContent=p.rgsh===0?'0 buffer':fmt(usage*100,0)+'%';
-    $('gsh-value').textContent=!s.equilibrium?'—':p.rgsh===0?'none':fmt(usage*100,0)+'%';
-    const badge=$('state-badge');badge.dataset.state=!s.equilibrium?'no-equilibrium':damage?'damage':'protected';
-    badge.textContent=!s.equilibrium?'Beyond capacity':damage?'Disconnection prevails':d===0?'No drug':'Subanesthetic window';
+    const usage=s.equilibrium?(p.reserve===0?(s.f2>0?1:0):Math.min(1,s.f2/p.reserve)):1;
+    $('buffer-usage').textContent=p.reserve===0?'0 buffer':fmt(usage*100,0)+'%';
+    $('buffer-value').textContent=!s.equilibrium?'—':p.reserve===0?'none':fmt(usage*100,0)+'%';
+    const badge=$('state-badge');badge.dataset.state=!s.equilibrium?'no-equilibrium':excess?'excess':'protected';
+    badge.textContent=!s.equilibrium?'Beyond capacity':excess?'Disconnection prevails':d===0?'No drug':'Subanesthetic window';
     const explanation=!s.equilibrium
       ?'D has reached or exceeded Vmax₁ + Vmax₂ = '+fmt(s.capacity)+'. The diagram shows the limit of full saturation.'
       :d===0?'Without ketamine, C and both flows are zero. The network is at baseline.'
-      :damage?'Direct blockade on pyramidal neurons ('+fmt(s.f2,3)+') exceeds the compensation buffer ('+fmt(p.rgsh,3)+'). The excess '+fmt(s.damage,3)+' pushes the network toward disconnection and dissociative anesthesia.'
+      :excess?'Direct blockade on pyramidal neurons ('+fmt(s.f2,3)+') exceeds the compensation buffer ('+fmt(p.reserve,3)+'). The excess '+fmt(s.excess,3)+' pushes the network toward disconnection and dissociative anesthesia.'
       :'At this exposure, releasing the GABAergic brakes ('+fmt(s.f1,3)+') prevails, while direct blockade on pyramidal neurons ('+fmt(s.f2,3)+') stays within the network buffer.';
     $('live-explanation').textContent=explanation;
     const v1=s.equilibrium?s.f1:p.vmax1,v2=s.equilibrium?s.f2:p.vmax2;
-    transitionVisual({c:s.equilibrium?Math.min(s.c,5.6):5.6,f1:v1,f2:v2,damage:s.equilibrium?s.damage:Math.max(0,p.vmax2-p.rgsh),gsh:usage});
+    transitionVisual({c:s.equilibrium?Math.min(s.c,5.6):5.6,f1:v1,f2:v2,excess:s.equilibrium?s.excess:Math.max(0,p.vmax2-p.reserve),buffer:usage});
     for(const ch of charts) {
       const x=X+d/MAXDOSE*W,y=v=>Y+H-H*v/ch.maxY;
       ch.marker.setAttribute('x1',x);ch.marker.setAttribute('x2',x);
-      const value=ch.kind==='flow'?s.f1:ch.kind==='fraction'?s.fraction:s.damage;
+      const value=ch.kind==='flow'?s.f1:ch.kind==='fraction'?s.fraction:s.excess;
       ch.point1.setAttribute('cx',x);ch.point1.setAttribute('cy',value===null?Y+H:y(value));ch.point1.setAttribute('visibility',s.equilibrium&&value!==null?'visible':'hidden');
       ch.point2.setAttribute('cx',x);ch.point2.setAttribute('cy',s.f2===null?Y+H:y(s.f2));ch.point2.setAttribute('visibility',ch.kind==='flow'&&s.equilibrium?'visible':'hidden');
     }
@@ -1053,8 +1065,8 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
   root.querySelectorAll('[data-dose]').forEach(button=>button.addEventListener('click',()=>setDose(Number(button.dataset.dose))));
   $('near-threshold').addEventListener('click',()=>setDose(Modello.threshold(state.p)+.05));
   $('vmax1').addEventListener('input',e=>{state.p.vmax1=Number(e.target.value);redrawCurves();render();});
-  $('rgsh').addEventListener('input',e=>{state.p.rgsh=Number(e.target.value);redrawCurves();render();});
-  $('reset').addEventListener('click',()=>{state.p={...Modello.DEFAULTS};$('vmax1').value=state.p.vmax1;$('rgsh').value=state.p.rgsh;redrawCurves();setDose(1);});
+  $('reserve').addEventListener('input',e=>{state.p.reserve=Number(e.target.value);redrawCurves();render();});
+  $('reset').addEventListener('click',()=>{state.p={...Modello.DEFAULTS};$('vmax1').value=state.p.vmax1;$('reserve').value=state.p.reserve;redrawCurves();setDose(1);});
   $('compare-dose').addEventListener('click',()=>{setDose(state.comparison[comparisonFirst?0:1]);comparisonFirst=!comparisonFirst;updateComparison();});
   function updateMotion() {const enabled=state.motion&&!reduced.matches;root.classList.toggle('motion-off',!enabled);$('motion').setAttribute('aria-pressed',String(enabled));$('motion').textContent=enabled?'Animations: on':'Animations: off';if(!enabled)transitionVisual(targetVisual);}
   $('motion').addEventListener('click',()=>{state.motion=!state.motion;updateMotion();});

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Cytisine"
-seo_title: "Cytisine to quit smoking: how it works, efficacy and NHS reimbursement 2026"
+seo_title: "Cytisine to quit smoking: how it works, efficacy and reimbursement in Italy (SSN, 2026)"
 date: 2026-03-31
 categories: [farmacologia]
 tags: [citisina, farmacologia, tabagismo, recettori, dipendenza]
@@ -52,13 +52,9 @@ Although Baumeister's ego depletion model has been downsized by the replication 
 
 At a certain point in a smoker's life, you no longer smoke to experience pleasure, but to turn off the withdrawal. You simply smoke to feel "normal" again, the way a non-smoker feels all day long.
 
-## How (almost) everything that acts on the brain works
+## Binding and activation
 
-Let's start by saying that most molecules acting on the Central Nervous System (very, very roughly: what in common parlance is the Brain) bind ("activate") at least one receptor.
-
-Obviously "they bind to a receptor" means *a type* of receptor. Like in a field of flowers, there are various types of flowers — the Daisy (*Leucanthemum vulgare*), the Cornflower (*Centaurea cyanus*) — and there are many Daisies and many Cornflowers. If a parasite (in our analogy: the agonist molecule) attacks the daisy (the receptor), it doesn't attack just one daisy, it attacks them all. It "binds" to all flowers of the same type.
-
-Generally, upon the activation of this receptor, other molecules are released which activate other complex cascading mechanisms, often also in other regions of the brain.
+When I say that a molecule binds to a receptor, I’m telling you where it attaches. What happens next? Can it activate the receptor? And how strongly?
 
 ### How a receptor works, in short
 
@@ -68,11 +64,11 @@ Remember the classic "Home Alone"? All the booby traps Kevin sets up to protect 
 
 Well, translated into pharmacology:
 
-1. An **agonist** molecule is like a key: it serves to open the door. Traps galore.
-2. An **antagonist**, on the other hand, is a key that manages to fit into the lock but doesn't open it and gets stuck, preventing the right key from entering. No traps.
-3. A **partial agonist** is the interesting one: it manages to open the lock, but not the chain attached behind the door — it springs some traps, but not all of them. Those few are such that they are *not* "enough".
+1. A **full agonist** is a key that opens the door all the way. Traps galore.
+2. A **competitive antagonist** fits the lock without opening the door. While it’s there, the right key can’t get in. No traps.
+3. A **partial agonist** opens the door as far as the chain allows. Some of the traps go off.
 
-*For the pedantic ones: it seems that receptors oscillate between an active and an inactive state, and the partial agonist binds to the receptors locking them in that instant. Those that are active at that moment remain locked in active mode, the others remain locked in inactive mode.*
+*In the same system, even at full receptor occupancy, a partial agonist produces a smaller maximum response than a full agonist. The four channels below illustrate that difference.*
 
 <div id="ligand-receptor-sim" style="max-width: 700px; margin: 2rem auto;">
 <style>
@@ -305,7 +301,7 @@ Well, translated into pharmacology:
     none: 'Receptors are at rest. No ligand bound, channels are <strong>closed</strong> (no ions pass), no dopamine released.',
     agonist: '<strong>Nicotine</strong> molecules dynamically bind to the 4 receptors. Channels open: <strong>charges flow inward</strong> causing a massive release of dopamine.',
     antagonist: 'The <strong>antagonist</strong> stably blocks all 4 receptors. Nicotine bounces off and channels remain closed: <strong>no ion passage</strong>.',
-    partial: '<strong>Cytisine</strong> binds to all receptors, but lacks the strength to open them all. <strong>3 open weakly, 1 remains closed</strong> despite being occupied. Fewer ions pass = less dopamine.'
+    partial: '<strong>Cytisine</strong> produces a smaller overall response. The number of open channels is just an illustration.'
   };
 
   function nicPath(cx,cy,s){s=s||1;return'M'+(cx-10*s)+','+cy+' L'+(cx-2*s)+','+(cy-8*s)+' L'+(cx+8*s)+','+(cy-2*s)+' L'+(cx+10*s)+','+(cy+4*s)+' L'+(cx+2*s)+','+(cy+10*s)+' L'+(cx-6*s)+','+(cy+8*s)+' Z';}
@@ -597,11 +593,11 @@ Well, translated into pharmacology:
 })();
 </script>
 
-In the simulation, you can see that not all receptors respond in the same way when cytisine is bound — this is what makes its agonism "partial": on the receptor population, the overall activation is reduced.
+Three open channels out of four is a visual shorthand. It tells us nothing about the percentage of people who quit smoking.
 
 ## The mechanism of nicotine addiction
 
-Nicotine does the same thing: it binds to nicotinic acetylcholine receptors (nAChR, subtype α4β2 bla bla) and releases, among other things, **dopamine**. In the script you can see well how nicotine has a "dynamic" bond with the receptor. It is exactly this attach-detach action that is the main problem. Simplifying greatly, this is what generates addiction: the constant search for dopamine's well-being.
+Nicotine activates several types of nicotinic receptors, including α4β2. Dopamine release in reward circuits helps reinforce smoking. The speed at which nicotine reaches the brain, adaptations to repeated exposure and learned cues also matter.
 
 If you think this "well-being" is desirable, it's because we confuse hedonistic pleasure with happiness. But that's another story.
 
@@ -611,7 +607,7 @@ To break this vicious circle, various methods are used:
 
 1. **Nicotine Replacement Therapy (NRT)** — the most famous. Slow-release patches, nasal sprays, inhalers, gums. The idea is simple: a characteristic of addictions is the *rapid* release of dopamine. If you provide nicotine slowly, you reduce the reinforcement effect without sending the patient into total withdrawal. ~~It's like methadone, but socially acceptable.~~
 
-2. **Bupropion** — an antidepressant that works both by increasing the presence of dopamine on its own and by inhibiting the release of dopamine stimulated by nicotine (plus some other things on muscarinic receptors, but let's not overcomplicate it). It has the flaw of bringing along the side effect profile of antidepressants, which is not exactly a plus. In Italy, Zyban (the only formulation with a specific indication for smoking cessation) is no longer on the market, although the active ingredient is sometimes prescribed *off-label* via other brands born as antidepressants (e.g., Wellbutrin).
+2. **Bupropion** is an antidepressant that inhibits the reuptake of norepinephrine and dopamine. It also [antagonizes some nicotinic receptors](https://pubmed.ncbi.nlm.nih.gov/19497387/) in laboratory studies. How much each mechanism contributes to quitting remains uncertain.
 
 3. **Partial agonists: Varenicline and Cytisine** — and here is where things get interesting.
 
@@ -622,19 +618,17 @@ We've arrived: cytisine is a natural alkaloid extracted from *Cytisus laburnum* 
 Varenicline and cytisine work as **partial agonists** of the α4β2 nicotinic receptors — the same locks nicotine acts upon. The result is a twofold mechanism:
 
 - **Agonist effect** (calming): they partially stimulate the receptors, relieving craving and withdrawal symptoms. Some of Kevin's traps spring, enough to keep you from going crazy.
-- **Antagonist effect** (blocking): they occupy the receptors preventing nicotine from binding. If you smoke a cigarette during treatment, the pleasant effect is reduced or even unpleasant. The door is already "occupied".
+- **Competition with nicotine.** Both molecules bind to the same site as nicotine and can reduce its rewarding effect. Continuing to smoke while taking cytisine may increase adverse effects.
 
-The two molecules are similar enough to bind the same receptor, but different enough to bind it in a different way. (see script above)
+### Before we look at the numbers
 
-### Therapeutic regimen and side effects
+Sections 4.2 to 4.6 of the [product information](https://www.medicines.org.uk/emc/product/15789/smpc) are worth reading. **Cytisine should not be combined with anti-tuberculosis medicines.** Clinical data on other significant interactions are lacking. Quitting smoking can itself change the blood levels of some medicines.
 
-Everything is already explained much better than I ever could in the <a href="https://medicinali.aifa.gov.it/it/#/it/dettaglio/0000059172" aria-label="Technical data sheet of Cytisine on the Italian Medicines Agency (AIFA) website">AIFA technical data sheet for Cytisine</a>. 
-
-Moreover, a fundamental element, it has no known pharmacological interactions.
+Contraindications include unstable angina, recent heart attack or stroke, clinically significant arrhythmias, pregnancy and breastfeeding. Use after age 65 is not recommended because clinical experience is limited. Women of childbearing potential need highly effective contraception. Those using systemic hormonal contraception must add a barrier method. Review your medical history and current medicines with a doctor before starting treatment.
 
 ### The numbers
 
-The data are quite solid. The West et al. study (NEJM 2011) showed that cytisine more than tripled the chances of success compared to placebo at 12 months:
+In [West et al. (2011)](https://pubmed.ncbi.nlm.nih.gov/21991893/), sustained abstinence at 12 months was **8.4% with cytisine** and **2.4% with placebo**, an absolute difference of 6 percentage points.
 
 <div style="max-width: 500px; margin: 2rem auto;">
   <svg viewBox="0 0 400 240" width="100%" style="font-family: inherit;" role="img" aria-label="Bar chart showing the success rate for quitting smoking at 12 months: Placebo 2.4%, Cytisine 8.4%">
@@ -670,130 +664,36 @@ The data are quite solid. The West et al. study (NEJM 2011) showed that cytisine
 
 ## Interactive therapy comparison
 
-Select two drugs to compare their efficacy, duration, and cost:
+Here I’m asking a different question. The [2023 Cochrane review](https://pubmed.ncbi.nlm.nih.gov/37696529/) combines studies measuring abstinence at six months or longer. Each estimate is an odds ratio (OR) versus control with a 95% credible interval. An OR of 1 means equal odds. An OR of 2 doubles the odds of quitting, which is different from doubling the quit rate.
 
 <div id="cmp-widget" style="max-width: 750px; margin: 1.5rem auto; padding: 1.5rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #e5e5e5); border-radius: 8px; box-shadow: var(--card-shadow, 0 2px 8px rgba(0,0,0,0.04)); color: var(--text-color, #222222);">
   <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
-    <select id="drug1" onchange="cmpUpdate()" aria-label="Select the first drug to compare" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color, #e5e5e5); border-radius: 6px; background: var(--bg-color, #fafafa); color: var(--text-color, #222222); font-family: inherit;">
+    <select id="drug1" aria-label="Select the first drug to compare" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color, #e5e5e5); border-radius: 6px; background: var(--bg-color, #fafafa); color: var(--text-color, #222222); font-family: inherit;">
       <option value="citisina">Cytisine</option>
       <option value="vareniclina">Varenicline</option>
       <option value="nrt">Combined NRT</option>
       <option value="bupropione">Bupropion</option>
     </select>
     <strong style="font-size: 1.2rem;" aria-hidden="true">VS</strong>
-    <select id="drug2" onchange="cmpUpdate()" aria-label="Select the second drug to compare" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color, #e5e5e5); border-radius: 6px; background: var(--bg-color, #fafafa); color: var(--text-color, #222222); font-family: inherit;">
+    <select id="drug2" aria-label="Select the second drug to compare" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color, #e5e5e5); border-radius: 6px; background: var(--bg-color, #fafafa); color: var(--text-color, #222222); font-family: inherit;">
       <option value="citisina">Cytisine</option>
       <option value="vareniclina">Varenicline</option>
       <option value="nrt" selected>Combined NRT</option>
       <option value="bupropione">Bupropion</option>
     </select>
   </div>
-  <div style="max-width: 620px; margin: 0 auto;">
-    <svg id="cmp-svg" viewBox="0 0 580 310" width="100%" style="font-family: inherit;" role="img" aria-label="Dynamic comparison bar chart between the two selected therapies, showing: Efficacy, Duration, Cost, and Dropout rate."></svg>
-  </div>
-  <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin-top:10px; font-size:12px;" aria-hidden="true">
-    <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:rgba(90,125,124,0.7);vertical-align:middle;margin-right:4px;"></span>Efficacy (%)</span>
-    <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:rgba(23,107,135,0.7);vertical-align:middle;margin-right:4px;"></span>Duration (days)</span>
-    <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:rgba(244,162,97,0.7);vertical-align:middle;margin-right:4px;"></span>Cost (€)</span>
-    <span><span style="display:inline-block;width:12px;height:12px;border-radius:2px;background:rgba(227,62,62,0.7);vertical-align:middle;margin-right:4px;"></span>Drop-out side eff. (%)</span>
-  </div>
-  <div id="cmp-text" aria-live="polite" style="margin-top: 1rem; color: var(--text-muted, #6b6b6b); font-size: 0.95rem; line-height: 1.6;"></div>
+  {% include cessation-comparison.html %}
 </div>
 
-<script>
-(function(){
-  var DD = {
-    citisina:    { name:"Cytisine",      efficacy:16, duration:25, cost:50,  dropout:5,  desc:"<strong>Cytisine:</strong> High efficacy, very short treatment (25 days) and extremely low cost. Excellent tolerability profile: very few dropouts." },
-    vareniclina: { name:"Varenicline",   efficacy:18, duration:84, cost:300, dropout:14, desc:"<strong>Varenicline:</strong> Very high efficacy (theoretical gold standard), but long treatment and higher cost. High dropout rate due to nausea and vivid dreams." },
-    nrt:         { name:"Combined NRT", efficacy:12, duration:70, cost:250, dropout:6,  desc:"<strong>Combined NRT:</strong> Patch + gums/spray. Moderate efficacy, lower than cytisine. Good tolerability but long treatment and high cost." },
-    bupropione:  { name:"Bupropion",    efficacy:9,  duration:63, cost:100, dropout:11, desc:"<strong>Bupropion:</strong> Lower efficacy. Significant dropout rate due to systemic side effects and specific contraindications (seizure risk)." }
-  };
-  var COLORS  = ['rgba(90,125,124,0.7)', 'rgba(23,107,135,0.7)', 'rgba(244,162,97,0.7)', 'rgba(227,62,62,0.7)'];
-  var STROKES = ['rgba(90,125,124,1)',   'rgba(23,107,135,1)',   'rgba(244,162,97,1)',   'rgba(227,62,62,1)'];
-  var LABELS  = ['Efficacy', 'Duration', 'Cost', 'Drop-out'];
-  var NS = 'http://www.w3.org/2000/svg';
-
-  function el(tag, attrs) {
-    var e = document.createElementNS(NS, tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    return e;
-  }
-
-  function txt(x, y, content, extra) {
-    var t = el('text', Object.assign({x:x, y:y, 'text-anchor':'middle'}, extra || {}));
-    t.textContent = content;
-    t.style.fontFamily = 'inherit';
-    return t;
-  }
-
-  window.cmpUpdate = function() {
-    var d1 = DD[document.getElementById('drug1').value];
-    var d2 = DD[document.getElementById('drug2').value];
-    var svg = document.getElementById('cmp-svg');
-    svg.innerHTML = '<g aria-hidden="true"></g>';
-    var group = svg.firstChild;
-
-    var vals1 = [d1.efficacy, d1.duration, d1.cost, d1.dropout];
-    var vals2 = [d2.efficacy, d2.duration, d2.cost, d2.dropout];
-    var maxVal = Math.max.apply(null, vals1.concat(vals2));
-    var ceil = Math.ceil(maxVal / 50) * 50;
-    if (ceil < 20) ceil = 20;
-    var chartH = 200, chartY = 30, axisX = 60, chartW = 480;
-
-    for (var g = 0; g <= 4; g++) {
-      var gy = chartY + chartH - (chartH * g / 4);
-      var gv = Math.round(ceil * g / 4);
-      group.appendChild(el('line', {x1:axisX, y1:gy, x2:axisX+chartW, y2:gy, stroke:'var(--blog-border, #d1d5db)', 'stroke-width':'0.3', 'stroke-dasharray': g===0?'':'3 3'}));
-      group.appendChild(txt(axisX - 8, gy + 4, gv, {style:'font-size:10px;fill:var(--blog-text-muted,#6b7280);font-family:inherit', 'text-anchor':'end'}));
-    }
-
-    var groupW = chartW / 4;
-    var barW = 26;
-    var gap = 5;
-
-    for (var m = 0; m < 4; m++) {
-      var gx = axisX + m * groupW + groupW / 2;
-      var v1 = vals1[m], v2 = vals2[m];
-      var h1 = (v1 / ceil) * chartH;
-      var h2 = (v2 / ceil) * chartH;
-
-      var bx1 = gx - barW - gap/2;
-      group.appendChild(el('rect', {x:bx1, y:chartY+chartH-h1, width:barW, height:Math.max(h1,1), rx:'3', fill:COLORS[m], stroke:STROKES[m], 'stroke-width':'0.8'}));
-      var label1 = (m===0||m===3) ? v1+'%' : m===2 ? '\u20AC'+v1 : String(v1);
-      group.appendChild(txt(bx1 + barW/2, chartY+chartH-h1-6, label1, {style:'font-size:10px;font-weight:600;fill:var(--blog-text,#3d3d3a);font-family:inherit'}));
-
-      var bx2 = gx + gap/2;
-      group.appendChild(el('rect', {x:bx2, y:chartY+chartH-h2, width:barW, height:Math.max(h2,1), rx:'3', fill:COLORS[m], stroke:STROKES[m], 'stroke-width':'0.8', opacity:'0.55'}));
-      var label2 = (m===0||m===3) ? v2+'%' : m===2 ? '\u20AC'+v2 : String(v2);
-      group.appendChild(txt(bx2 + barW/2, chartY+chartH-h2-6, label2, {style:'font-size:10px;font-weight:600;fill:var(--blog-text,#3d3d3a);font-family:inherit'}));
-
-      group.appendChild(txt(gx, chartY+chartH+16, LABELS[m], {style:'font-size:11px;fill:var(--blog-text-muted,#6b7280);font-family:inherit'}));
-    }
-
-    var legY = chartY + chartH + 38;
-    group.appendChild(el('rect', {x:axisX+60, y:legY-8, width:10, height:10, rx:'2', fill:'var(--blog-text,#3d3d3a)', opacity:'1'}));
-    group.appendChild(txt(axisX+76, legY, d1.name, {style:'font-size:11px;fill:var(--blog-text,#3d3d3a);font-family:inherit', 'text-anchor':'start'}));
-    group.appendChild(el('rect', {x:axisX+260, y:legY-8, width:10, height:10, rx:'2', fill:'var(--blog-text,#3d3d3a)', opacity:'0.55'}));
-    group.appendChild(txt(axisX+276, legY, d2.name, {style:'font-size:11px;fill:var(--blog-text,#3d3d3a);font-family:inherit', 'text-anchor':'start'}));
-
-    document.getElementById('cmp-text').innerHTML = '<p>' + d1.desc + '</p><p style="margin-top:0.5rem;">' + d2.desc + '</p>';
-  };
-
-  document.addEventListener('DOMContentLoaded', cmpUpdate);
-})();
-</script>
-
-*By playing with the script, you can notice the difference in timing between Varenicline and Cytisine. Cytisine has a short half-life and a less "invasive" receptor binding, allowing rapid desensitization of nicotinic receptors without saturating the central nervous system.*
+Each row compares a treatment with the control. Placing two estimates side by side cannot establish that one treatment is superior. For the patch plus fast-acting nicotine, the review combined the effects of both components assuming no interaction.
 
 ## The situation in Italy (2026 update)
 
-In December 2025, the <a href="https://www.aifa.gov.it/documents/20142/2694929/Comunicato_AIFA_59-2025.pdf#page=3" aria-label="AIFA press release no. 59 of 19 December 2025 (PDF, in Italian)">AIFA approved the reimbursement</a> of Recigar® (industrial cytisine) by the NHS (SSN). From March 2026, the first cycle is free for those undergoing a structured program at an anti-smoking center, complete with a therapeutic plan and behavioral support. For everyone else, a cycle costs about €90 — still a tenth of the price of varenicline.
-
-Cytisine is also available as a **compounded preparation** (prepared by the pharmacist in the pharmacy's lab) at about half the price — something I know quite well for obvious reasons — or as Defucitan®, another industrial cytisine-based drug available since 2023.
+In Italy, the **Italian National Health Service (SSN)** reimburses Recigar® under the conditions in the [AIFA determination](https://back.fondazioneveronesi.it/uploads/2026/03/Determina-RECIGAR.pdf#page=3), which requires a diagnosis and a [treatment plan](https://back.fondazioneveronesi.it/uploads/2026/03/Determina-RECIGAR.pdf#page=6) issued by a regionally designated smoking cessation centre. The plan covers a single 25-day course and requires prior counselling. The listed retail price is **€122.75** for 100 tablets of 1.5 mg each. What patients pay depends on reimbursement. Pharmacy-compounded cytisine is priced separately.
 
 ## Non-pharmacological things that make a difference
 
-Suggested by the NHS. They might seem trivial, but they shouldn't be underestimated and must be done exactly as prescribed (yes, even taking pen and paper and writing things down):
+Some of the [UK National Health Service’s suggestions](https://www.nhs.uk/better-health/quit-smoking/) sound obvious. Here’s where I’d start.
 
 1. Make a list of the reasons why you are quitting smoking.
 2. Tell people you are quitting.
@@ -804,7 +704,7 @@ Suggested by the NHS. They might seem trivial, but they shouldn't be underestima
 7. Keep the addiction in check by keeping yourself busy.
 8. Exercise to ward off cravings.
 
-All the drugs mentioned are available by medical prescription only. Your doctor will indicate how to use them in your case and give you all the necessary instructions.
+In Italy, Recigar is prescription-only. Some [nicotine replacement products](https://www.epicentro.iss.it/fumo/pdf/lavoro_fumo.pdf#page=33), including patches and gum, are available over the counter. A doctor or pharmacist can help you choose an appropriate approach.
 
 Addiction, whatever it may be, whether to Nicotine, Cannabis, Cocaine, Heroin or even emotional addiction, is a nasty beast. Seeking all the help possible is not a sign of weakness but, imho, a great demonstration of strength and intelligence.
 
@@ -813,6 +713,5 @@ Addiction, whatever it may be, whether to Nicotine, Cannabis, Cocaine, Heroin or
 ## Sources
 
 - West, R., et al. (2011). <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa1102035" aria-label="External study from the New England Journal of Medicine on Cytisine efficacy">Placebo-Controlled Trial of Cytisine for Smoking Cessation.</a> *New England Journal of Medicine*, 365(13), 1193–1200.
-- Cahill, K., et al. (2013). <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD009329.pub2/full" aria-label="Cochrane Library study on pharmacological interventions for smoking cessation">Pharmacological interventions for smoking cessation.</a> *Cochrane Database of Systematic Reviews*, (5).
-- Public Health England. (2015). <a href="https://www.gov.uk/government/publications/e-cigarettes-an-evidence-update" aria-label="Public Health England document on e-cigarettes">E-cigarettes: an evidence update.</a>
+- Lindson, N., et al. (2023). [Pharmacological and electronic cigarette interventions for smoking cessation in adults](https://doi.org/10.1002/14651858.CD015226.pub2). *Cochrane Database of Systematic Reviews*.
 - <a href="https://www.iss.it/fumo" aria-label="Official guidelines on smoking by the Italian National Institute of Health">ISS guidelines on smoking.</a>
