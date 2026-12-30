@@ -18,13 +18,13 @@ image:
 
 Adler says that almost all psychological distress starts or shows up in our relationships with other people, and I basically agree. There is (thankfully) no instruction manual for human relationships (not yet, at least). So it comes quite naturally (to me, at least) to wonder what the optimal way of handling them is. Not the best way, that's personal, but I do believe some behaviours work better than others.
 
-I think that *Game theory*, deep down, is also this: an attempt to rationalise and optimise relationships between people.
+I think that *game theory*, deep down, is also this: an attempt to rationalise and optimise relationships between people.
 
 A few small premises.
 
 This isn't meant to be a "moral" analysis, but a utilitarian one. We'll see that the two often coincide.
 
-### What is a zero-sum game?
+## What is a zero-sum game?
 
 Basically, it's a game where one side wins and the other loses: chess, football and so on.
 
@@ -33,18 +33,14 @@ Here's an example of a game that isn't zero-sum: you have pasta, I have olive oi
 {% include chartjs.html defer=true %}
 {% raw %}
 <style>
-/* Figure di «Pan per focaccia». Le variabili chiaro/scuro del blog guidano anche i canvas. */
+/* Figure di «Tit for Tat». Le variabili chiaro/scuro del blog guidano anche i canvas. */
 .post-content figure.pf {
   --pf-ink: var(--text-color);
   --pf-muted: var(--text-muted);
   --pf-paper: var(--card-bg);
   --pf-grid: var(--border-color);
-  --pf-tft: #5362bd;
   --pf-tf2t: #11766a;
-  --pf-gen: #cf9200;
-  --pf-altre: #8d8d8d;
   --pf-tra: #bb502f;
-  --pf-south: #a23b72;
   color-scheme: light;
   box-sizing: border-box;
   scroll-margin-top: 5rem;
@@ -61,22 +57,14 @@ Here's an example of a game that isn't zero-sum: you have pasta, I have olive oi
   font-variant-numeric: tabular-nums;
 }
 :root[data-theme="dark"] .post-content figure.pf {
-  --pf-tft: #adb6ff;
   --pf-tf2t: #5cd5bc;
-  --pf-gen: #e2b25c;
-  --pf-altre: #8f8f8f;
   --pf-tra: #ff987c;
-  --pf-south: #f39ac4;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .post-content figure.pf {
-    --pf-tft: #adb6ff;
     --pf-tf2t: #5cd5bc;
-    --pf-gen: #e2b25c;
-    --pf-altre: #8f8f8f;
     --pf-tra: #ff987c;
-    --pf-south: #f39ac4;
     color-scheme: dark;
   }
 }
@@ -122,11 +110,8 @@ Here's an example of a game that isn't zero-sum: you have pasta, I have olive oi
 .pf select { width: 100%; }
 .pf button { justify-self: end; }
 .pf button:disabled { opacity: .45; cursor: default; border-color: var(--pf-grid); }
-#pf-soglia .pf-select { grid-column: 1 / -1; }
 .pf select:hover, .pf button:hover { border-color: var(--pf-tra); }
 .pf :focus-visible { outline: 2px solid var(--pf-tra); outline-offset: 3px; }
-.pf-check { grid-column: 1 / -1; display: flex; align-items: center; gap: .55rem; cursor: pointer; }
-.pf-check input { width: 17px; height: 17px; }
 .pf-plot { position: relative; height: clamp(270px, 44vw, 340px); margin: 1rem auto; }
 .pf-moves { margin: 1.1rem 0 .7rem; }
 .pf-moves canvas { display: block; width: 100%; }
@@ -162,30 +147,6 @@ Here's an example of a game that isn't zero-sum: you have pasta, I have olive oi
 .pf-results span { font-size: .78rem; color: var(--pf-muted); }
 .pf-results strong { font-size: 1.05rem; overflow-wrap: anywhere; }
 .pf-results small { font-size: .76rem; font-weight: 400; color: var(--pf-muted); }
-.pf-table { overflow-x: auto; }
-.post-content .pf-table table {
-  display: table;
-  width: 100%;
-  margin: 1.1rem 0;
-  border: 0;
-  border-collapse: collapse;
-  font-size: .88rem;
-  line-height: 1.3;
-}
-.post-content .pf-table table :is(th, td) {
-  padding: .5rem .45rem;
-  border: 0;
-  border-bottom: 1px solid var(--pf-grid);
-  background: none;
-  color: var(--pf-ink);
-  text-align: right;
-}
-.post-content .pf-table table th { font-size: .76rem; font-weight: 600; color: var(--pf-muted); vertical-align: bottom; }
-.post-content .pf-table table tr { background: none; }
-.post-content .pf-table table :is(th, td):nth-child(1) { width: 2rem; color: var(--pf-muted); }
-.post-content .pf-table table :is(th, td):nth-child(2) { text-align: left; }
-.post-content .pf-table table td:nth-child(4) { font-weight: 700; }
-.post-content .pf-table table tr.tft td { color: var(--pf-tft); font-weight: 700; }
 .post-content figure.pf figcaption {
   text-align: left;
   color: var(--pf-muted);
@@ -202,15 +163,11 @@ Here's an example of a game that isn't zero-sum: you have pasta, I have olive oi
   .pf-controls { grid-template-columns: 1fr; gap: .6rem; }
   .pf-plot { height: 300px; }
   .pf-results strong { font-size: .95rem; }
-  .post-content .pf-table table { font-size: .82rem; }
-  .post-content .pf-table table :is(th, td) { padding: .42rem .2rem; }
-  .post-content .pf-table table :is(th, td):nth-child(1) { width: 1.4rem; }
-  .post-content .pf-table table :is(th, td):nth-child(2) { width: 42%; padding-left: .5rem; }
 }
 </style>
 {% endraw %}
 
-### The rules of the game
+## The rules of the game
 
 The game we're talking about is called the *prisoner's dilemma*. It's played by two people. In every round each of them chooses whether to cooperate or defect, that is, betray the other, without knowing what the other is choosing.
 
@@ -283,9 +240,9 @@ These are the top eight.
 | 5 | William Adams | Lets the first defections go, then responds only to some | No |
 | 6 | Jim Graaskamp and Ken Katzen | Tit for Tat, but if it's scoring too little it defects forever | No |
 | 7 | Herb Weiner | Tit for Tat, but forgives now and then | No |
-| 8 | Paul Harrington | Tit for Tat until round 37, then tries its luck now and then | **Yes** |
+| 8 | Paul Harrington | Tit for Tat for 36 rounds, defects on the 37th, then tries again now and then | **Yes** |
 
-Almost all of them start from Tit for Tat and add something to it, but the original stayed in front. The rankings come from [a 2025 study](https://arxiv.org/html/2510.15438v1) that reran the tournament with the original programs, the descriptions from the [Axelrod library](https://github.com/Axelrod-Python/Axelrod), which rewrote them in Python.
+Almost all of them start from Tit for Tat and add something to it, but the original stayed in front. The rankings are the original ones from 1980, as reported in [a 2025 study](https://arxiv.org/html/2510.15438v1) that reran the tournament with the original programs: Tit for Tat still wins, while a few of the others change places. The descriptions come from the [Axelrod library](https://github.com/Axelrod-Python/Axelrod), which rewrote those programs in Python.
 
 ### What the top ones have in common
 
@@ -400,7 +357,7 @@ After all, if only we were all good, we could easily have done without Tit for T
 
 {% raw %}
 <script>
-/* «Pan per focaccia»: motore e figure. Nessuna libreria oltre a Chart.js, che il blog ha già. */
+/* «Tit for Tat»: motore e figure. Nessuna libreria oltre a Chart.js, che il blog ha già. */
 (() => {
   'use strict';
 
@@ -435,34 +392,6 @@ After all, if only we were all good, we could easily have done without Tit for T
   const nome = id => STRATEGIE[id][0];
   const automa = id => STRATEGIE[id][1];
 
-  /* Southampton, con le regole descritte dagli autori. Le due sequenze d'apertura sono inventate. */
-  const MANO_CAPO = [0, 0, 1, 1, 0], MANO_COMPLICE = [0, 1, 0, 1, 0];
-  const CAPO = {
-    // 0-4: l'altro finora sembra un complice. 5-8: non lo è. 9: complice, lo tradisce sempre.
-    // 10-11: estraneo, due cooperazioni. 12-13: da qui in poi Tit for Tat.
-    s0: 0,
-    p: [...MANO_CAPO, ...MANO_CAPO.slice(1), 0, 1, 1, 1, 0],
-    poi(s, io, tu) {
-      if (s === 9) return 9;
-      if (s === 10) return 11;
-      if (s > 10) return tu ? 12 : 13;
-      const k = s < 5 ? s : s - 4, ok = s < 5 && tu === MANO_COMPLICE[k];
-      return k === 4 ? (ok ? 9 : 10) : (ok ? k + 1 : k + 5);
-    }
-  };
-  const COMPLICE = {
-    // 4k + chi: k mosse già fatte, chi = 1 può essere il capo, 2 un complice, 3 entrambi, 0 nessuno dei due.
-    // 20: uno della squadra, coopera sempre. 21: estraneo, tradisce sempre.
-    s0: 3,
-    p: [...MANO_COMPLICE.flatMap(m => [m, m, m, m]), 1, 0],
-    poi(s, io, tu) {
-      if (s > 19) return s;
-      const k = s >> 2;
-      const chi = (s & 1 && tu === MANO_CAPO[k] ? 1 : 0) + (s & 2 && tu === MANO_COMPLICE[k] ? 2 : 0);
-      return k < 4 ? 4 * (k + 1) + chi : chi ? 20 : 21;
-    }
-  };
-
   /* ------------------------------------------------------------------ il motore */
   const conErrore = (p, e) => p * (1 - e) + (1 - p) * e;
 
@@ -490,13 +419,6 @@ After all, if only we were all good, we could easily have done without Tit for T
     return [a / turni, b / turni];
   }
 
-  function matrice(automi, turni, e) {
-    const M = automi.map(() => []);
-    for (let i = 0; i < automi.length; i++)
-      for (let j = i; j < automi.length; j++) [M[i][j], M[j][i]] = attesi(automi[i], automi[j], turni, e);
-    return M;
-  }
-
   // Una partita vera, con i suoi errori. Stesso seme, stessa partita.
   function partita(A, B, turni, e, seme) {
     const caso = () => {
@@ -520,41 +442,8 @@ After all, if only we were all good, we could easily have done without Tit for T
     return { mosse, a, b };
   }
 
-  function classifica(ids, M) {
-    return ids.map((id, i) => {
-      const r = { id, punti: M[i].reduce((s, v) => s + v, 0) / ids.length, vinti: 0, pari: 0, persi: 0 };
-      ids.forEach((_, j) => {
-        if (j === i) return;
-        const scarto = M[i][j] - M[j][i];
-        r[scarto > 1e-6 ? 'vinti' : scarto < -1e-6 ? 'persi' : 'pari']++;
-      });
-      return r;
-    }).sort((a, b) => b.punti - a.punti);
-  }
-
-  // Ogni quota si moltiplica per i propri punti divisi per la media. Sotto uno su dieci milioni ci si estingue.
-  function evolvi(M, quote, generazioni) {
-    const storia = [quote];
-    for (let g = 0; g < generazioni; g++) {
-      const x = storia[g], f = M.map(r => r.reduce((s, v, j) => s + v * x[j], 0));
-      const media = x.reduce((s, v, i) => s + v * f[i], 0);
-      const y = x.map((v, i) => v * f[i] / media).map(v => v < 1e-7 ? 0 : v);
-      const somma = y.reduce((s, v) => s + v, 0);
-      storia.push(y.map(v => v / somma));
-    }
-    return storia;
-  }
-
-  // Quota da cui l'invasore guadagna più dei traditori. null: non succede mai.
-  function soglia([[a, b], [c, d]]) {
-    if (b > d) return 0;
-    if (a <= c + 1e-12) return null;
-    const x = (d - b) / (a - b - c + d);
-    return x > 0 && x < 1 ? x : null;
-  }
-
   if (typeof document === 'undefined') {   // per i test con Node
-    module.exports = { STRATEGIE, TUTTE, automa, CAPO, COMPLICE, attesi, matrice, partita, classifica, evolvi, soglia, copia, fissa };
+    module.exports = { STRATEGIE, TUTTE, automa, attesi, partita, copia, fissa };
     return;
   }
 
@@ -563,13 +452,11 @@ After all, if only we were all good, we could easily have done without Tit for T
     const prima = document.querySelector('figure.pf');
     if (!prima) return;
     const num = (x, d = 2) => x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
-    const pct = (x, d = 0) => num(100 * x, d) + '%';
-    const quota = x => x > 0 && x < 0.005 ? 'less than 0.5%' : pct(x);
     const colore = {}, ridisegna = [];
 
     function tema() {
       const css = getComputedStyle(prima);
-      for (const k of ['ink', 'muted', 'grid', 'paper', 'tft', 'tf2t', 'gen', 'altre', 'tra', 'south'])
+      for (const k of ['ink', 'muted', 'grid', 'paper', 'tf2t', 'tra'])
         colore[k] = css.getPropertyValue('--pf-' + k).trim();
       ridisegna.forEach(f => f());
     }
@@ -600,7 +487,7 @@ After all, if only we were all good, we could easily have done without Tit for T
       const leggi = () => {
         const v = {};
         for (const c of root.querySelectorAll('.pf-controls [name]')) {
-          v[c.name] = c.type === 'range' ? c.valueAsNumber : c.type === 'checkbox' ? c.checked : c.value;
+          v[c.name] = c.type === 'range' ? c.valueAsNumber : c.value;
           if (c.type !== 'range') continue;
           const testo = formati[c.name](v[c.name]);
           c.previousElementSibling.textContent = testo;
@@ -628,7 +515,7 @@ After all, if only we were all good, we could easily have done without Tit for T
     const tratteggi = g => Chart.defaults.plugins.legend.labels.generateLabels(g)
       .map(v => ({ ...v, lineDash: g.data.datasets[v.datasetIndex].borderDash || [] }));
 
-    function opzioni(x, y, tooltip, legenda = true) {
+    function opzioni(x, y, tooltip) {
       const { ink, muted, grid, paper } = colore;
       return {
         animation: false, responsive: true, maintainAspectRatio: false, locale: 'en-US',
@@ -641,16 +528,14 @@ After all, if only we were all good, we could easily have done without Tit for T
             ticks: { color: muted, ...(y.ticks || {}) }, title: { display: true, color: muted, text: y.testo } }
         },
         plugins: {
-          legend: { display: !!legenda, position: 'bottom', onClick: null,
-            labels: { color: ink, padding: 14, ...(legenda === 'aree' ? { boxWidth: 14, boxHeight: 8 }
-              : { usePointStyle: true, pointStyle: 'line', pointStyleWidth: 26, generateLabels: tratteggi }) } },
+          legend: { position: 'bottom', onClick: null,
+            labels: { color: ink, padding: 14, usePointStyle: true, pointStyle: 'line', pointStyleWidth: 26, generateLabels: tratteggi } },
           tooltip: { backgroundColor: ink, titleColor: paper, bodyColor: paper, boxPadding: 4, ...tooltip }
         }
       };
     }
     const linea = (label, data, color, altro = {}) => ({ label, data, borderColor: color, backgroundColor: color,
       borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 4, ...altro });
-    const generazioni = { title: ([p]) => 'generation ' + p.parsed.x, label: p => p.dataset.label + ' ' + pct(p.parsed.y, 1) };
 
     // testo con alone del colore della carta, leggibile sopra le linee
     function etichetta(ctx, testo, x, y, color, align = 'left') {
@@ -714,26 +599,6 @@ After all, if only we were all good, we could easily have done without Tit for T
       }
     }
 
-    /* ------------------------------------------------------------------- torneo */
-    const figuraTorneo = () => pannello('torneo',
-      cursore('errori', 'Wrong moves', 0, 20, 0) + cursore('turni', 'Rounds per match', 10, 400, TURNI, 10),
-      { errori: x => x + '%', turni: x => String(x) },
-      (v, ui) => {
-        const righe = classifica(TUTTE, matrice(TUTTE.map(automa), v.turni, v.errori / 100));
-        ui.trova('.pf-table').innerHTML =
-          '<table><thead><tr><th></th><th>Strategy</th><th>Points per&nbsp;round</th><th>Matches won</th><th>drawn</th><th>lost</th></tr></thead><tbody>' +
-          righe.map((r, i) => `<tr${r.id === 'tft' ? ' class="tft"' : ''}><td>${i + 1}</td><td>${nome(r.id)}</td><td>${num(r.punti)}</td><td>${r.vinti}</td><td>${r.pari}</td><td>${r.persi}</td></tr>`).join('') +
-          '</tbody></table>';
-        const vinti = r => r.reduce((s, x) => s + x.vinti, 0), posto = id => righe.findIndex(r => r.id === id) + 1;
-        const tradisce = righe.find(r => r.id === 'alld');
-        ui.esito([
-          ['Tit for Tat', 'No. ' + posto('tft')],
-          ['Always Defect', 'No. ' + posto('alld'), 'matches won: ' + tradisce.vinti + ' out of 10'],
-          ['Top six', vinti(righe.slice(0, 6)) + (vinti(righe.slice(0, 6)) === 1 ? ' match won' : ' matches won')],
-          ['Bottom four', vinti(righe.slice(-4)) + ' matches won', 'out of ' + vinti(righe) + ' in total']
-        ]);
-      });
-
     /* --------------------------------------------------------------------- dose */
     function figuraDose() {
       const G = Array.from({ length: 61 }, (_, i) => i / 100);
@@ -786,96 +651,10 @@ After all, if only we were all good, we could easily have done without Tit for T
         });
     }
 
-    /* ------------------------------------------------------------------- soglia */
-    function figuraSoglia() {
-      const Q = [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 17, 18, 20, 25, 30, 40, 50];
-      const GEN = 500;
-      pannello('soglia',
-        elenco('chi', 'Invader', ['tft', 'grim', 'tf2t', 'gtft', 'zdg', 'pav', 'allc'], 'tft') +
-        cursore('inizio', 'How many at the start', 0, Q.length - 1, 4) +
-        cursore('turni', 'Rounds per match', 10, 400, TURNI, 10),
-        { inizio: i => num(Q[i], Q[i] < 1 ? 2 : Q[i] % 1 ? 1 : 0) + '%', turni: x => String(x) },
-        (v, ui) => {
-          const M = matrice([automa(v.chi), automa('alld')], v.turni, 0), s = soglia(M), q = Q[v.inizio] / 100;
-          const storia = evolvi(M, [q, 1 - q], GEN).map(x => x[0]), fine = storia[GEN];
-          const meta = storia.findIndex(x => x > 0.5);
-          ui.esito([
-            ['Minimum share', s === null ? 'none' : pct(s, s < 0.01 ? 2 : 1), s === null ? 'it never succeeds' : 'one in ' + num(1 / s, 0)],
-            ['They start as', 'one in ' + num(1 / q, 0), num(100 * q, q < 0.01 ? 2 : 1) + '%'],
-            ['How it ends', fine > 0.5 ? 'They take over' : s !== null && q > s ? 'They grow' : 'They die out',
-              fine > 0.5 ? '' : s !== null && q > s ? 'but slowly' : ''],
-            ['They reach half', meta < 0 ? 'never' : 'generation ' + meta, meta < 0 ? 'in ' + GEN + ' generations' : '']
-          ]);
-          ui.disegna({ datasets: [linea(nome(v.chi), storia.map((y, g) => ({ x: g, y })), colore.tft,
-            { fill: 'origin', backgroundColor: colore.tft + '26' })] },
-          opzioni({ min: 0, max: GEN, testo: 'generations', ticks: { stepSize: 100 } },
-            { min: 0, max: 1, testo: 'share of ' + nome(v.chi), ticks: { stepSize: 0.25, callback: y => pct(y) } },
-            { displayColors: false, callbacks: { ...generazioni, label: p => nome(v.chi) + ' ' + pct(p.parsed.y, 2) } }, false));
-        });
-    }
-
-    /* ------------------------------------------------------------------ innesco */
-    const figuraInnesco = () => pannello('innesco',
-      cursore('traditori', 'Defectors at the start', 60, 95, 85) + cursore('errori', 'Wrong moves', 0, 10, 5) +
-      '<label class="pf-check"><input type="checkbox" name="senza"> Remove Tit for Tat</label>',
-      { traditori: x => x + '%', errori: x => x + '%' },
-      (v, ui) => {
-        const GEN = 250, ids = TUTTE.filter(id => !(v.senza && id === 'tft')), q = v.traditori / 100;
-        const M = matrice(ids.map(automa), TURNI, v.errori / 100);
-        const storia = evolvi(M, ids.map(id => id === 'alld' ? q : (1 - q) / (ids.length - 1)), GEN);
-        const somma = scelte => storia.map(x => ids.reduce((s, id, i) => s + (scelte.includes(id) ? x[i] : 0), 0));
-        const tft = somma(['tft']), tra = somma(['alld']);
-        const fasce = [
-          ['Tit for Tat', tft, colore.tft], ['Tit for Two Tats', somma(['tf2t']), colore.tf2t],
-          ['Generous', somma(['gtft', 'zdg']), colore.gen],
-          ['Others', somma(['grim', 'pav', 'stft', 'rand', 'allc', 'zde']), colore.altre],
-          ['Always Defect', tra, colore.tra]
-        ].filter(f => !(v.senza && f[0] === 'Tit for Tat'));
-        const massimo = Math.max(...tft), quando = tft.indexOf(massimo);
-        const prima = ids.map((id, i) => [id, storia[GEN][i]]).sort((a, b) => b[1] - a[1])[0];
-        ui.esito([
-          ['Defectors at the end', quota(tra[GEN]), tra[GEN] < 0.5 ? 'below half from generation ' + tra.findIndex(x => x < 0.5) : ''],
-          ['Tit for Tat at its peak', v.senza ? 'absent' : quota(massimo), v.senza ? '' : 'generation ' + quando],
-          ['Tit for Tat at the end', v.senza ? 'absent' : quota(tft[GEN])],
-          ['In the lead at the end', nome(prima[0]), quota(prima[1])]
-        ]);
-        const o = opzioni({ min: 0, max: GEN, testo: 'generations', ticks: { stepSize: 50 } },
-          { min: 0, max: 1, stacked: true, testo: 'share of the population', ticks: { stepSize: 0.25, callback: y => pct(y) } },
-          { callbacks: { ...generazioni, label: p => p.dataset.label + ' ' + pct(p.raw.y, 1) } }, 'aree');
-        ui.disegna({ datasets: fasce.map(([testo, serie, color], i) => ({ label: testo, data: serie.map((y, g) => ({ x: g, y })),
-          borderColor: colore.paper, borderWidth: 1.5, backgroundColor: color, fill: i ? '-1' : 'origin', pointRadius: 0, pointHoverRadius: 0 })) }, o);
-      });
-
-    /* ----------------------------------------------------------------- complici */
-    function figuraComplici() {
-      const tipi = [...TUTTE.map(automa), CAPO, COMPLICE], n = TUTTE.length, M = matrice(tipi, TURNI, 0), GEN = 60;
-      pannello('complici', cursore('quanti', 'Accomplices', 0, 10, 3), { quanti: x => String(x) }, (v, ui) => {
-        const copie = tipi.map((_, i) => i === n + 1 ? v.quanti : 1), totale = n + 1 + v.quanti;
-        const media = M.map(r => r.reduce((s, x, j) => s + x * copie[j], 0) / totale);
-        const posto = i => 1 + media.reduce((s, x, j) => s + (x > media[i] + 1e-9 ? copie[j] : 0), 0);
-        const storia = evolvi(M, copie.map(c => c / totale), GEN), capo = storia.map(x => x[n]), complici = storia.map(x => x[n + 1]);
-        const primo = posto(n + 1), fuori = complici.findIndex(x => x < 0.01), massimo = Math.max(...capo);
-        ui.esito([
-          ['The boss, in the tournament', 'No. ' + posto(n), 'out of ' + totale],
-          ['The accomplices, in the tournament', !v.quanti ? 'none' : v.quanti === 1 ? 'No. ' + primo : 'No. ' + primo + ' to ' + (primo + v.quanti - 1)],
-          ['The boss, at its peak', quota(massimo), 'generation ' + capo.indexOf(massimo)],
-          ['Accomplices below 1%', !v.quanti ? 'none' : 'generation ' + fuori]
-        ]);
-        ui.disegna({ datasets: [
-          linea('The boss', capo.map((y, g) => ({ x: g, y })), colore.south),
-          linea('The accomplices', complici.map((y, g) => ({ x: g, y })), colore.south, { borderDash: [6, 4], borderWidth: 2 }),
-          linea('Tit for Tat', storia.map((x, g) => ({ x: g, y: x[0] })), colore.tft, { borderWidth: 2 })
-        ] }, opzioni({ min: 0, max: GEN, testo: 'generations', ticks: { stepSize: 10 } },
-          { min: 0, suggestedMax: 0.4, testo: 'share of the population', ticks: { callback: y => pct(y) } },
-          { callbacks: generazioni }));
-      });
-    }
-
     tema();
     figuraPartita('partita', 'tft', 'alld', 0, 1);
-    figuraTorneo();
     figuraPartita('eco', 'tft', 'tft', 2, 217);
-    if (window.Chart) { figuraDose(); figuraSoglia(); figuraInnesco(); figuraComplici(); }
+    if (window.Chart) figuraDose();
     new MutationObserver(tema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', tema);
   });
