@@ -171,12 +171,12 @@ A new memory becomes more stable over time. That’s **consolidation**. Under ce
   const widget = document.getElementById('propranololoWidget');
   if (!widget) return;
   const scenari = {
-    'subito-on': {"outcome": "Prevention", "desc": "Early treatment trials have not shown a reliable clinical benefit in preventing PTSD."},
-    'subito-off': {"outcome": "Outcomes vary", "desc": "Acute distress does not mean someone will develop PTSD. Control groups help us understand what happens without the drug."},
-    'breve-on': {"outcome": "Mixed results", "desc": "Brunet found a benefit for symptoms. In the Roullet trial, overall improvement was similar with placebo."},
-    'breve-off': {"outcome": "The control group", "desc": "In the Roullet trial, participants who received a placebo before reactivation also improved."},
-    'lunga-on': {"outcome": "Open question", "desc": "Reactivation studies do not establish whether adding propranolol to exposure therapy helps or hinders treatment."},
-    'lunga-off': {"outcome": "Learning", "desc": "During exposure, a person can learn that a cue once associated with danger is now safe."},
+    'subito-on': {"dotClass": "neutral", "outcome": "Prevention", "desc": "Early treatment trials have not shown a reliable clinical benefit in preventing PTSD."},
+    'subito-off': {"dotClass": "neutral", "outcome": "Outcomes vary", "desc": "Acute distress does not mean someone will develop PTSD. Control groups help us understand what happens without the drug."},
+    'breve-on': {"dotClass": "warn", "outcome": "Mixed results", "desc": "Brunet found a benefit for symptoms. In the Roullet trial, overall improvement was similar with placebo."},
+    'breve-off': {"dotClass": "neutral", "outcome": "The control group", "desc": "In the Roullet trial, participants who received a placebo before reactivation also improved."},
+    'lunga-on': {"dotClass": "warn", "outcome": "Open question", "desc": "Reactivation studies do not establish whether adding propranolol to exposure therapy helps or hinders treatment."},
+    'lunga-off': {"dotClass": "vmpfc", "outcome": "Learning", "desc": "During exposure, a person can learn that a cue once associated with danger is now safe."},
   };
   let state = { time: 'subito', drug: true };
   const buttons = widget.querySelectorAll('.pw-btn');
@@ -190,6 +190,7 @@ A new memory becomes more stable over time. That’s **consolidation**. Under ce
     const s = scenari[key];
     outcome.textContent = s.outcome;
     description.textContent = s.desc;
+    dot.className = 'pw-dot ' + s.dotClass;
     buttons.forEach(b => { b.classList.toggle('active', b.dataset.time === state.time); b.setAttribute('aria-pressed', b.dataset.time === state.time); });
     toggle.classList.toggle('on', state.drug);
     toggle.setAttribute('aria-checked', state.drug);

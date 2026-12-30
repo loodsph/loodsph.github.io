@@ -137,6 +137,14 @@ From the simulation below, I think it becomes clear what I mean: there are "stat
       #thought-path-sim { padding: 16px; }
       #thought-path-sim .modes, #thought-path-sim .settings { grid-template-columns: 1fr; }
       #thought-path-sim .controls button { flex: 1 1 100%; }
+      /* On phones the network runs from top to bottom (geometry in the script): names sit to the right of the nodes, the boxes below the two branches. */
+      #thought-path-sim #tps-network { min-width: 0; }
+      #thought-path-sim .node-label { text-anchor: start; transform: translate(33px, -34px); }
+      #thought-path-sim .path-label.negative { transform: translate(-460px, 424px); }
+      #thought-path-sim .path-label.alternative { transform: translate(-322px, 89px); }
+      #thought-path-sim #tps-box-negative { transform: translate(24px, 526px); }
+      #thought-path-sim #tps-box-alternative { transform: translate(204px, 526px); }
+      #thought-path-sim #tps-rumination-badge { transform: translate(18px, 398px) rotate(-90deg) translate(-726px, -69px); }
     }
     @media (prefers-reduced-motion: reduce) { #thought-path-sim * { transition: none !important; } }
   </style>
@@ -161,7 +169,7 @@ From the simulation below, I think it becomes clear what I mean: there are "stat
     </div>
   </div>
   <p class="note" id="tps-scenario-note" aria-live="polite">The habitual pattern prevails, though alternatives remain possible. This is not a definition of depression.</p>
-  <div class="network-wrap" role="region" aria-label="Diagram of interpretations, horizontally scrollable on small screens" tabindex="0">
+  <div class="network-wrap" role="region" aria-label="Diagram of interpretations" tabindex="0">
 <svg id="tps-network" viewBox="0 0 1000 500" role="img" aria-labelledby="tps-network-title tps-network-desc">
           <title id="tps-network-title">Metaphor of two possible interpretations of the same event</title>
           <desc id="tps-network-desc">Two pathways illustrate a negative pattern and an alternative reading. Nodes, frequencies, and line weights are symbolic: they do not represent identified neurons or clinical measurements.</desc>
@@ -233,18 +241,18 @@ From the simulation below, I think it becomes clear what I mean: there are "stat
           <text class="path-label alternative" x="490" y="425">alternative interpretation</text>
 
           <g class="rumination-badge" id="tps-rumination-badge" aria-hidden="true">
-            <rect x="660" y="55" width="132" height="28" rx="14" fill="rgba(255,99,125,.13)" stroke="rgba(255,99,125,.38)"/>
+            <rect x="660" y="55" width="132" height="28" rx="14" fill="#292232" stroke="rgba(255,99,125,.38)"/>
             <text x="726" y="74" text-anchor="middle" fill="#ffacba" font-size="11" font-weight="800">RUMINATION ↻</text>
           </g>
 
-          <g transform="translate(866 88)">
+          <g id="tps-box-negative" transform="translate(866 88)">
             <rect class="output-box negative" width="124" height="100" rx="14"/>
             <text class="output-title" x="14" y="27">"Avoiding me"</text>
             <text class="output-copy" x="14" y="50">I must have</text>
             <text class="output-copy" x="14" y="68">done something</text>
             <text class="output-copy" x="14" y="86">wrong.</text>
           </g>
-          <g transform="translate(866 310)">
+          <g id="tps-box-alternative" transform="translate(866 310)">
             <rect class="output-box alternative" width="124" height="118" rx="14"/>
             <text class="output-title" x="14" y="27">"Maybe…"</text>
             <text class="output-copy" x="14" y="50">They didn't</text>
@@ -394,6 +402,25 @@ From the simulation below, I think it becomes clear what I mean: there are "stat
     pulse.classList.remove('visible');
     generate.disabled = false;
   }
+  // On phones the network runs from top to bottom: x and y swap, in the paths and in the nodes alike.
+  const phone = window.matchMedia('(max-width: 640px)');
+  const network = $('#tps-network');
+  const shapes = [...network.querySelectorAll('.synapse, .neuron')].map(node => {
+    const name = node.hasAttribute('d') ? 'd' : 'transform';
+    const wide = node.getAttribute(name);
+    const tall = wide.replace(/([\d.]+) ([\d.]+)/g, (_, x, y) => `${(185 + (y - 250) * .8).toFixed(1)} ${(34 + (x - 62) * .56).toFixed(1)}`);
+    return { node, name, wide, tall };
+  });
+  let vertical = false;
+  function layout() {
+    if (phone.matches === vertical) return;
+    vertical = phone.matches;
+    stop();
+    network.setAttribute('viewBox', vertical ? '0 0 350 656' : '0 0 1000 500');
+    shapes.forEach(shape => shape.node.setAttribute(shape.name, vertical ? shape.tall : shape.wide));
+  }
+  window.addEventListener('resize', layout);
+  layout();
   buttons.forEach(button => button.addEventListener('click', () => {
     if (state.mode === button.dataset.mode) return;
     stop();
@@ -708,7 +735,7 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     #ketamine-sim .chart-block { padding:0 19px; margin-bottom:5px; }
     #ketamine-sim .chart-title { display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 4px; }
     #ketamine-sim .chart-title h4 { font-size:12px; font-weight:500; margin:0; color:var(--text); }
-    #ketamine-sim .chart-title output { font-size:11px; color:var(--muted); }
+    #ketamine-sim .chart-title output { font-size:11px; color:var(--muted); white-space:nowrap; }
     #ketamine-sim .chart { display:block; width:100%; height:auto; overflow:visible; }
     #ketamine-sim .chart text { font-family:var(--mono); font-size:10px; fill:var(--muted); }
     #ketamine-sim .chart-note { font-size:10px; color:var(--muted); line-height:1.5; margin:0 22px 12px; }
@@ -744,6 +771,14 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
       #ketamine-sim .readout:nth-child(3) { border-left:0; }
       #ketamine-sim .readout:nth-child(n+3) { border-top:1px solid var(--border); }
       #ketamine-sim .diagram-note, #ketamine-sim .live-explanation { margin-left:15px; margin-right:15px; }
+      /* Phones: larger basin labels, moved to where there is room (data-tel in the drawing, view in the script). */
+      #ketamine-sim .diagram [data-solo-largo] { display:none; }
+      #ketamine-sim .diagram .svg-small { font-size:19px; }
+      #ketamine-sim .diagram .svg-title { font-size:18px; letter-spacing:.04em; }
+      #ketamine-sim #ps-concentration { font-size:32px; }
+      #ketamine-sim #ps-pyramidal-flow { font-size:22px; }
+      #ketamine-sim #ps-buffer-usage { font-size:21px; }
+      #ketamine-sim #ps-above-scale text { font-size:17px; }
     }
     @media(prefers-reduced-motion:reduce) { #ketamine-sim *, #ketamine-sim *::before, #ketamine-sim *::after { animation:none !important; transition:none !important; } }
   </style>
@@ -802,57 +837,57 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
           <clipPath id="ps-tank-clip"><rect x="180" y="61" width="228" height="264" rx="4"/></clipPath>
           <clipPath id="ps-buffer-clip"><rect x="492" y="313" width="120" height="72" rx="3"/></clipPath>
         </defs>
-        <text x="27" y="47" fill="#3DD6C4" class="svg-title">PATH 1 · GABA BRAKES</text>
-        <text x="27" y="66" fill="#8A99AD" class="svg-small">High sensitivity · low capacity</text>
-        <text x="27" y="84" fill="#3DD6C4" class="number svg-small" id="ps-safe-param">Km 0.30 / Vmax 1.00</text>
-        <text x="458" y="47" fill="#FF6B5C" class="svg-title">PATH 2 · PYRAMIDAL</text>
-        <text x="458" y="66" fill="#8A99AD" class="svg-small">Low sensitivity · high capacity</text>
-        <text x="458" y="84" fill="#FF6B5C" class="number svg-small">Km 4.00 / Vmax 4.00</text>
+        <text x="27" y="47" data-tel="95 -62" fill="#3DD6C4" class="svg-title">PATH 1 · GABA BRAKES</text>
+        <text x="27" y="66" data-tel="95 -38" fill="#8A99AD" class="svg-small">High sensitivity · low capacity</text>
+        <text x="27" y="84" data-tel="95 -14" fill="#3DD6C4" class="number svg-small" id="ps-safe-param">Km 0.30 / Vmax 1.00</text>
+        <text x="458" y="47" data-tel="385 -62" fill="#FF6B5C" class="svg-title">PATH 2 · PYRAMIDAL</text>
+        <text x="458" y="66" data-tel="385 -38" fill="#8A99AD" class="svg-small">Low sensitivity · high capacity</text>
+        <text x="458" y="84" data-tel="385 -14" fill="#FF6B5C" class="number svg-small">Km 4.00 / Vmax 4.00</text>
         <rect x="178" y="60" width="232" height="267" rx="6" fill="#101A28"/>
         <rect x="180" y="61" width="228" height="264" fill="url(#ps-tank-grid)"/>
         <g clip-path="url(#ps-tank-clip)"><rect id="ps-water" x="180" y="303.56" width="228" height="21.44" fill="url(#ps-water-gradient)"/><path id="ps-water-line" d="M180 303.56H408" stroke="#91BAEE" stroke-width="1.5"/></g>
         <path d="M178 61V321Q178 329 186 329H402Q410 329 410 321V61" fill="none" stroke="#62778F" stroke-width="3"/>
-        <g fill="#8A99AD" class="number svg-small"><text x="190" y="319">0</text><text x="190" y="190">2.75</text><text x="190" y="77">5.50</text></g>
+        <g fill="#8A99AD" class="number svg-small"><text x="190" y="319">0</text><text x="190" y="190">2.75</text><text x="190" y="77" data-tel="190 82">5.50</text></g>
         <path d="M165 325h10M165 193h10M165 61h10" stroke="#62778F"/>
-        <text x="294" y="354" fill="#8A99AD" text-anchor="middle" class="svg-small">Circuit concentration</text>
-        <text x="294" y="382" fill="#E4EAF2" text-anchor="middle" class="number" font-size="24" id="ps-concentration">C = 0.45</text>
-        <text x="294" y="401" fill="#91BAEE" text-anchor="middle" class="svg-small" id="ps-level-note">Level proportional to C</text>
+        <text x="294" y="354" data-tel="285 355 middle" fill="#8A99AD" text-anchor="middle" class="svg-small">Circuit concentration</text>
+        <text x="294" y="382" data-tel="285 391 middle" fill="#E4EAF2" text-anchor="middle" class="number" font-size="24" id="ps-concentration">C = 0.45</text>
+        <text x="294" y="401" data-tel="275 417 middle" fill="#91BAEE" text-anchor="middle" class="svg-small" id="ps-level-note">Level proportional to C</text>
         <path d="M294 14V55" stroke="#3B4C64" stroke-width="13"/>
         <path id="ps-inlet" d="M294 20V302" fill="none" stroke="#91BAEE" stroke-width="3" class="stream"/>
-        <text x="315" y="27" fill="#91BAEE" class="number svg-small" id="ps-inlet-label">D = 1.00</text>
-        <g id="ps-above-scale" opacity="0"><path d="M189 62l9 -7 10 7 10 -7 10 7 10 -7 10 7M340 62l9 -7 10 7 10 -7 10 7 10 -7 10 7" stroke="#91BAEE" stroke-width="2" fill="none"/><text x="294" y="81" text-anchor="middle" fill="#C4DCFA" class="svg-small">LEVEL ABOVE SCALE</text></g>
+        <text x="315" y="27" data-tel="315 33" fill="#91BAEE" class="number svg-small" id="ps-inlet-label">D = 1.00</text>
+        <g id="ps-above-scale" opacity="0"><path d="M189 62l9 -7 10 7 10 -7 10 7 10 -7 10 7M340 62l9 -7 10 7 10 -7 10 7 10 -7 10 7" stroke="#91BAEE" stroke-width="2" fill="none"/><text x="294" y="81" data-tel="294 105 middle" text-anchor="middle" fill="#C4DCFA" class="svg-small">LEVEL ABOVE SCALE</text></g>
         <path id="ps-pipe1-border" d="M180 310.6H111V379" fill="none" stroke="#456264" stroke-width="20" stroke-linejoin="round"/>
         <path id="ps-pipe1" d="M180 310.6H111V379" fill="none" stroke="#182C34" stroke-width="14" stroke-linejoin="round"/>
         <path id="ps-flow1" d="M180 310.6H111V430" fill="none" stroke="#3DD6C4" stroke-width="8" stroke-linejoin="round" class="stream slow"/>
         <ellipse id="ps-pipe1-mouth" cx="180" cy="310.6" rx="4" ry="7" fill="#153D3D" stroke="#3DD6C4"/>
-        <text x="32" y="289" fill="#3DD6C4" class="number svg-small">Height Km₁ = 0.30</text>
+        <text x="32" y="289" data-solo-largo fill="#3DD6C4" class="number svg-small">Height Km₁ = 0.30</text>
         <path d="M410 133H552V286" fill="none" stroke="#674443" stroke-width="34" stroke-linejoin="round"/>
         <path d="M410 133H552V286" fill="none" stroke="#342831" stroke-width="28" stroke-linejoin="round"/>
         <path id="ps-flow2" d="M410 133H552V322" fill="none" stroke="#FF6B5C" stroke-width="9" stroke-linejoin="round" class="stream"/>
         <ellipse cx="410" cy="133" rx="8" ry="14" fill="#4B2A31" stroke="#FF6B5C"/>
-        <text x="429" y="109" fill="#FF6B5C" class="number svg-small">Height Km₂ = 4.00</text>
-        <path d="M392 280V151" stroke="#FF6B5C" stroke-opacity=".35" stroke-dasharray="3 5"/>
-        <text x="394" y="218" fill="#A7B7CA" class="svg-small" text-anchor="end">Engaged too</text>
-        <text x="394" y="233" fill="#8A99AD" class="svg-small" text-anchor="end">whenever C &gt; 0</text>
-        <text x="577" y="231" fill="#FF6B5C" class="number" font-size="15" id="ps-pyramidal-flow">0.402</text>
-        <text x="577" y="247" fill="#8A99AD" class="svg-small">pyramidal block</text>
+        <text x="429" y="109" data-solo-largo fill="#FF6B5C" class="number svg-small">Height Km₂ = 4.00</text>
+        <path data-solo-largo d="M392 280V151" stroke="#FF6B5C" stroke-opacity=".35" stroke-dasharray="3 5"/>
+        <text x="394" y="218" data-solo-largo fill="#A7B7CA" class="svg-small" text-anchor="end">Engaged too</text>
+        <text x="394" y="233" data-solo-largo fill="#8A99AD" class="svg-small" text-anchor="end">whenever C &gt; 0</text>
+        <text x="577" y="231" data-tel="577 226" fill="#FF6B5C" class="number" font-size="15" id="ps-pyramidal-flow">0.402</text>
+        <text x="577" y="247" data-tel="577 250" fill="#8A99AD" class="svg-small">pyramidal <tspan data-tel="577 271">block</tspan></text>
         <rect x="489" y="309" width="126" height="79" rx="4" fill="#141D28"/>
         <g clip-path="url(#ps-buffer-clip)"><rect id="ps-buffer-water" x="492" y="332.4" width="120" height="52.6" fill="url(#ps-buffer-gradient)"/></g>
         <path d="M488 308V383Q488 390 495 390H609Q616 390 616 383V308" fill="none" stroke="#F2C14E" stroke-width="3"/>
         <path d="M485 313H620" stroke="#F2C14E" stroke-width="1" stroke-dasharray="3 5" opacity=".7"/>
-        <text x="552" y="357" text-anchor="middle" fill="#F5DA97" class="number" font-size="18" id="ps-buffer-usage">73%</text>
-        <text x="552" y="375" text-anchor="middle" fill="#D9C28F" class="svg-small">margin engaged</text>
-        <text x="552" y="412" text-anchor="middle" fill="#F2C14E" class="svg-title">03 · NETWORK BUFFER</text>
-        <text x="552" y="430" text-anchor="middle" fill="#8A99AD" class="number svg-small" id="ps-buffer-capacity">Rnet = 0.55</text>
+        <text x="552" y="357" data-tel="552 360 middle" text-anchor="middle" fill="#F5DA97" class="number" font-size="18" id="ps-buffer-usage">73%</text>
+        <text x="552" y="375" data-tel="545 414 middle" text-anchor="middle" fill="#D9C28F" class="svg-small">margin engaged</text>
+        <text x="552" y="412" data-tel="530 441 middle" text-anchor="middle" fill="#F2C14E" class="svg-title">03 · NETWORK BUFFER</text>
+        <text x="552" y="430" data-tel="530 465 middle" text-anchor="middle" fill="#8A99AD" class="number svg-small" id="ps-buffer-capacity">Rnet = 0.55</text>
         <path id="ps-spill" d="M613 316H650V438" stroke="#FF4059" fill="none" stroke-linejoin="round" stroke-width="0" class="stream" opacity="0"/>
         <path id="ps-alert-icon" d="M650 440 L668 470 H632 Z" fill="#362431" stroke="#5D3442"/>
         <path d="M650 450v9m0 4v2" stroke="#fff" stroke-width="2"/>
-        <text x="650" y="489" text-anchor="middle" fill="#FF4059" class="svg-small">dissociation</text>
+        <text x="650" y="489" data-tel="663 496 end" text-anchor="middle" fill="#FF4059" class="svg-small">dissociation</text>
         <circle cx="111" cy="453" r="14" fill="#163C3D" stroke="#3DD6C4" stroke-opacity=".45"/>
         <path d="M105 453l4 4 8 -9" fill="none" stroke="#3DD6C4" stroke-width="2"/>
-        <text x="111" y="486" text-anchor="middle" fill="#8A99AD" class="svg-small">Disinhibition (AMPA)</text>
-        <text x="294" y="447" text-anchor="middle" fill="#8A99AD" class="number svg-small" id="ps-mass-balance">inflow 1.00 = outflow 1.00</text>
-        <text x="294" y="464" text-anchor="middle" fill="#8A99AD" class="svg-small">Two NMDA targets. The threshold lies downstream.</text>
+        <text x="111" y="486" data-tel="95 496" text-anchor="middle" fill="#8A99AD" class="svg-small">Disinhibition (AMPA)</text>
+        <text x="294" y="447" data-tel="380 532 middle" text-anchor="middle" fill="#8A99AD" class="number svg-small" id="ps-mass-balance">inflow 1.00 = outflow 1.00</text>
+        <text x="294" y="464" data-tel="380 558 middle" text-anchor="middle" fill="#8A99AD" class="svg-small">Two NMDA targets. The threshold lies downstream.</text>
       </svg>
       <p class="diagram-note">Pipe height marks Km, <strong>not an all-or-none cutoff</strong>: pyramidal neurons (upper pipe) also undergo some blockade even at low doses, but at low concentrations discharge through the GABAergic brakes prevails.</p>
       <dl class="readouts">
@@ -944,11 +979,12 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
   let targetVisual={c:0,f1:0,f2:0,excess:0,buffer:0}, visual={...targetVisual},frame=0,lastTime=0,statusTimer=0,comparisonFirst=true;
   function svg(tag,attrs={},parent) { const el=document.createElementNS(NS,tag); Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v)); if(parent)parent.append(el); return el; }
   function text(parent,x,y,copy,attrs={}) {const el=svg('text',{x,y,...attrs},parent);el.textContent=copy;return el;}
-  const X=42,Y=13,W=458,H=112,MAXDOSE=10;
+  const X=42,Y=13,H=112,MAXDOSE=10;
+  let W=458; // shrinks with the screen, so the axis numbers stay at 10 px
   function makeChart(id,kind) {
     const chartRoot=$(id);const defs=svg('defs',{},chartRoot), pattern=svg('pattern',{id:'ps-'+id+'-hatch',width:7,height:7,patternUnits:'userSpaceOnUse'},defs);
     svg('path',{d:'M-1 1L1 -1M0 7L7 0M6 8L8 6',stroke:'#43516A','stroke-width':.6,opacity:.65},pattern);
-    const clip=svg('clipPath',{id:'ps-'+id+'-clip'},defs);svg('rect',{x:X-1,y:Y-3,width:W+2,height:H+6},clip);
+    const clip=svg('clipPath',{id:'ps-'+id+'-clip'},defs);const clipRect=svg('rect',{x:X-1,y:Y-3,width:W+2,height:H+6},clip);
     const grid=svg('g',{},chartRoot),zone=svg('rect',{y:Y,height:H,fill:'url(#ps-'+id+'-hatch)'},chartRoot);
     const zoneLabel=text(chartRoot,410,38,'BEYOND CAPACITY',{'text-anchor':'middle',style:'font-size:9px;fill:#91A0B5'});
     const zoneSub=text(chartRoot,410,52,'saturation',{'text-anchor':'middle',style:'font-size:9px;fill:#788BA4'});
@@ -961,7 +997,7 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     const point1=svg('circle',{r:3.5,fill:kind==='excess'?'#FF4059':kind==='fraction'?'#FF6B5C':'#3DD6C4',stroke:'#17202E','stroke-width':1.5},chartRoot);
     const point2=svg('circle',{r:3.5,fill:'#FF6B5C',stroke:'#17202E','stroke-width':1.5},chartRoot);
     const zero=svg('circle',{cx:X,r:3,fill:'#17202E',stroke:'#FF6B5C','stroke-width':1.5},chartRoot);
-    const chart={root:chartRoot,kind,grid,zone,zoneLabel,zoneSub,area,path1,path2,thresholdLine,marker,point1,point2,zero,maxY:4};charts.push(chart);return chart;
+    const chart={root:chartRoot,kind,clipRect,grid,zone,zoneLabel,zoneSub,area,path1,path2,thresholdLine,marker,point1,point2,zero,maxY:4};charts.push(chart);return chart;
   }
   makeChart('flow-chart','flow');makeChart('fraction-chart','fraction');makeChart('excess-chart','excess');
   function redrawCurves() {
@@ -1060,6 +1096,21 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
     }
     clearTimeout(statusTimer);statusTimer=setTimeout(()=>{$('accessible-status').textContent='Dose '+fmt(d)+'. '+explanation;},180);
   }
+  // On phones the basin gets a tighter view and its labels move to the points given by data-tel: x, y, anchor.
+  const phone=window.matchMedia('(max-width:640px)'),basin=$('basin'),PLACE=['x','y','text-anchor'];
+  const labels=[...basin.querySelectorAll('[data-tel]')].map(node=>({node,wide:PLACE.map(name=>node.getAttribute(name)),tall:node.dataset.tel.split(' ')}));
+  function layoutBasin() {
+    basin.setAttribute('viewBox',phone.matches?'90 -88 580 662':'0 0 700 500');
+    for(const {node,wide,tall} of labels) PLACE.forEach((name,i)=>{const value=(phone.matches?tall:wide)[i];if(value)node.setAttribute(name,value);else node.removeAttribute(name);});
+  }
+  function layoutCharts() {
+    const width=Math.round(Math.min(520,Math.max(240,charts[0].root.getBoundingClientRect().width)));
+    if(width===W+62) return false;
+    W=width-62;
+    for(const ch of charts) {ch.root.setAttribute('viewBox','0 0 '+width+' 159');ch.clipRect.setAttribute('width',W+2);}
+    return true;
+  }
+  window.addEventListener('resize',()=>{layoutBasin();if(layoutCharts()){redrawCurves();render();}});
   function setDose(value) {state.dose=Math.min(10,Math.max(0,Math.round(value*100)/100));$('dose').value=state.dose;render();}
   $('dose').addEventListener('input',e=>{state.dose=Number(e.target.value);render();});
   root.querySelectorAll('[data-dose]').forEach(button=>button.addEventListener('click',()=>setDose(Number(button.dataset.dose))));
@@ -1071,7 +1122,7 @@ Picture a basin with a narrow pipe near the bottom and a wide pipe higher up. Wh
   function updateMotion() {const enabled=state.motion&&!reduced.matches;root.classList.toggle('motion-off',!enabled);$('motion').setAttribute('aria-pressed',String(enabled));$('motion').textContent=enabled?'Animations: on':'Animations: off';if(!enabled)transitionVisual(targetVisual);}
   $('motion').addEventListener('click',()=>{state.motion=!state.motion;updateMotion();});
   reduced.addEventListener('change',()=>{if(reduced.matches)state.motion=false;updateMotion();});
-  updateMotion();redrawCurves();render();
+  layoutBasin();layoutCharts();updateMotion();redrawCurves();render();
 })();
 </script>
 {% endraw %}

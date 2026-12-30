@@ -271,7 +271,7 @@
       options:{
         color:'#ccc',responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
         plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+money(c.parsed.y)}}},
-        scales:{x:{ticks:{color:'#aaa'}},y:{type:'logarithmic',ticks:{color:'#aaa',callback:v=>money(v)}}}
+        scales:{x:{ticks:{color:'#aaa'}},y:{type:'logarithmic',ticks:{color:'#aaa',callback:v=>/^[125]0*$/.test(v)?money(v):''}}}
       }
     });
   }

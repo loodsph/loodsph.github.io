@@ -94,31 +94,26 @@ Il grafico mostra la differenza brutale tra il **Valore Nominale** (quello che l
 
 1.  **La Linea Blu (Valore Nominale):** È il prezzo "da vetrina". È la cifra che scrivi sull'assegno. Se hai comprato casa nel 2010 a 200.000€ e oggi vale 210.000€, la linea blu ti dice che hai guadagnato. Evviva!
 2.  **La Linea Rossa (Valore Reale):** Questa è la linea che conta davvero. È il valore della casa depurato dall'inflazione.
-<br>
-<br>
+
 Vediamo un numero più alto e pensiamo di essere ricchi. Ma se nel frattempo il costo del pane, della benzina e delle bollette è raddoppiato...
-<br>
-<br>
+
 Dal 2010 al 2023 in Italia i prezzi delle abitazioni sono scesi dell’**8,3%** in euro correnti e del **28,7%** in termini reali. Questo dice quanto potere d’acquisto conserva il prezzo di vendita. Per capire se comprare è convenuto vanno messi in conto anche gli affitti incassati o risparmiati, gli interessi, le imposte e la manutenzione.
-<br>
-<br>
+
 ### "Eh, ma Milano..."
+
 <button onclick="setChartParams('Milano')" class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ml-2 transition-all">
     👉 Vedi grafico Milano
 </button>
-<br>
+
 A Milano, tra il 2010 e il 2023, i prezzi sono saliti del **23,6%**. Nello stesso periodo i prezzi al consumo in Italia sono saliti del **28,6%**. Risultato per chi guarda la linea rossa, con il 2010 a 100? Siamo a 96,1. In termini reali il totale ha perso il **3,9%**, il nuovo il **3,1%** e l’esistente il **4,1%**.
-<br>
-<br>
+
 Senza considerare che un investimento si vede almeno a vent'anni di distanza. Come si fa a prevedere il mercato immobiliare di un posto, anzi di un quartiere, a vent'anni di distanza?
-<br>
-<br>
+
 A Roma, nello stesso periodo, il calo reale è stato del **39,7%**. Nel Sud e nelle Isole del **25,4%**.
 <button onclick="setChartParams('Roma')" class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 ml-2 transition-all">
     📉 Vedi Roma
 </button>
-<br>
-<br>
+
 ---
 
 ### Conclusioni

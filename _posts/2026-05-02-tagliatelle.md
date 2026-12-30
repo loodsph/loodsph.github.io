@@ -594,9 +594,8 @@ Su 100 g di farina al 13% di umidità ho già 13 g d’acqua. Un uovo da 50 g al
         }
         chartInstance.data.datasets[0].data = dataG;
         chartInstance.data.datasets[1].data = dataSt;
-        const xIdx = state.H - 25;
-        chartInstance.data.datasets[2].data = [{ x: xIdx, y: state.G }];
-        chartInstance.data.datasets[3].data = [{ x: xIdx, y: state.St }];
+        chartInstance.data.datasets[2].data = [{ x: state.H, y: state.G }];
+        chartInstance.data.datasets[3].data = [{ x: state.H, y: state.St }];
         chartInstance.update('none');
     }
 

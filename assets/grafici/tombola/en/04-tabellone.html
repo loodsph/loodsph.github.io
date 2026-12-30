@@ -77,7 +77,7 @@ th { color: var(--text-1); font-weight: 600; }
   <p class="sub">The six board cards. Hover over a row: 10 of the 18 rows fit within a single column of the players’ cards; the other 8 extend one number into the next column.</p>
   <div class="legend" id="legend"></div>
   <div class="chart">
-    <div class="scroll"><svg id="svg" viewBox="0 0 760 330" style="max-width:760px;min-width:592px" role="img" aria-label="The six board cards with numbers from 1 to 90"></svg></div>
+    <div class="scroll"><svg id="svg" viewBox="0 0 760 334" style="max-width:760px;min-width:592px" role="img" aria-label="The six board cards with numbers from 1 to 90"></svg></div>
     <div id="tip" class="tip" hidden></div>
   </div>
   <figcaption>Layout of the tombola board</figcaption>
@@ -196,7 +196,7 @@ table(['card', 'row', 'numbers', 'player-card columns'], righeTab);
   const q = new URLSearchParams(location.search).get('tema');
   if (q === 'scuro' || q === 'dark') document.documentElement.dataset.theme = 'dark';
   if (q === 'chiaro' || q === 'light') document.documentElement.dataset.theme = 'light';
-  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: document.documentElement.scrollHeight }, '*');
+  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
   addEventListener('load', invia);
   new ResizeObserver(invia).observe(document.body);
   document.querySelector('details').addEventListener('toggle', invia);

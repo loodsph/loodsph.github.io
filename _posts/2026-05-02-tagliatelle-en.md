@@ -594,9 +594,8 @@ A 100 g portion of flour at 13% moisture already contains 13 g of water. A 50 g 
         }
         chartInstance.data.datasets[0].data = dataG;
         chartInstance.data.datasets[1].data = dataSt;
-        const xIdx = state.H - 25;
-        chartInstance.data.datasets[2].data = [{ x: xIdx, y: state.G }];
-        chartInstance.data.datasets[3].data = [{ x: xIdx, y: state.St }];
+        chartInstance.data.datasets[2].data = [{ x: state.H, y: state.G }];
+        chartInstance.data.datasets[3].data = [{ x: state.H, y: state.St }];
         chartInstance.update('none');
     }
 

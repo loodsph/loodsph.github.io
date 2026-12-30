@@ -114,6 +114,9 @@
     bsInput.addEventListener('input',e=>{batchSize=parseInt(e.target.value);bsValD.innerText=batchSize;batchTargets=[];batchLoss=Infinity;bestError=Infinity;});
     mToggle.addEventListener('change',e=>{useBP=e.target.checked;updateUI();resetSim();});
     bToggle.addEventListener('change',e=>{useBatch=e.target.checked;updateUI();resetSim();});
+    // Anche i nomi ai lati degli interruttori scelgono il metodo.
+    for (const [label,toggle,on] of [[lEvo,mToggle,false],[lBp,mToggle,true],[lSingle,bToggle,false],[lBatch,bToggle,true]])
+        label.addEventListener('click',()=>{if(toggle.checked!==on)toggle.click();});
     document.getElementById('nnResetBtn').addEventListener('click',()=>resetSim());
 
     function updateUI() {
@@ -208,12 +211,14 @@
 
     function drawNet(nn){
         netCtx.clearRect(0,0,WIDTH,HEIGHT);netCtx.font="bold 12px 'Segoe UI',sans-serif";netCtx.textAlign="center";netCtx.textBaseline="middle";
-        netCtx.fillStyle="#aaa";if(nn.layerSizes[0]>0)netCtx.fillText("X",80,25);if(nn.layerSizes[0]>1)netCtx.fillText("Y",320,25);netCtx.fillText("INPUT",200,25);
-        const lc=nn.layerSizes.length,gap=(HEIGHT-80)/(lc-1),nc=[];
-        for(let l=0;l<lc;l++){const ln=[],cnt=nn.layerSizes[l],xg=WIDTH/(cnt+1),y=50+l*gap;for(let n=0;n<cnt;n++)ln.push({x:xg*(n+1),y});nc.push(ln);}
+        netCtx.fillStyle="#aaa";netCtx.fillText("INPUT",200,25);
+        const lc=nn.layerSizes.length,gap=(HEIGHT-92)/(lc-1),nc=[];
+        for(let l=0;l<lc;l++){const ln=[],cnt=nn.layerSizes[l],xg=WIDTH/(cnt+1),y=62+l*gap;for(let n=0;n<cnt;n++)ln.push({x:xg*(n+1),y});nc.push(ln);}
+        // A destra del proprio neurone, sotto l'angolo occupato dal nome del metodo.
+        ["X","Y"].forEach((name,i)=>{if(nc[0][i])netCtx.fillText(name,nc[0][i].x+27,nc[0][i].y);});
         for(let l=0;l<lc-1;l++){const cu=nc[l],nx=nc[l+1],W=nn.weights[l];for(let i=0;i<cu.length;i++)for(let j=0;j<nx.length;j++){const w=W[i*nx.length+j],aw=Math.abs(w);if(aw<0.05)continue;netCtx.beginPath();netCtx.moveTo(cu[i].x,cu[i].y);netCtx.lineTo(nx[j].x,nx[j].y);netCtx.strokeStyle=w>0?`rgba(60,160,255,${Math.min(aw,0.85)})`:`rgba(255,100,100,${Math.min(aw,0.85)})`;netCtx.lineWidth=aw*2.5;netCtx.stroke();}}
         const cls=['#32CD32','#FFD700','#D3D3D3'];
-        for(let l=0;l<lc;l++){const co=(l===0)?cls[0]:(l===lc-1)?"#b0b0b0":cls[1],sc=(l===0)?"rgba(50,205,50,0.6)":(l===lc-1)?"rgba(255,255,255,0.2)":"rgba(255,215,0,0.6)";for(let n=0;n<nc[l].length;n++){const p=nc[l][n];let v=0;if(nn.nodeValues[l]&&nn.nodeValues[l][n]!==undefined)v=nn.nodeValues[l][n];netCtx.shadowBlur=Math.abs(v)*15;netCtx.shadowColor=sc;netCtx.beginPath();netCtx.arc(p.x,p.y,15,0,Math.PI*2);netCtx.fillStyle=co;netCtx.fill();netCtx.shadowBlur=0;netCtx.strokeStyle="#fff";netCtx.lineWidth=2;netCtx.stroke();netCtx.fillStyle="#111";netCtx.font="bold 10px monospace";netCtx.fillText(v.toFixed(1),p.x,p.y+1);}}
+        for(let l=0;l<lc;l++){const co=(l===0)?cls[0]:(l===lc-1)?"#b0b0b0":cls[1],sc=(l===0)?"rgba(50,205,50,0.6)":(l===lc-1)?"rgba(255,255,255,0.2)":"rgba(255,215,0,0.6)";for(let n=0;n<nc[l].length;n++){const p=nc[l][n];let v=0;if(nn.nodeValues[l]&&nn.nodeValues[l][n]!==undefined)v=nn.nodeValues[l][n];netCtx.shadowBlur=Math.abs(v)*15;netCtx.shadowColor=sc;netCtx.beginPath();netCtx.arc(p.x,p.y,15,0,Math.PI*2);netCtx.fillStyle=co;netCtx.fill();netCtx.shadowBlur=0;netCtx.strokeStyle="#fff";netCtx.lineWidth=2;netCtx.stroke();netCtx.fillStyle="#111";netCtx.font="bold 10px monospace";netCtx.fillText(v.toFixed(1).replace(/^-0\.0$/,'0.0'),p.x,p.y+1);}}
         netCtx.fillStyle="#aaa";netCtx.font="bold 12px 'Segoe UI',sans-serif";if(nn.layerSizes[lc-1]>0)netCtx.fillText("ANG",80,385);if(nn.layerSizes[lc-1]>1)netCtx.fillText(english?"FORCE":"FORZA",320,385);netCtx.fillText("OUTPUT",200,385);
     }
 

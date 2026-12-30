@@ -427,6 +427,7 @@ This is definitely easier to see than to explain.
     }
 
     state = 'starting';
+    document.dispatchEvent(new CustomEvent('ts-audio-start',{detail:root}));
     play.disabled = true;
     status.textContent = 'Starting audio…';
 
@@ -461,12 +462,12 @@ This is definitely easier to see than to explain.
     }
   }
 
-  function stop({announce=true}={}){
+  function stop({announce=true,reason='Audio stopped.'}={}){
     if(state === 'starting'){
       state = 'stopped';
       play.disabled = false;
       play.textContent = '▶ Listen';
-      status.textContent = announce ? 'Audio stopped.' : '';
+      status.textContent = announce ? reason : '';
       return;
     }
     if(state !== 'running' || !graph) return;
@@ -489,7 +490,7 @@ This is definitely easier to see than to explain.
       if(state === 'stopping') state = 'stopped';
       play.disabled = false;
       play.textContent = '▶ Listen';
-      status.textContent = announce ? 'Audio stopped.' : '';
+      status.textContent = announce ? reason : '';
     },80);
   }
 
@@ -510,6 +511,13 @@ This is definitely easier to see than to explain.
 
   play.addEventListener('click',() => state === 'running' ? stop() : start());
   window.addEventListener('resize',() => { fitCanvas(true); draw(); },{passive:true});
+  // One sound at a time: when one starts, the other stops.
+  document.addEventListener('ts-audio-start',event => {
+    if(event.detail !== root) stop({reason:'Audio stopped: another one started.'});
+  });
+  document.addEventListener('visibilitychange',() => {
+    if(document.hidden) stop({reason:'Audio stopped because the page moved to the background.'});
+  });
   window.addEventListener('pagehide',() => stop({announce:false}),{once:true});
 
   fitCanvas(true);
@@ -966,6 +974,7 @@ This is one of those things that becomes much more intuitive as soon as you can 
     }
 
     state = 'starting';
+    document.dispatchEvent(new CustomEvent('ts-audio-start',{detail:root}));
     play.disabled = true;
     status.textContent = 'Starting audio…';
 
@@ -1020,11 +1029,11 @@ This is one of those things that becomes much more intuitive as soon as you can 
     }
   }
 
-  function stop({announce=true}={}){
+  function stop({announce=true,reason='Audio stopped.'}={}){
     if(state === 'starting'){
       state = 'stopped';
       play.disabled = false;
-      status.textContent = announce ? 'Audio stopped.' : '';
+      status.textContent = announce ? reason : '';
       return;
     }
     if(state !== 'running' || !graph) return;
@@ -1054,7 +1063,7 @@ This is one of those things that becomes much more intuitive as soon as you can 
       if(state === 'stopping') state = 'stopped';
       play.disabled = false;
       play.textContent = '▶ Listen';
-      status.textContent = announce ? 'Audio stopped.' : '';
+      status.textContent = announce ? reason : '';
     },360);
     draw();
   }
@@ -1080,11 +1089,12 @@ This is one of those things that becomes much more intuitive as soon as you can 
   }else{
     window.addEventListener('resize',() => { fitCanvas(true); draw(); },{passive:true});
   }
+  // One sound at a time: when one starts, the other stops.
+  document.addEventListener('ts-audio-start',event => {
+    if(event.detail !== root) stop({reason:'Audio stopped: another one started.'});
+  });
   document.addEventListener('visibilitychange',() => {
-    if(document.hidden && (state === 'running' || state === 'starting')){
-      stop();
-      status.textContent = 'Audio stopped because the page moved to the background.';
-    }
+    if(document.hidden) stop({reason:'Audio stopped because the page moved to the background.'});
   });
   window.addEventListener('pagehide',() => stop({announce:false}),{once:true});
 

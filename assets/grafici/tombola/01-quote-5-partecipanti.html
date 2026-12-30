@@ -180,7 +180,7 @@ table([''].concat(D.premi), D.nomi.map((n, i) => [n].concat(D.quote[i].map(v => 
   const q = new URLSearchParams(location.search).get('tema');
   if (q === 'scuro' || q === 'dark') document.documentElement.dataset.theme = 'dark';
   if (q === 'chiaro' || q === 'light') document.documentElement.dataset.theme = 'light';
-  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: document.documentElement.scrollHeight }, '*');
+  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
   addEventListener('load', invia);
   new ResizeObserver(invia).observe(document.body);
   document.querySelector('details').addEventListener('toggle', invia);

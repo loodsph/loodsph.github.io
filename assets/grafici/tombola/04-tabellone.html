@@ -77,7 +77,7 @@ th { color: var(--text-1); font-weight: 600; }
   <p class="sub">Le sei cartelle del tabellone. Passa sopra una riga: 10 righe su 18 stanno in una sola colonna delle cartelle dei giocatori, le altre 8 sconfinano di un numero nella colonna dopo.</p>
   <div class="legend" id="legend"></div>
   <div class="chart">
-    <div class="scroll"><svg id="svg" viewBox="0 0 760 330" style="max-width:760px;min-width:592px" role="img" aria-label="Le sei cartelle del tabellone con i numeri da 1 a 90"></svg></div>
+    <div class="scroll"><svg id="svg" viewBox="0 0 760 334" style="max-width:760px;min-width:592px" role="img" aria-label="Le sei cartelle del tabellone con i numeri da 1 a 90"></svg></div>
     <div id="tip" class="tip" hidden></div>
   </div>
   <figcaption>struttura del tabellone della tombola</figcaption>
@@ -196,7 +196,7 @@ table(['cartella', 'riga', 'numeri', 'colonne delle cartelle dei giocatori'], ri
   const q = new URLSearchParams(location.search).get('tema');
   if (q === 'scuro' || q === 'dark') document.documentElement.dataset.theme = 'dark';
   if (q === 'chiaro' || q === 'light') document.documentElement.dataset.theme = 'light';
-  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: document.documentElement.scrollHeight }, '*');
+  const invia = () => parent.postMessage({ tipo: 'altezza-grafico', altezza: Math.ceil(document.body.getBoundingClientRect().height) }, '*');
   addEventListener('load', invia);
   new ResizeObserver(invia).observe(document.body);
   document.querySelector('details').addEventListener('toggle', invia);

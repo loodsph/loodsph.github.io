@@ -125,9 +125,20 @@ document.addEventListener('DOMContentLoaded', function() {
         var inflInLog=logScale&&ak.cpiCum;
         var showRight=ak.cpiCum&&!logScale;
 
+        // Anni tondi, gli stessi per le etichette e per la griglia: quanti ne entrano nella larghezza disponibile.
+        var _w=us(window.innerWidth),width=_w[0],setWidth=_w[1];
+        React.useEffect(function(){
+            var update=function(){setWidth(window.innerWidth);};
+            window.addEventListener("resize",update);
+            return function(){window.removeEventListener("resize",update);};
+        },[]);
+        var room=(Math.min(width,740)-(showRight?170:110))/44;
+        var step=[1,2,5,10].find(function(s){return (range[1]-range[0])/s<=room;})||20;
+        var yearTicks=filtered.map(function(d){return d.year;}).filter(function(y){return y%step===0;});
+
         var chartChildren = [];
         chartChildren.push(e(CG,{strokeDasharray:"3 3",stroke:"rgba(255,255,255,0.04)"}));
-        chartChildren.push(e(XA,{dataKey:"year",tick:{fill:"#aab3c0",fontSize:11},tickLine:false,axisLine:false}));
+        chartChildren.push(e(XA,{dataKey:"year",ticks:yearTicks,interval:0,tick:{fill:"#aab3c0",fontSize:11},tickLine:false,axisLine:false}));
         chartChildren.push(e(YA,{yAxisId:"left",scale:logScale?"log":"auto",domain:logScale?["auto","auto"]:[0,"auto"],tick:{fill:"#aab3c0",fontSize:10},tickLine:false,axisLine:false,allowDataOverflow:true,tickFormatter:function(v){return logScale?v.toLocaleString(locale):v;}}));
 
         if(showRight){

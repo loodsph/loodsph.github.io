@@ -57,6 +57,17 @@ $body-font: "IBM Plex Sans", system-ui, sans-serif;
   --grey-color: #999999;
   --grey-color-light: #2a2a2a;
   --grey-color-dark: #e8e8e8;
+
+  // Minima's syntax colors are meant for a light background.
+  .highlight {
+    .gp, .nn { color: #b0b0b0; }
+    .kt, .nc, .nt { color: #9db4f0; }
+    .ni, .ss { color: #eb9fe0; }
+    .gr, .gt, .ne, .nf { color: #ff9d8a; }
+    .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx { color: #ff8fa3; }
+    .na, .nb, .no, .nv, .vc, .vg, .vi { color: #5cc4d6; }
+    .sr { color: #5fd07f; }
+  }
 }
 
 // System dark preference (when no explicit user override)
@@ -373,7 +384,9 @@ pre {
 }
 
 // Syntax highlighting compatibility
-.highlight {
+// The second selector matches the one Minima uses for its own background.
+.highlight,
+.highlighter-rouge .highlight {
   background-color: var(--code-bg);
   border-radius: 8px;
 

@@ -38,7 +38,7 @@ Press play. Wait a few thousand iterations (it's quick).
         </div>
 
         <!-- Right: Controls -->
-        <div class="w-full lg:w-80 bg-gray-800 p-4 flex flex-col gap-4 h-auto lg:h-[600px] overflow-y-auto">
+        <div class="w-full lg:w-80 bg-gray-800 p-4 flex flex-col gap-4">
             
             <!-- Iteration -->
             <div class="bg-gray-700/50 p-3 rounded border border-gray-600">
@@ -77,11 +77,11 @@ Press play. Wait a few thousand iterations (it's quick).
 
             <!-- F and K Sliders -->
             <div class="bg-gray-700/50 p-3 rounded border border-gray-600">
-                <label class="block text-sm mb-1">f (feed): <span id="gs-val-f">0.055</span></label>
-                <input type="range" id="gs-slider-f" min="0.01" max="0.1" step="0.001" value="0.055" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer mb-3">
+                <label class="block text-sm mb-1">f (feed): <span id="gs-val-f">0.037</span></label>
+                <input type="range" id="gs-slider-f" min="0.01" max="0.1" step="0.001" value="0.037" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer mb-3">
                 
-                <label class="block text-sm mb-1">k (kill): <span id="gs-val-k">0.062</span></label>
-                <input type="range" id="gs-slider-k" min="0.03" max="0.07" step="0.001" value="0.062" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                <label class="block text-sm mb-1">k (kill): <span id="gs-val-k">0.065</span></label>
+                <input type="range" id="gs-slider-k" min="0.03" max="0.07" step="0.001" value="0.065" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
 
             <!-- Legend -->
@@ -109,8 +109,8 @@ Press play. Wait a few thousand iterations (it's quick).
         const scale = 3;
     
         let stepsPerFrame = 20;
-        let f = 0.055;
-        let k = 0.062;
+        let f = 0.037;
+        let k = 0.065;
         let Da = 1.0;
         let Db = 0.3;
         let dt = 0.2;
@@ -130,11 +130,11 @@ Press play. Wait a few thousand iterations (it's quick).
         ];
 
         const presets = {
-            mitosis: { f: 0.055, k: 0.062, name: 'Mitosis' },
+            mitosis: { f: 0.037, k: 0.065, name: 'Mitosis' },
             coral: { f: 0.062, k: 0.063, name: 'Coral' },
             fingerprint: { f: 0.037, k: 0.06, name: 'Fingerprints' },
             spots: { f: 0.03, k: 0.062, name: 'Spots' },
-            waves: { f: 0.014, k: 0.054, name: 'Waves' },
+            waves: { f: 0.014, k: 0.045, name: 'Waves' },
             maze: { f: 0.029, k: 0.057, name: 'Maze' },
         };
 
@@ -199,13 +199,17 @@ Press play. Wait a few thousand iterations (it's quick).
         }
 
         function step() {
-            for (let y = 1; y < height - 1; y++) {
-                for (let x = 1; x < width - 1; x++) {
-                    const idx = y * width + x;
-                    const idxUp = (y - 1) * width + x;
-                    const idxDown = (y + 1) * width + x;
-                    const idxLeft = y * width + (x - 1);
-                    const idxRight = y * width + (x + 1);
+            // Opposite sides touch: whatever leaves one edge comes back in from the other.
+            for (let y = 0; y < height; y++) {
+                const row = y * width;
+                const rowUp = (y === 0 ? height - 1 : y - 1) * width;
+                const rowDown = (y === height - 1 ? 0 : y + 1) * width;
+                for (let x = 0; x < width; x++) {
+                    const idx = row + x;
+                    const idxUp = rowUp + x;
+                    const idxDown = rowDown + x;
+                    const idxLeft = row + (x === 0 ? width - 1 : x - 1);
+                    const idxRight = row + (x === width - 1 ? 0 : x + 1);
 
                     const lapU = U[idxUp] + U[idxDown] + U[idxLeft] + U[idxRight] - 4 * U[idx];
                     const lapV = V[idxUp] + V[idxDown] + V[idxLeft] + V[idxRight] - 4 * V[idx];

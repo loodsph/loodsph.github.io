@@ -243,6 +243,7 @@ A neural network learning to shoot a projectile towards a target.
         #nn-sim .nn-panel { width: 100%; height: auto; aspect-ratio: 1; }
         #nn-sim .nn-panel-left { border-right: none; border-bottom: 1px solid #333; }
         #nn-sim canvas { width: 100%; height: 100%; }
+        #nn-sim .nn-method-badge { top: 8px; left: 8px; letter-spacing: 0.5px; }
         #nn-sim .nn-controls { width: 100%; }
     }
 </style>

@@ -162,7 +162,9 @@ Well, translated into pharmacology:
   @keyframes lr2ion-bounce-l { 0% { transform: translate(0,0); opacity: 0; } 20% { opacity: 1; } 50% { transform: translate(0, 75px); opacity: 1; } 100% { transform: translate(-35px, 30px); opacity: 0; } }
   @keyframes lr2ion-bounce-r { 0% { transform: translate(0,0); opacity: 0; } 20% { opacity: 1; } 50% { transform: translate(0, 75px); opacity: 1; } 100% { transform: translate(35px, 30px); opacity: 0; } }
   @keyframes lr2dopa-pulse { 0%, 100% { opacity: .65; } 50% { opacity: .95; } }
-  @media (prefers-reduced-motion:reduce) { #ligand-receptor-sim .lr2-dopa, #ligand-receptor-sim circle { animation:none!important; } }
+  /* With reduced motion the dots appear and fade in place. */
+  @keyframes lr2fade { 0%,100%{opacity:0} 50%{opacity:1} }
+  @media (prefers-reduced-motion:reduce) { #lr2-ion-pool circle, #lr2-dopa-pool circle { animation-name:lr2fade!important; } }
   
   #ligand-receptor-sim .lr2-label {
     fill: var(--blog-text);
@@ -174,16 +176,33 @@ Well, translated into pharmacology:
     stroke-linejoin: round;
   }
   #ligand-receptor-sim .lr2-label-bold { font-weight: 800; fill: var(--blog-text); }
+
+  /* On phones the view closes in on the receptors (viewBox in the script) and the enlarged labels sit above and below the membrane. */
+  #ligand-receptor-sim .lr2-phone { display: none; }
+  @media (max-width: 600px) {
+    #ligand-receptor-sim .lr2-phone { display: inline; }
+    #ligand-receptor-sim .lr2-wide { display: none; }
+    #ligand-receptor-sim .lr2-area { font-size: 17px !important; transform: translate(-17px, 6px); }
+    #ligand-receptor-sim #lr2-l-int { transform: translate(-17px, -98px); }
+    #ligand-receptor-sim .lr2-note { font-size: 19px !important; stroke-width: 3px; }
+    #ligand-receptor-sim #lr2-l-mem { transform: translate(152px, 76px); }
+    #ligand-receptor-sim #lr2-l-pocket1 { transform: translate(-168px, -72px); }
+    #ligand-receptor-sim #lr2-l-pocket2 { transform: translate(-168px, -65px); }
+    #ligand-receptor-sim #lr2-l-gate { text-anchor: end; transform: translate(-284px, 132px); }
+    #ligand-receptor-sim #lr2-gate-label { transform: translate(-274px, 118px); }
+    #ligand-receptor-sim #lr2-legend { transform: translate(72px, 402px) scale(1.72); }
+    #ligand-receptor-sim #lr2-legend-2 { transform: translate(108px, -62px); }
+  }
 </style>
 
-<div class="lr2-buttons" role="group" aria-label="Seleziona il ligando da simulare">
+<div class="lr2-buttons" role="group" aria-label="Select the ligand to simulate">
   <button class="lr2-btn sel-no" onclick="lr2Set('none')" id="lr2b-none" aria-controls="lr2-desc">No ligand</button>
   <button class="lr2-btn" onclick="lr2Set('agonist')" id="lr2b-agonist" aria-controls="lr2-desc">Agonist (Nicotine)</button>
   <button class="lr2-btn" onclick="lr2Set('antagonist')" id="lr2b-antagonist" aria-controls="lr2-desc">Antagonist</button>
   <button class="lr2-btn" onclick="lr2Set('partial')" id="lr2b-partial" aria-controls="lr2-desc">Partial agonist (Cytisine)</button>
 </div>
 
-<svg id="lr2svg" width="100%" viewBox="0 0 680 440" role="img" aria-label="Simulazione visiva interattiva dei recettori nicotinici sulla membrana cellulare. Mostra i canali recettoriali che si aprono o rimangono chiusi a seconda del ligando.">
+<svg id="lr2svg" width="100%" viewBox="0 0 680 440" role="img" aria-label="Interactive visual simulation of nicotinic receptors on the cell membrane. It shows the receptor channels opening or staying closed depending on the ligand.">
   <g aria-hidden="true">
     <defs>
       <filter id="lr2-shadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -214,14 +233,14 @@ Well, translated into pharmacology:
       </g>
     </defs>
 
-    <text x="340" y="20" text-anchor="middle" class="lr2-label" style="font-size:10px;letter-spacing:1px;font-weight:600;">EXTRACELLULAR SPACE</text>
+    <text x="340" y="20" text-anchor="middle" class="lr2-label lr2-area" style="font-size:10px;letter-spacing:1px;font-weight:600;">EXTRACELLULAR SPACE</text>
     <rect x="0" y="180" width="680" height="80" fill="url(#lr2mem-bg)"/>
     <rect x="0" y="180" width="680" height="80" fill="url(#lipid)"/>
     <line x1="0" y1="180" x2="680" y2="180" style="stroke:var(--c-membrana); stroke-opacity:0.4; stroke-width:1"/>
     <line x1="0" y1="260" x2="680" y2="260" style="stroke:var(--c-membrana); stroke-opacity:0.4; stroke-width:1"/>
     
-    <text x="35" y="224" text-anchor="middle" class="lr2-label" style="font-size:11px;">Membrane</text>
-    <text x="340" y="426" text-anchor="middle" class="lr2-label" style="font-size:10px;letter-spacing:1px;font-weight:600;">INTRACELLULAR SPACE</text>
+    <text id="lr2-l-mem" x="35" y="224" text-anchor="middle" class="lr2-label lr2-note" style="font-size:11px;">Membrane</text>
+    <text id="lr2-l-int" x="340" y="426" text-anchor="middle" class="lr2-label lr2-area" style="font-size:10px;letter-spacing:1px;font-weight:600;">INTRACELLULAR SPACE</text>
 
     <g id="lr2-ion-pool"></g> 
 
@@ -255,17 +274,19 @@ Well, translated into pharmacology:
     <g id="lr2-nic-pool"></g>
     <g id="lr2-dopa-pool"></g>
 
-    <text x="600" y="178" class="lr2-label" style="font-size:11px;">Binding</text>
-    <text x="600" y="192" class="lr2-label" style="font-size:11px;">pocket</text>
-    <line x1="550" y1="175" x2="595" y2="175" style="stroke:var(--blog-border)" stroke-width=".5" stroke-dasharray="3 3"/>
-    <circle cx="550" cy="175" r="1.5" style="fill:var(--blog-text-muted)"/>
+    <text id="lr2-l-pocket1" x="588" y="178" class="lr2-label lr2-note" style="font-size:11px;">Binding</text>
+    <text id="lr2-l-pocket2" x="588" y="192" class="lr2-label lr2-note" style="font-size:11px;">pocket</text>
+    <line class="lr2-wide" x1="550" y1="175" x2="583" y2="175" style="stroke:var(--blog-border)" stroke-width=".5" stroke-dasharray="3 3"/>
+    <circle class="lr2-wide" cx="550" cy="175" r="1.5" style="fill:var(--blog-text-muted)"/>
+    <path class="lr2-phone" d="M472,134 L508,172" style="stroke:var(--blog-text-muted)" stroke-dasharray="3 3"/>
+    <circle class="lr2-phone" cx="508" cy="172" r="2.5" style="fill:var(--blog-text-muted)"/>
 
-    <text x="600" y="230" class="lr2-label" style="font-size:11px;">Channel state</text>
-    <text id="lr2-gate-label" x="600" y="244" class="lr2-label lr2-label-bold" style="font-size:11px;">Closed</text>
-    <line x1="535" y1="227" x2="595" y2="227" style="stroke:var(--blog-border)" stroke-width=".5" stroke-dasharray="3 3"/>
-    <circle cx="535" cy="227" r="1.5" style="fill:var(--blog-text-muted)"/>
+    <text id="lr2-l-gate" x="588" y="230" class="lr2-label lr2-note" style="font-size:11px;">Channel state</text>
+    <text id="lr2-gate-label" x="588" y="244" class="lr2-label lr2-label-bold lr2-note" style="font-size:11px;">All closed</text>
+    <line class="lr2-wide" x1="535" y1="227" x2="583" y2="227" style="stroke:var(--blog-border)" stroke-width=".5" stroke-dasharray="3 3"/>
+    <circle class="lr2-wide" cx="535" cy="227" r="1.5" style="fill:var(--blog-text-muted)"/>
 
-    <g transform="translate(15,300)">
+    <g id="lr2-legend" transform="translate(15,300)">
       <rect x="-8" y="-15" width="185" height="135" rx="6" fill="var(--blog-card-bg)" opacity="0.85" />
       <text x="0" y="0" class="lr2-label" style="font-size:11px;">Molecular forms legend:</text>
       <path d="M10,18 L22,12 L30,18 L26,26 L14,26 Z" style="fill:var(--c-nicotina); stroke:var(--blog-border)" opacity=".7" stroke-width=".5"/>
@@ -274,10 +295,12 @@ Well, translated into pharmacology:
       <text x="38" y="47" class="lr2-label" style="font-size:11px;">Antagonist</text>
       <path d="M10,58 C10,54 14,52 20,52 C26,52 30,54 30,58 L28,66 C28,68 26,70 20,70 C14,70 12,68 12,66 Z" style="fill:var(--c-citisina); stroke:var(--blog-border)" opacity=".7" stroke-width=".5"/>
       <text x="38" y="67" class="lr2-label" style="font-size:11px;">Cytisine</text>
-      <circle cx="20" cy="85" r="3.5" style="fill:var(--c-ion)"/>
-      <text x="38" y="88" class="lr2-label" style="font-size:11px;">Ions / Charges (Na+ / Ca2+)</text>
-      <circle cx="20" cy="105" r="3.5" style="fill:var(--c-dopamina)"/>
-      <text x="38" y="108" class="lr2-label" style="font-size:11px;">Released dopamine</text>
+      <g id="lr2-legend-2">
+        <circle cx="20" cy="85" r="3.5" style="fill:var(--c-ion)"/>
+        <text x="38" y="88" class="lr2-label" style="font-size:11px;">Ions / Charges (Na+ / Ca2+)</text>
+        <circle cx="20" cy="105" r="3.5" style="fill:var(--c-dopamina)"/>
+        <text x="38" y="108" class="lr2-label" style="font-size:11px;">Released dopamine</text>
+      </g>
     </g>
   </g>
 </svg>
@@ -296,6 +319,14 @@ Well, translated into pharmacology:
   
   var centers = [120, 255, 390, 525];
   var recStates = [0, 0, 0, 0];
+  var run = 0; // changes with every choice and stops the movements started by the previous one
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Phones show the four receptors only: larger, without the labels at the sides.
+  var phone = window.matchMedia('(max-width: 600px)');
+  function frame() { document.getElementById('lr2svg').setAttribute('viewBox', phone.matches ? '56 0 534 530' : '0 0 680 440'); }
+  window.addEventListener('resize', frame);
+  frame();
 
   var DESC = {
     none: 'Receptors are at rest. No ligand bound, channels are <strong>closed</strong> (no ions pass), no dopamine released.',
@@ -351,14 +382,15 @@ Well, translated into pharmacology:
 
   function updateGateLabel() {
     var lbl = document.getElementById('lr2-gate-label');
-    if (S === 'agonist') lbl.textContent = 'All open';
-    else if (S === 'partial') lbl.textContent = '3 open, 1 closed';
+    if (S === 'agonist') lbl.textContent = 'Open on and off';
+    else if (recStates.some(Boolean)) lbl.textContent = '3 open, 1 closed';
     else lbl.textContent = 'All closed';
   }
 
   function animMove(el, startX, startY, endX, endY, dur, cb){
-    var start=null;
+    var start=null, mine=run;
     function step(ts){
+      if(mine!==run)return;
       if(!start)start=ts;
       var p=Math.min((ts-start)/dur,1);
       var ease=1-Math.pow(1-p,2);
@@ -369,6 +401,9 @@ Well, translated into pharmacology:
     }
     requestAnimationFrame(step);
   }
+
+  // Inside a loop a `var` would only point to the last dot created.
+  function removeDot() { this.remove(); }
 
   function startIonDopaLoop() {
     lastTick = 0;
@@ -383,12 +418,12 @@ Well, translated into pharmacology:
           if (Math.random() > ionThreshold) {
              var ion = document.createElementNS(NS, 'circle');
              ion.setAttribute('cx', centers[i] + (Math.random()*6-3));
-             ion.setAttribute('cy', 80 + Math.random()*30);
+             ion.setAttribute('cy', (still.matches ? 190 : 80) + Math.random()*30);
              ion.setAttribute('r', 2);
              ion.style.fill = 'var(--c-ion)';
              ion.style.animation = 'lr2ion 1.1s linear forwards';
              document.getElementById('lr2-ion-pool').appendChild(ion);
-             ion.addEventListener('animationend', function() { if(ion.parentNode) ion.parentNode.removeChild(ion); });
+             ion.addEventListener('animationend', removeDot);
           }
           var dopaThreshold = recStates[i] === 1 ? 0.6 : 0.94;
           if (Math.random() > dopaThreshold) {
@@ -406,7 +441,7 @@ Well, translated into pharmacology:
                dopa.style.animation = 'lr2float ' + dur + 's ease-out forwards';
              }
              document.getElementById('lr2-dopa-pool').appendChild(dopa);
-             dopa.addEventListener('animationend', function(e) { if(e.animationName === 'lr2float' && dopa.parentNode) dopa.parentNode.removeChild(dopa); });
+             dopa.addEventListener('animationend', removeDot);
           }
         } else if (S === 'antagonist' || S === 'partial') {
           if (Math.random() > 0.85) {
@@ -418,7 +453,7 @@ Well, translated into pharmacology:
              var anim = Math.random() > 0.5 ? 'lr2ion-bounce-l' : 'lr2ion-bounce-r';
              ion2.style.animation = anim + ' 0.8s ease-out forwards';
              document.getElementById('lr2-ion-pool').appendChild(ion2);
-             ion2.addEventListener('animationend', function() { if(ion2.parentNode) ion2.parentNode.removeChild(ion2); });
+             ion2.addEventListener('animationend', removeDot);
           }
         }
       }
@@ -431,6 +466,8 @@ Well, translated into pharmacology:
     var pool=document.getElementById('lr2-nic-pool');
     function go(){
       if(S!=='antagonist'&&S!=='partial')return;
+      // In a hidden tab the molecules would pile up and all move at once.
+      if(document.hidden){timers.push(setTimeout(go,500));return;}
       var count = 1 + Math.floor(Math.random()*3);
       for(var j=0; j<count; j++) {
         (function(){
@@ -460,6 +497,7 @@ Well, translated into pharmacology:
   function spawnAmbient(allowedStates) {
      function go() {
          if(!allowedStates.includes(S)) return;
+         if(document.hidden){timers.push(setTimeout(go,500));return;}
          var x=50+Math.random()*580, y=20+Math.random()*80;
          var amb=document.createElementNS(NS,'g');
          amb.appendChild(makeMol('agonist', x, y, 0.9));
@@ -580,6 +618,7 @@ Well, translated into pharmacology:
 
   window.lr2Set=function(type){
     S=type;
+    run++;
     clearAll();
     document.querySelectorAll('#ligand-receptor-sim .lr2-btn').forEach(function(b){b.className='lr2-btn';});
     var cls={none:'sel-no',agonist:'sel-ag',antagonist:'sel-an',partial:'sel-pa'};

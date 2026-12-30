@@ -30,12 +30,14 @@
   const quantities = [];
   const fields = [];
 
-  function input(type, value, label) {
+  function input(type, value, label, max) {
     const element = document.createElement('input');
     element.type = type;
-    element.value = value;
     element.setAttribute('aria-label', label);
     element.min = 0;
+    // The limit goes first: a slider clamps its value to 100 until max is set.
+    if (max) element.max = max;
+    element.value = value;
     return element;
   }
 
@@ -46,13 +48,11 @@
     const label = document.createElement('label');
     label.textContent = names[i];
     label.htmlFor = 'pc-slider-' + i;
-    const slider = input('range', row[0], names[i] + (english ? ' grams' : ' grammi'));
+    const slider = input('range', row[0], names[i] + (english ? ' grams' : ' grammi'), row[1]);
     slider.id = label.htmlFor;
-    slider.max = row[1];
     slider.step = 1;
-    const number = input('number', row[0], names[i] + (english ? ' grams' : ' grammi'));
+    const number = input('number', row[0], names[i] + (english ? ' grams' : ' grammi'), row[1]);
     number.step = 1;
-    number.max = row[1];
     control.append(label, slider);
     container.append(control, number);
     get('ingredients').append(container);

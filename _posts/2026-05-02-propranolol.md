@@ -171,12 +171,12 @@ Un ricordo appena formato si stabilizza nel tempo. È il **consolidamento**. In 
   const widget = document.getElementById('propranololoWidget');
   if (!widget) return;
   const scenari = {
-    'subito-on': {"outcome": "Prevenzione", "desc": "Gli studi sulla somministrazione precoce non hanno dimostrato un beneficio clinico affidabile nella prevenzione del PTSD."},
-    'subito-off': {"outcome": "Decorso variabile", "desc": "Una forte reazione iniziale non implica che si svilupperà un PTSD. I gruppi di controllo permettono di valutare il decorso senza il farmaco."},
-    'breve-on': {"outcome": "Risultati discordanti", "desc": "Brunet ha osservato un vantaggio sui sintomi. Nello studio di Roullet il miglioramento complessivo era simile con il placebo."},
-    'breve-off': {"outcome": "Il gruppo di controllo", "desc": "Nello studio di Roullet anche chi ha ricevuto il placebo prima del richiamo ha riportato un miglioramento."},
-    'lunga-on': {"outcome": "Questione aperta", "desc": "Gli studi sul richiamo non dimostrano che aggiungere propranololo all’esposizione renda la terapia più o meno efficace."},
-    'lunga-off': {"outcome": "Apprendimento", "desc": "Durante l’esposizione la persona può imparare che un segnale prima associato al pericolo è ora sicuro."},
+    'subito-on': {"dotClass": "neutral", "outcome": "Prevenzione", "desc": "Gli studi sulla somministrazione precoce non hanno dimostrato un beneficio clinico affidabile nella prevenzione del PTSD."},
+    'subito-off': {"dotClass": "neutral", "outcome": "Decorso variabile", "desc": "Una forte reazione iniziale non implica che si svilupperà un PTSD. I gruppi di controllo permettono di valutare il decorso senza il farmaco."},
+    'breve-on': {"dotClass": "warn", "outcome": "Risultati discordanti", "desc": "Brunet ha osservato un vantaggio sui sintomi. Nello studio di Roullet il miglioramento complessivo era simile con il placebo."},
+    'breve-off': {"dotClass": "neutral", "outcome": "Il gruppo di controllo", "desc": "Nello studio di Roullet anche chi ha ricevuto il placebo prima del richiamo ha riportato un miglioramento."},
+    'lunga-on': {"dotClass": "warn", "outcome": "Questione aperta", "desc": "Gli studi sul richiamo non dimostrano che aggiungere propranololo all’esposizione renda la terapia più o meno efficace."},
+    'lunga-off': {"dotClass": "vmpfc", "outcome": "Apprendimento", "desc": "Durante l’esposizione la persona può imparare che un segnale prima associato al pericolo è ora sicuro."},
   };
   let state = { time: 'subito', drug: true };
   const buttons = widget.querySelectorAll('.pw-btn');
@@ -190,6 +190,7 @@ Un ricordo appena formato si stabilizza nel tempo. È il **consolidamento**. In 
     const s = scenari[key];
     outcome.textContent = s.outcome;
     description.textContent = s.desc;
+    dot.className = 'pw-dot ' + s.dotClass;
     buttons.forEach(b => { b.classList.toggle('active', b.dataset.time === state.time); b.setAttribute('aria-pressed', b.dataset.time === state.time); });
     toggle.classList.toggle('on', state.drug);
     toggle.setAttribute('aria-checked', state.drug);

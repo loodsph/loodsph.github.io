@@ -94,31 +94,26 @@ The chart shows the brutal difference between **Nominal Value** (what you read o
 
 1.  **The Blue Line (Nominal Value):** It's the "sticker price." It's the figure you write on the cheque. If you bought a house in 2010 for €200,000 and today it's worth €210,000, the blue line tells you that you've made a profit. Hooray!
 2.  **The Red Line (Real Value):** This is the line that really matters. It's the value of the house stripped of inflation.
-<br>
-<br>
+
 We see a higher number and think we're rich. But if in the meantime the cost of bread, petrol, and utility bills has doubled...
-<br>
-<br>
+
 From 2010 to 2023, Italian house prices fell **8.3%** in nominal terms and **28.7%** in real terms. That tells us how much purchasing power the sale price retained. To assess the return on ownership we also need rent earned or saved, interest, taxes and maintenance.
-<br>
-<br>
+
 ### "Yeah, but Milan..."
+
 <button onclick="setChartParams('Milano')" class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 ml-2 transition-all">
     👉 See Milan chart
 </button>
-<br>
+
 Milan house prices rose **23.6%** from 2010 to 2023. Italian consumer prices rose **28.6%** over the same period. Where does that leave the red line? At 96.1 if we start at 100 in 2010. In real terms that’s a **3.9%** decline overall, **3.1%** for new homes and **4.1%** for existing ones.
-<br>
-<br>
+
 Without even considering that an investment plays out over at least twenty years. How do you predict the property market of a place — indeed, of a neighbourhood — twenty years ahead?
-<br>
-<br>
+
 Over the same period, the real decline was **39.7%** in Rome and **25.4%** in the South and Islands.
 <button onclick="setChartParams('Roma')" class="inline-flex items-center px-2 py-1 border border-transparent text-xs font-medium rounded shadow-sm text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 ml-2 transition-all">
     📉 See Rome
 </button>
-<br>
-<br>
+
 ---
 
 ### Conclusions
