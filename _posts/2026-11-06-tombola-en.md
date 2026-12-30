@@ -359,9 +359,9 @@ Tombola doesn't depend on rows: you need all fifteen numbers on a card. To under
 
 | Advantage in percentage points, 5 participants | Ambo | Terno | Tombola | Shared pairs | Shared pairs within cards |
 | --- | --- | --- | --- | --- | --- |
-| Board | +1.01 | +0.63 | +0.23 | 1.3 | 89 |
+| Board | +1.01 | +0.63 | +0.23 | 1.2 | 89 |
 | Reshuffled rows | +0.37 | +0.21 | +0.22 | 6.6 | 90 |
-| Regrouped cards | +1.02 | +0.63 | +0.21 | 1.3 | 90 |
+| Regrouped cards | +1.02 | +0.63 | +0.21 | 1.2 | 90 |
 | Fully shuffled | +0.13 | +0.07 | +0.01 | 8.1 | 99 |
 | *Two players compared* |  |  |  | *9.2* | *101* |
 
@@ -439,7 +439,7 @@ If the complete set's advantage comes from having no numbers in common, a smalle
 | 2 | 0.976 | 0.958 | +1.9 | 27.5 | 26% | 25% |
 | 3 | 0.991 | 0.960 | +3.1 | 37.9 | 43% | 47% |
 | 4 | 1.007 | 0.959 | +4.9 | 46.6 | 67% | 67% |
-| 5 | 1.021 | 0.959 | +6.2 | 53.8 | 85% | 85% |
+| 5 | 1.021 | 0.959 | +6.2 | 53.8 | 85% | 84% |
 | 6 (complete set) | 1.032 | 0.959 | +7.3 | 59.9 | 100% | 100% |
 
 *Return: euros returned on average per euro spent (1 = fair game). Difference: in percentage points of return, with a standard error between 0.04 and 0.09. Vectorized engine with my generator, 5,000,000 games per row, paired comparison. With no numbers in common, k cards cover 15k numbers. Distinct numbers for random cards: expected value, 90 × (1 − (5/6)^k).*
@@ -489,7 +489,7 @@ Some experiments exist only in the second engine, because my code doesn't suppor
 
 My generator follows the four card rules, but doesn't sample every valid set with equal probability: the first row of each card is slightly biased. To measure the impact, I compared it with an exact sampler that draws every valid set with equal probability.
 
-The exact sampler is based on counting. Each card has 15 numbers in 9 columns, so exactly 6 columns contain two numbers and 3 contain one. A valid set can therefore be built in three steps: choose which columns on which cards contain two numbers (51,672,600 possibilities); choose how each card's numbers are arranged into rows (10,260 valid arrangements, always the same up to a permutation of the columns); distribute each column's numbers among the cards. The number of ways to perform the last step is the same regardless of the earlier choices, so sampling each step uniformly produces a uniformly sampled valid set, without approximations.
+The exact sampler is based on counting. Each card has 15 numbers in 9 columns, so exactly 6 columns contain two numbers and 3 contain one. A valid set can therefore be built in three steps: choose which columns on which cards contain two numbers (51,672,600 possibilities); choose how each card's numbers are arranged into rows (1,710 valid arrangements, always the same up to a permutation of the columns; the code counts 10,260 because it keeps the six possible row orders separate); distribute each column's numbers among the cards. The number of ways to perform the last step is the same regardless of the earlier choices, so sampling each step uniformly produces a uniformly sampled valid set, without approximations.
 
 Previously, I had used a swap-based generator, a Markov chain that samples uniformly only among the sets it can reach. The exact sampler lets us check it: across seven structural measurements, no differences emerge in the means (maximum discrepancy 1.9 standard errors) or in the distributions at the precision achieved. This check doesn't prove that the chain can reach every set; the comparisons below use the exact sampler directly.
 

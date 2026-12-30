@@ -27,7 +27,7 @@ The reality is much more fascinating: memory is **reconstructive**. Every time w
 
 In [Braun, Ellis and Loftus’s second experiment (2002)](https://faculty.washington.edu/eloftus/Articles/BraunPsychMarket02.pdf#page=17), some participants saw a fake Disneyland ad featuring Bugs Bunny.
 
-Remember shaking hands with him at the park as a child? **16%** of those who saw the Bugs ad said they did, compared with **7%** in each of the other two groups. That figure counts answers to a specific question. It doesn’t tell us how many people could describe the encounter in detail.
+Remember shaking hands with him at the park as a child? **16%** of those who saw the Bugs ad said they did, compared with **7%** in each of the other two groups. That figure counts answers to a specific question. It doesn’t tell us how many people could describe the encounter in detail. With 131 participants, the difference is also borderline: the authors report p = 0.05, which becomes about 0.1 with a two-tailed test.
 
 There is only one small detail: **Bugs Bunny is not a Disney character**.
 

@@ -774,7 +774,7 @@ Le mani stirano e ripiegano la maglia glutinica allineando i legami proteici. Qu
 
 L'impasto sembrerà molto duro, non importa. L'importante è che non si sfaldi (nel caso aggiungere un cucchiaino d'acqua) e non sia colloso.
 
-Ora, ottenuto il nostro impasto, va fatto riposare per 30 min a temperatura ambiente avvolto bene con la pellicola. Lo scopo è che l'impasto si idrati uniformemente per diffusione: senza pellicola l'acqua evaporerà formando una crosta. Per lo stesso motivo accennato sopra, niente sale: introdurrebbe un gradiente osmotico che competerebbe con la diffusione e renderebbe il riposo meno efficace.
+Ora, ottenuto il nostro impasto, va fatto riposare per 30 min a temperatura ambiente avvolto bene con la pellicola. Lo scopo è che l'impasto si idrati uniformemente per diffusione: senza pellicola l'acqua evaporerà formando una crosta. Per lo stesso motivo accennato sopra, niente sale: può modificare l'idratazione delle proteine e [rallentare la formazione della maglia glutinica](https://doi.org/10.1016/j.jcs.2013.01.011).
 
 Ora andiamo a tirare la pasta. Io uso un macchinario per tirare la pasta. Garantisce uno spessore omogeneo, evitando punti crudi e punti stracotti. Si parte dalla misura più spessa. Si tira la pasta, si piega e si gira di 90 gradi 2 o 3 volte. Questo permette un corretto allineamento della rete glutinica. Poi si passa via via alla misura dei cilindri più sottili. La gradualità è importante per non spezzare la rete glutinica. Un po' di semola sparsa qua e là non farà male. Lasciare asciugare un po' la sfoglia prima di fare le tagliatelle diminuisce la probabilità che si attacchino alla macchina.
 

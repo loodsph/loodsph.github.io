@@ -28,7 +28,7 @@ Yet free will is a very strong perception and a fundamental pillar of our entire
 
 So let's play this game. I don't know if it exists, but having the perception of it, I behave as if it did, as if I truly had power over my actions.
 
-Let's take an interesting case. [Here](https://www.niskanencenter.org/research-roundup-lead-exposure-causes-crime/) the effects of lead poisoning on people are analyzed. It increases aggression and decreases IQ. Crimes literally increase in a contaminated area. Can we say that the behaviors of people exposed to this metal are their "fault"?
+Let's take an interesting case. [This research roundup](https://www.niskanencenter.org/research-roundup-lead-exposure-causes-crime/) analyzes the effects of lead poisoning on people. It increases aggression and decreases IQ. Crimes literally increase in a contaminated area. Can we say that the behaviors of people exposed to this metal are their "fault"?
 
 This is a very clear example, *imho*, of how external chemistry impacts our behaviors. In the previous case, negatively. **What if it could be used positively?**
 

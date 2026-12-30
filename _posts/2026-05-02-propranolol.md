@@ -5,7 +5,7 @@ seo_title: "Propranololo e memoria: i farmaci per il cuore contro i traumi e il 
 date: 2026-05-02
 categories: [farmacologia, filosofia]
 tags: [propranololo, neuroscienze, ptsd, memoria, libero arbitrio]
-description: "Quando i farmaci per il cuore interferiscono direttamente sul nostro cervello"
+description: "Quando i farmaci per il cuore agiscono direttamente sul nostro cervello"
 pixel_icon: "free_will.png"
 smooth_image: true
 lang: it
@@ -28,7 +28,7 @@ Eppure il libero arbitrio è una percezione fortissima e pilastro fondamentale d
 
 Quindi giochiamo a questo gioco. Non so se esista, ma avendone percezione mi comporto come se esistesse, come se io avessi realmente potere sul mio agire.
 
-Prendiamo un caso interessante. [Qui](https://www.niskanencenter.org/research-roundup-lead-exposure-causes-crime/) si analizzano gli effetti dell'avvelenamento da Piombo sulle persone. Aumenta l'aggressività e diminuisce il QI. Aumentano letteralmente i reati in una zona contaminata. Si può dire che i comportamenti di persone esposte a questo metallo siano "colpa" loro?
+Prendiamo un caso interessante. [Questa rassegna di studi](https://www.niskanencenter.org/research-roundup-lead-exposure-causes-crime/) analizza gli effetti dell'avvelenamento da piombo sulle persone. Aumenta l'aggressività e diminuisce il QI. Aumentano letteralmente i reati in una zona contaminata. Si può dire che i comportamenti di persone esposte a questo metallo siano "colpa" loro?
 
 Questo è un esempio chiarissimo, *imho*, di quanto la chimica dall'esterno impatti sui nostri comportamenti. Nel caso precedente in negativo. **E se si potesse usare in positivo?**
 

@@ -78,7 +78,7 @@ Putting them in a bowl or container is a mistake for two reasons:
 When the microwave stops at 12 minutes, the cooking does not.
 Exactly like a steak taken off the grill, the potato has accumulated heat. The center continues to cook via **carryover cooking** (*inerzia termica*). If you open or mash the potato immediately, the steam will violently escape, dropping the temperature suddenly. Let them rest for a few minutes outside the oven: the residual moisture will redistribute uniformly and the gelatinized cellular structure will stabilize.
 
-After mashing the potatoes, it is a good idea to spread them out for a few minutes on the work surface before incorporating the flour. They will lose a little more water through evaporation. Additionally, keeping the potatoes below 70 °C prevents the starch in the flour from immediately gelling when it comes into contact with the puree.
+After mashing the potatoes, it is a good idea to spread them out for a few minutes on the work surface before incorporating the flour. They will lose a little more water through evaporation. Additionally, keeping the potatoes below 55 °C prevents the starch in the flour from immediately gelatinizing when it comes into contact with the puree.
 
 <details markdown="1">
   <summary>Some chemistry nerdiness</summary>
@@ -96,9 +96,8 @@ If the potato lingers in this temperature range, the enzyme activates and starts
 
 And here the microwave proves once again to be the ultimate weapon. By heating the internal water rapidly and violently, the microwave "punches through" the 70°C danger zone in a very short time, reaching temperatures where **the enzyme is denatured** (destroyed by heat) before it has time to do structural damage.
 
-If external water is the enemy, dry heat is the solution. Many traditional cooks use a static oven or cook under the ashes. Better than boiling? Absolutely yes. Ideal? No.
+If external water is the enemy, dry heat is the solution. Many traditional cooks use a static oven or cook under the ashes (which I love). Better than boiling? Absolutely yes. Ideal? No.
 
-This is also why the traditional oven (or cooking under the ashes, which I love) are fine, but not the best.
 The traditional oven cooks by convection (from the outside in) and takes almost an hour. This thermodynamic slowness causes two problems: it dehydrates the outer layers creating a thick, unusable crust, and makes the core of the potato linger for a long time in the enzymatic "danger zone."
 
 Traditional recipes often include egg. In engineering terms, the egg is not an ingredient, it is a way to fix a structural bug.

@@ -27,7 +27,7 @@ La realtà è molto più affascinante: la memoria è **ricostruttiva**. Ogni vol
 
 Nel [secondo esperimento di Braun, Ellis e Loftus (2002)](https://faculty.washington.edu/eloftus/Articles/BraunPsychMarket02.pdf#page=17) alcuni partecipanti videro una finta pubblicità di Disneyland con Bugs Bunny.
 
-Avete presente una stretta di mano? Il **16%** di chi aveva visto la pubblicità con Bugs disse di ricordare di avergli stretto la mano da bambino al parco. Negli altri due gruppi lo disse il **7%**. Sono le risposte a una domanda precisa. Il dato non ci dice quante persone sapessero raccontare l’incontro nei dettagli.
+Avete presente una stretta di mano? Il **16%** di chi aveva visto la pubblicità con Bugs disse di ricordare di avergli stretto la mano da bambino al parco. Negli altri due gruppi lo disse il **7%**. Sono le risposte a una domanda precisa. Il dato non ci dice quante persone sapessero raccontare l’incontro nei dettagli. Con 131 partecipanti, poi, la differenza è al limite: gli autori riportano p = 0,05, che con un test a due code diventa circa 0,1.
 
 C'è solo un piccolo dettaglio: **Bugs Bunny non è un personaggio Disney**.
 

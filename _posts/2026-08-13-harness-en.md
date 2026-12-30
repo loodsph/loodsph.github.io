@@ -545,7 +545,7 @@ I decide to do very little to the sub, anyway. I do not need to turn it into a s
 
 This, on the other hand, interests me a great deal. I place a compressor on the sub and tell it to react not to the bass itself, but to the **kick**. Every time the kick hits, the sub level is lowered for a brief moment.
 
-The most immediate explanation would simply be “the kick arrives → the bass goes down,” but the interesting part is something else: I am not merely lowering the bass volume, I am creating **space in time** in the low frequencies. For a few milliseconds the kick can occupy that area without having to fight the sub, which returns immediately afterward.
+The most immediate explanation would simply be “the kick arrives → the bass goes down,” but the interesting part is something else: I am not merely lowering the bass volume, I am creating **space in time** in the low frequencies. For a fraction of a second the kick can occupy that area without having to fight the sub, which returns immediately afterward.
 
 Without sidechain I get a feeling of confinement, almost of being *overwhelmed*. When the sub pulls back for an instant, instead, there is a kind of relief: the acoustic equivalent of carving out a moment of silence amid the noise of life.
 

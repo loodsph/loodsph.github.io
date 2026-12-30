@@ -26,7 +26,7 @@ Smoking is often thought of as just a "bad habit," but from a medical and psychi
 But what exactly happens in our brain when we light a cigarette?
 
 ### Speed
-Nicotine takes less than 10 seconds to travel from the lungs directly to the brain. It's an insanely fast delivery speed, even faster than many drugs injected intravenously.
+Nicotine takes only a few seconds to travel from the lungs directly to the brain. It's an insanely fast delivery speed: after a puff, it [rises in the brain faster than when it is injected intravenously](https://doi.org/10.1007/s00213-010-1809-8).
 
 Once it arrives in the brain, nicotine binds to specific receptors called nicotinic acetylcholine receptors. And here is where the real neurobiological trap is sprung.
 
@@ -46,9 +46,9 @@ How much I hate this Americanized rhetoric of "if you want it, you can do it", d
 
 From a neurobiological point of view, what we call "willpower" (inhibitory control and the ability to delay gratification) resides mainly in our prefrontal cortex. It's the most evolved part of our brain, responsible for reasoning, long-term planning, and impulse control.
 
-The problem is that this cognitive function consumes a ton of metabolic energy. You can think of it as your smartphone's battery: in the morning, after a good night's sleep, it's 100% charged. But throughout the day, every time we make a decision, suppress a negative emotion at work, or resist a temptation, we consume "bars" of battery.
+The problem is that we can't always count on this function in the same way. People often picture it as a smartphone battery: in the morning, after a good night's sleep, it's 100% charged. But throughout the day, every time we make a decision, suppress a negative emotion at work, or resist a temptation, we consume "bars" of battery.
 
-Although Baumeister's ego depletion model has been downsized by the replication crisis in psychology, the clinical observation that relapses occur mostly at the end of the day or under stress remains solid and well-documented, regardless of the theoretical framework used to explain it. By evening, the battery is dead. Our prefrontal cortex "shuts down" and the older areas of the brain (like the limbic system) inevitably take over, guided by habit, emotion, and the immediate search for pleasure or relief. This is why food binges or "slips" into addictions almost always happen at the end of the day or during periods of high stress.
+This is Baumeister's ego depletion model, which has been downsized by the replication crisis in psychology: when [23 laboratories](https://doi.org/10.1177/1745691616652873) repeated one of those experiments, the effect was close to zero. The observation that relapses cluster in the second half of the day is still documented, regardless of the theoretical framework used to explain it. In [a study of people using nicotine patches](https://doi.org/10.1002/hup.493), out of 70 first lapses, 5 happened in the morning, 30 in the afternoon and 35 in the evening. Stress matters too: it [weakens the control of the prefrontal cortex](https://doi.org/10.1038/nrn2648) and leaves more room for the older areas of the brain (like the limbic system), guided by habit, emotion, and the immediate search for pleasure or relief. This is why food binges or "slips" into addictions happen more easily during periods of high stress.
 
 At a certain point in a smoker's life, you no longer smoke to experience pleasure, but to turn off the withdrawal. You simply smoke to feel "normal" again, the way a non-smoker feels all day long.
 
@@ -705,6 +705,8 @@ In [West et al. (2011)](https://pubmed.ncbi.nlm.nih.gov/21991893/), sustained ab
 
 Here I’m asking a different question. The [2023 Cochrane review](https://pubmed.ncbi.nlm.nih.gov/37696529/) combines studies measuring abstinence at six months or longer. Each estimate is an odds ratio (OR) versus control with a 95% credible interval. An OR of 1 means equal odds. An OR of 2 doubles the odds of quitting, which is different from doubling the quit rate.
 
+The comparison below only covers medicines. In the same review, nicotine e-cigarettes are effective too: OR 2.37, against 2.33 for varenicline and 2.21 for cytisine, with overlapping intervals.
+
 <div id="cmp-widget" style="max-width: 750px; margin: 1.5rem auto; padding: 1.5rem; background: var(--card-bg, #ffffff); border: 1px solid var(--border-color, #e5e5e5); border-radius: 8px; box-shadow: var(--card-shadow, 0 2px 8px rgba(0,0,0,0.04)); color: var(--text-color, #222222);">
   <div style="display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
     <select id="drug1" aria-label="Select the first drug to compare" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color, #e5e5e5); border-radius: 6px; background: var(--bg-color, #fafafa); color: var(--text-color, #222222); font-family: inherit;">
@@ -745,7 +747,7 @@ Some of the [UK National Health Service’s suggestions](https://www.nhs.uk/bett
 
 In Italy, Recigar is prescription-only. Some [nicotine replacement products](https://www.epicentro.iss.it/fumo/pdf/lavoro_fumo.pdf#page=33), including patches and gum, are available over the counter. A doctor or pharmacist can help you choose an appropriate approach.
 
-Addiction, whatever it may be, whether to Nicotine, Cannabis, Cocaine, Heroin or even emotional addiction, is a nasty beast. Seeking all the help possible is not a sign of weakness but, imho, a great demonstration of strength and intelligence.
+Addiction is a nasty beast. Seeking all the help possible is not a sign of weakness but, imho, a great demonstration of strength and intelligence.
 
 *I have been preparing cytisine in my compounding lab for years — it's one of those things you talk about with the patient and realize they've never heard of it. Now maybe something changes.*
 

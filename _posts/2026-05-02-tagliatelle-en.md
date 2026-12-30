@@ -774,7 +774,7 @@ Hands stretch and fold the gluten network, aligning the protein bonds. This will
 
 The dough will seem very hard, it doesn't matter. The important thing is that it doesn't fall apart (if so, add a teaspoon of water) and isn't sticky.
 
-Now, having obtained our dough, it must be rested for 30 min at room temperature tightly wrapped in cling film. The goal is for the dough to hydrate uniformly by diffusion: without cling film the water will evaporate forming a crust. For the same reason mentioned above, no salt: it would introduce an osmotic gradient that would compete with diffusion and make resting less effective.
+Now, having obtained our dough, it must be rested for 30 min at room temperature tightly wrapped in cling film. The goal is for the dough to hydrate uniformly by diffusion: without cling film the water will evaporate forming a crust. For the same reason mentioned above, no salt: it can change how the proteins hydrate and [slow down the formation of the gluten network](https://doi.org/10.1016/j.jcs.2013.01.011).
 
 Now let's roll out the pasta. I use a pasta machine. It guarantees an even thickness, avoiding raw and overcooked spots. Start from the thickest setting. Roll out the pasta, fold it and turn it 90 degrees 2 or 3 times. This allows a correct alignment of the gluten network. Then gradually move on to thinner cylinder sizes. Gradualness is important so as not to break the gluten network. A little semolina scattered here and there won't hurt. Letting the pasta sheet dry a little before making the tagliatelle decreases the probability that they will stick to the machine.
 
