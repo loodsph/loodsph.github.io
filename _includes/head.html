@@ -19,7 +19,13 @@
       root.setAttribute('data-lang', lang);
     })();
   </script>
+  {%- comment -%}`seo_title:` è il titolo per i motori di ricerca; l’anteprima social usa `title:`.{%- endcomment -%}
+  {%- if page.seo_title %}
+  <title>{{ page.seo_title | escape }}</title>
+  {% seo title=false -%}
+  {%- else -%}
   {%- seo -%}
+  {%- endif -%}
 
   {%- if page.layout == 'archive' -%}
     {%- assign archives = site.pages | where: 'layout', 'archive' -%}
