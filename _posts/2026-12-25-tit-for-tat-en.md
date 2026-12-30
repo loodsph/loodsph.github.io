@@ -5,7 +5,7 @@ seo_title: "Prisoner's dilemma: is Tit for Tat really the best strategy?"
 date: 2026-12-25
 categories: [scienza, filosofia]
 tags: [game theory, prisoner's dilemma, cooperation, evolution, simulations]
-description: "Game theory in the real world."
+description: "How I implemented game theory"
 pixel_icon: "dilemma.png"
 smooth_image: true
 lang: en

@@ -5,7 +5,7 @@ seo_title: "Dilemma del prigioniero: il Tit for Tat è davvero il migliore?"
 date: 2026-12-25
 categories: [scienza, filosofia]
 tags: [teoria dei giochi, dilemma del prigioniero, cooperazione, evoluzione, simulazioni]
-description: "Game theory in the real world."
+description: "Come ho implementato la Game Theory"
 pixel_icon: "dilemma.png"
 smooth_image: true
 lang: it
