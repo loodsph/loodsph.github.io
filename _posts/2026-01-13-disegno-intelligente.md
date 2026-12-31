@@ -6,6 +6,7 @@ date: 2026-01-13 10:00:00 +0100
 categories: [scienza, filosofia]
 tags: [gray-scott, turing, emergenza, chaos-theory]
 description: "Tutto è troppo perfetto, o forse no"
+seo_description: "Due sostanze virtuali, due regole semplici: con i parametri adatti emergono macchie e labirinti che nessuno ha disegnato. Il modello Gray-Scott da provare."
 pixel_icon: "disegno_intelligente.png"
 smooth_image: true
 lang: it

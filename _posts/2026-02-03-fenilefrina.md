@@ -6,6 +6,7 @@ date: 2026-02-03 10:00:00 +0100
 categories: [farmacologia]
 tags: [chemistry, medicine, phenylephrine, pseudoephedrine]
 description: "Cosa funziona e cosa no."
+seo_description: "Per un comitato della FDA i dati non dimostrano che la fenilefrina per bocca liberi il naso. La pseudoefedrina può aiutare, ma non va bene per tutti."
 pixel_icon: "raffreddore.png"
 smooth_image: true
 lang: it

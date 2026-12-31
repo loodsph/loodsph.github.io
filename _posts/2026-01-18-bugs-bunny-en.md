@@ -6,6 +6,7 @@ date: 2026-01-13 10:00:00 +0100
 categories: [psicologia, filosofia]
 tags: [neuroscience, cognitive-bias, false-memories, elizabeth-loftus]
 description: "Remember?"
+seo_description: "After seeing a fake ad, some people said they had shaken hands with Bugs Bunny at Disneyland as children. But Bugs Bunny is not a Disney character."
 pixel_icon: "bugs_bunny.png"
 smooth_image: true
 lang: en

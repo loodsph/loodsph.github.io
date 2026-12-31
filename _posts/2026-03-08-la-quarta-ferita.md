@@ -6,6 +6,7 @@ date: 2026-03-08
 categories: [filosofia, tecnologia]
 tags: [AI, reti neurali, filosofia, complessità]
 description: "Da Copernico all'AI"
+seo_description: "Che cosa fa una rete neurale quando impara? Moltiplicazioni, somme e una regola per aggiustarsi. Nella simulazione impara a colpire un bersaglio."
 pixel_icon: "neural_network.png"
 smooth_image: true
 lang: it

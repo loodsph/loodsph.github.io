@@ -6,6 +6,7 @@ date: 2026-01-13 10:00:00 +0100
 categories: [psicologia, filosofia]
 tags: [neuroscience, cognitive-bias, false-memories, elizabeth-loftus]
 description: "Ricordi?"
+seo_description: "Dopo una finta pubblicità, alcuni dicevano di aver stretto la mano a Bugs Bunny a Disneyland da bambini. Ma Bugs Bunny non è un personaggio Disney."
 pixel_icon: "bugs_bunny.png"
 smooth_image: true
 lang: it

@@ -6,6 +6,7 @@ date: 2026-01-11 22:00:00 +0100
 categories: [finanza]
 tags: [immobiliare, inflazione, dataviz, javascript]
 description: "Rompo il mattone."
+seo_description: "Dal 2010 al 2023 in Italia i prezzi delle case sono scesi dell'8,3%, e del 28,7% tolta l'inflazione. Il grafico con i dati ISTAT, Milano e Roma comprese."
 pixel_icon: "mario.png"
 smooth_image: true
 lang: it

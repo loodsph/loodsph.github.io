@@ -6,6 +6,7 @@ date: 2026-05-02
 categories: [farmacologia, filosofia]
 tags: [propranololo, neuroscienze, ptsd, memoria, libero arbitrio]
 description: "Quando i farmaci per il cuore agiscono direttamente sul nostro cervello"
+seo_description: "Il propranololo può rallentare il cuore e arriva anche al cervello. Gli studi sui ricordi traumatici e sul PTSD hanno dato risultati discordanti."
 pixel_icon: "free_will.png"
 smooth_image: true
 lang: it

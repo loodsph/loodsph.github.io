@@ -6,6 +6,7 @@ date: 2026-05-02
 categories: [farmacologia, filosofia]
 tags: [propranolol, neuroscience, ptsd, memory, free will]
 description: "When heart medications directly interfere with our brain"
+seo_description: "Propranolol can slow the heart, and it also reaches the brain. Studies on traumatic memories and PTSD have given mixed results."
 pixel_icon: "free_will.png"
 smooth_image: true
 lang: en

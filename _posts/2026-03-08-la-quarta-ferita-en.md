@@ -6,6 +6,7 @@ date: 2026-03-08
 categories: [filosofia, tecnologia]
 tags: [AI, reti neurali, filosofia, complessità]
 description: "From Copernicus to AI"
+seo_description: "What does a neural network do when it learns? Multiplications, additions and a rule to adjust itself. In the simulation it learns to hit a target."
 pixel_icon: "neural_network.png"
 smooth_image: true
 lang: en

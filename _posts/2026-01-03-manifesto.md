@@ -6,6 +6,7 @@ date: 2026-01-03 10:00:00 +0100
 categories: [blog]
 tags: [ai, manifesto, writing]
 description: "Ha senso un blog oggi? No. “And yet, here we are.”"
+seo_description: "Perché tengo un blog: pensare in pubblico, lentamente, su cose che mi interessano. Zero cookie, zero tracciamento, nessun algoritmo."
 pixel_icon: "brain.png"
 smooth_image: true
 lang: it

@@ -6,6 +6,7 @@ date: 2026-03-16 15:00:00 +0100
 categories: [cucina, scienza]
 tags: [chemistry, thermodynamics, food-science, gnocchi]
 description: "A practical analysis of tradition to get the best out of it"
+seo_description: "Why I cook potatoes for gnocchi in the microwave instead of boiling them: starch, pectin, temperatures and the method for one kilo of potatoes."
 pixel_icon: "gnocchi.png"
 smooth_image: true
 lang: en

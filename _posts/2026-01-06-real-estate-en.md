@@ -6,6 +6,7 @@ date: 2026-01-11 22:00:00 +0100
 categories: [finanza]
 tags: [immobiliare, inflazione, dataviz, javascript]
 description: "I'm demolishing the property myth."
+seo_description: "From 2010 to 2023, Italian house prices fell 8.3%, or 28.7% after inflation. An interactive chart of ISTAT data, including Milan and Rome."
 pixel_icon: "mario.png"
 smooth_image: true
 lang: en

@@ -6,6 +6,7 @@ date: 2026-04-08
 categories: [finanza]
 tags: [behavioral finance, investing, s&p500, panic selling, market timing]
 description: "What to do when things go wrong"
+seo_description: "What it would have cost to miss the S&P 500's best days from 1995 to 2025, or to sell at the year's low and buy back about a month later."
 pixel_icon: "panic.png"
 smooth_image: true
 lang: en

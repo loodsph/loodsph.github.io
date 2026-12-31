@@ -6,6 +6,7 @@ date: 2026-02-03 10:00:00 +0100
 categories: [farmacologia]
 tags: [chemistry, medicine, phenylephrine, pseudoephedrine]
 description: "What works and what doesn't."
+seo_description: "An FDA committee found that the evidence doesn't support oral phenylephrine for a stuffy nose. Pseudoephedrine can help, but it isn't for everyone."
 pixel_icon: "raffreddore.png"
 smooth_image: true
 lang: en

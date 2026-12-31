@@ -19,13 +19,25 @@
       root.setAttribute('data-lang', lang);
     })();
   </script>
-  {%- comment -%}`seo_title:` è il titolo per i motori di ricerca; l’anteprima social usa `title:`.{%- endcomment -%}
+  {%- comment -%}
+    `seo_title:` e `seo_description:` sono titolo e descrizione per i motori di ricerca;
+    l’anteprima social usa `title:` e `description:`.
+  {%- endcomment -%}
   {%- if page.seo_title %}
   <title>{{ page.seo_title | escape }}</title>
-  {% seo title=false -%}
+  {% capture seo_tags %}{% seo title=false %}{% endcapture -%}
   {%- else -%}
-  {%- seo -%}
+  {%- capture seo_tags %}{% seo %}{% endcapture -%}
   {%- endif -%}
+  {%- if page.seo_description -%}
+    {%- assign meta_start = '<meta name="description" content="' -%}
+    {%- assign short_description = seo_tags | split: meta_start | last | split: '"' | first -%}
+    {%- assign old_meta = meta_start | append: short_description | append: '"' -%}
+    {%- assign search_description = page.seo_description | escape -%}
+    {%- assign new_meta = meta_start | append: search_description | append: '"' -%}
+    {%- assign seo_tags = seo_tags | replace_first: old_meta, new_meta -%}
+  {%- endif -%}
+  {{- seo_tags -}}
 
   {%- if page.layout == 'archive' -%}
     {%- assign archives = site.pages | where: 'layout', 'archive' -%}

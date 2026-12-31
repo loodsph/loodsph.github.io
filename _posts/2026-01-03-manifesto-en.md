@@ -6,6 +6,7 @@ date: 2026-01-03 10:00:00 +0100
 categories: [blog]
 tags: [ai, manifesto, writing]
 description: "Does a blog make sense today? No. “And yet, here we are.”"
+seo_description: "Why I keep a blog: to think in public, slowly, about things that interest me. Zero cookies, zero tracking, no algorithms."
 pixel_icon: "brain.png"
 smooth_image: true
 lang: en

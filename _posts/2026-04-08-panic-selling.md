@@ -6,6 +6,7 @@ date: 2026-04-08
 categories: [finanza]
 tags: [finanza comportamentale, investimenti, s&p500, panic selling, market timing]
 description: "Cosa fare quando le cose vanno male"
+seo_description: "Quanto sarebbe costato perdersi le sedute migliori dell'S&P 500 dal 1995 al 2025, o vendere al minimo dell'anno e rientrare circa un mese dopo."
 pixel_icon: "panic.png"
 smooth_image: true
 lang: it
