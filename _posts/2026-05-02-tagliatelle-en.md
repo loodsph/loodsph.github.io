@@ -22,7 +22,7 @@ As you might have guessed: I like to cook. Why? I could make a whole speech abou
 
 ---
 <br>
-<img src="/assets/tagliatelle.jpeg" alt="Tagliatelle" style="border-radius: 16px; width: 100%;" />
+<img src="/assets/tagliatelle.webp" alt="Tagliatelle" width="960" height="1280" style="border-radius: 16px; width: 100%; height: auto;" />
 
 ---
 
@@ -390,20 +390,20 @@ A 100 g portion of flour at 13% moisture already contains 13 g of water. A 50 g 
                 <div class="ts-panel-title">Physical Parameters</div>
 
                 <div class="ts-field">
-                    <label>Water in dough · <span class="ts-val" id="tw-hydration-val">33</span><span class="ts-unit">%</span></label>
+                    <label for="tw-hydration">Water in dough · <span class="ts-val" id="tw-hydration-val">33</span><span class="ts-unit">%</span></label>
                     <input type="range" id="tw-hydration" min="25" max="55" value="33" step="1">
                     <div class="ts-range-labels"><span>25% Dry</span><span>55% Liquid</span></div>
                 </div>
 
                 <div class="ts-field">
-                    <label>Flour Mix (% Semolina) · <span class="ts-val" id="tw-semola-val">30</span><span class="ts-unit">%</span></label>
+                    <label for="tw-semola">Flour Mix (% Semolina) · <span class="ts-val" id="tw-semola-val">30</span><span class="ts-unit">%</span></label>
                     <div class="ts-sweet-spot" style="margin-left: 30%;"></div>
                     <input type="range" id="tw-semola" min="0" max="100" value="30" step="5">
                     <div class="ts-range-labels"><span>0% only 00</span><span>100% semolina</span></div>
                 </div>
 
                 <div class="ts-field">
-                    <label>Temperature · <span class="ts-val" id="tw-temperature-val">22</span><span class="ts-unit">°C</span></label>
+                    <label for="tw-temperature">Temperature · <span class="ts-val" id="tw-temperature-val">22</span><span class="ts-unit">°C</span></label>
                     <input type="range" id="tw-temperature" min="4" max="40" value="22" step="1">
                     <div class="ts-range-labels"><span>4°C Fridge</span><span>40°C Hot</span></div>
                 </div>

@@ -20,7 +20,7 @@ $body-font: "IBM Plex Sans", system-ui, sans-serif;
   --text-muted: #6b6b6b;
   --reading-accent: #aa4326;
   --brand-color: #E07A5F;           // Terracotta
-  --brand-color-hover: #C96A52;
+  --brand-color-hover: #8a3419;
 
   --border-color: #e5e5e5;
   --card-bg: #ffffff;
@@ -152,9 +152,9 @@ h3 {
 // =============================================================================
 
 a {
-  color: var(--brand-color);
+  color: var(--reading-accent);
   text-decoration: none;
-  background-image: linear-gradient(var(--brand-color), var(--brand-color));
+  background-image: linear-gradient(var(--reading-accent), var(--reading-accent));
   background-size: 0% 2px;
   background-repeat: no-repeat;
   background-position: left bottom;
@@ -167,12 +167,12 @@ a {
 }
 
 a:visited {
-  color: var(--brand-color);
+  color: var(--reading-accent);
 }
 
 // Post content links - underline sempre visibile, si ispessisce on hover
 .post-content a {
-  color: var(--brand-color);
+  color: var(--reading-accent);
   background-size: 100% 1px;
 
   &:hover {

@@ -265,7 +265,7 @@ A neural network learning to shoot a projectile towards a target.
             <div class="nn-toggle-group">
                 <span id="nnLabelEvo" class="nn-toggle-label inactive">Evolution</span>
                 <label class="nn-toggle-switch">
-                    <input type="checkbox" id="nnMethodToggle" checked>
+                    <input type="checkbox" id="nnMethodToggle" aria-labelledby="nnLabelBp" checked>
                     <div class="nn-toggle-track"></div>
                     <div class="nn-toggle-thumb"></div>
                 </label>
@@ -275,7 +275,7 @@ A neural network learning to shoot a projectile towards a target.
             <div class="nn-toggle-group">
                 <span id="nnLabelSingle" class="nn-toggle-label inactive">Single</span>
                 <label class="nn-toggle-switch batch-toggle">
-                    <input type="checkbox" id="nnBatchToggle">
+                    <input type="checkbox" id="nnBatchToggle" aria-labelledby="nnLabelBatch">
                     <div class="nn-toggle-track"></div>
                     <div class="nn-toggle-thumb"></div>
                 </label>
@@ -284,15 +284,15 @@ A neural network learning to shoot a projectile towards a target.
         </div>
         <div class="nn-sliders-row">
             <div class="nn-speed-control">
-                <span class="nn-speed-label">Speed: <span id="nnSpeedVal" style="color:#4fc3f7">5</span>x</span>
+                <label class="nn-speed-label" for="nnSpeedRange">Speed: <span id="nnSpeedVal" style="color:#4fc3f7">5</span>x</label>
                 <input type="range" id="nnSpeedRange" min="0.25" max="200" step="0.25" value="5">
             </div>
             <div class="nn-speed-control nn-hideable" id="nnLrControlBox">
-                <span class="nn-speed-label">Learning Rate: <span id="nnLrVal" style="color:#4fc3f7">0.005</span></span>
+                <label class="nn-speed-label" for="nnLrRange">Learning Rate: <span id="nnLrVal" style="color:#4fc3f7">0.005</span></label>
                 <input type="range" id="nnLrRange" min="-4" max="-0.5" step="0.1" value="-2.3">
             </div>
             <div class="nn-speed-control nn-hideable hidden" id="nnBatchSizeBox">
-                <span class="nn-speed-label">Batch Size: <span id="nnBatchVal" style="color:#ce93d8">16</span></span>
+                <label class="nn-speed-label" for="nnBatchRange">Batch Size: <span id="nnBatchVal" style="color:#ce93d8">16</span></label>
                 <input type="range" id="nnBatchRange" min="4" max="64" step="4" value="16">
             </div>
         </div>

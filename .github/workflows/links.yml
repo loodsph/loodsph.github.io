@@ -26,6 +26,7 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # 403, 412 e 429: molti editori bloccano i bot o limitano le richieste, non sono link rotti.
+          # 503: sito momentaneamente non disponibile, è già successo con Nature e Springer.
           # --insecure: alcuni siti universitari hanno certificati incompleti ma funzionano nel browser.
           # Esclusi: il blog stesso (lo controlla ci.yml) e i siti che rispondono ai bot con
           # errori finti (FDA dà 404, World Bank 500) o che bloccano le richieste dagli Stati Uniti.
@@ -36,7 +37,7 @@ jobs:
             --timeout 30
             --insecure
             --root-dir "${{ github.workspace }}/_site"
-            --accept "200..=299,403,412,429"
+            --accept "200..=299,403,412,429,503"
             --exclude "^https?://loodsph\.github\.io"
             --exclude "^file://"
             --exclude "^https?://(www\.)?(linkedin|twitter|x)\.com"

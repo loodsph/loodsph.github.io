@@ -134,15 +134,15 @@
             col.className=`nn-layer-column ${isIn?'input-layer':isHid?'hidden-layer':'output-layer'}`;
             const t=document.createElement('div');t.className='nn-layer-title';
             t.innerText=isIn?'Input':isOut?'Output':'Hidden '+idx; col.appendChild(t);
-            const bp=document.createElement('button');bp.className='nn-btn-circle';bp.innerText='+';
+            const bp=document.createElement('button');bp.className='nn-btn-circle';bp.innerText='+';bp.setAttribute('aria-label',(english?'Add a neuron: ':'Aggiungi un neurone: ')+t.innerText);
             bp.onclick=()=>updTopo('inc',idx); col.appendChild(bp);
             const cd=document.createElement('div');cd.className='nn-neuron-count';cd.innerText=cnt; col.appendChild(cd);
-            const bm=document.createElement('button');bm.className='nn-btn-circle';bm.innerText='-';
+            const bm=document.createElement('button');bm.className='nn-btn-circle';bm.innerText='-';bm.setAttribute('aria-label',(english?'Remove a neuron: ':'Togli un neurone: ')+t.innerText);
             bm.onclick=()=>updTopo('dec',idx); if(cnt<=1)bm.disabled=true; col.appendChild(bm);
-            if(isHid){const bd=document.createElement('button');bd.className='nn-btn-remove-layer';bd.innerHTML='&times;';bd.onclick=()=>updTopo('del',idx);col.appendChild(bd);}
+            if(isHid){const bd=document.createElement('button');bd.className='nn-btn-remove-layer';bd.innerHTML='&times;';bd.setAttribute('aria-label',(english?'Remove the layer ':'Togli lo strato ')+t.innerText);bd.onclick=()=>updTopo('del',idx);col.appendChild(bd);}
             sEditor.appendChild(col);
         });
-        const ba=document.createElement('button');ba.className='nn-btn-add-layer';ba.innerText='+';
+        const ba=document.createElement('button');ba.className='nn-btn-add-layer';ba.innerText='+';ba.setAttribute('aria-label',english?'Add a hidden layer':'Aggiungi uno strato nascosto');
         ba.onclick=()=>updTopo('add'); sEditor.insertBefore(ba,sEditor.lastChild);
     }
 

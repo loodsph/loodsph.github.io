@@ -22,7 +22,7 @@ Come credo si sia capito: mi piace cucinare. Perché? Potrei fare tutto un disco
 
 ---
 <br>
-<img src="/assets/tagliatelle.jpeg" alt="Tagliatelle" style="border-radius: 16px; width: 100%;" />
+<img src="/assets/tagliatelle.webp" alt="Tagliatelle" width="960" height="1280" style="border-radius: 16px; width: 100%; height: auto;" />
 
 ---
 
@@ -390,20 +390,20 @@ Su 100 g di farina al 13% di umidità ho già 13 g d’acqua. Un uovo da 50 g al
                 <div class="ts-panel-title">Parametri Fisici</div>
 
                 <div class="ts-field">
-                    <label>Acqua nell’impasto · <span class="ts-val" id="tw-hydration-val">33</span><span class="ts-unit">%</span></label>
+                    <label for="tw-hydration">Acqua nell’impasto · <span class="ts-val" id="tw-hydration-val">33</span><span class="ts-unit">%</span></label>
                     <input type="range" id="tw-hydration" min="25" max="55" value="33" step="1">
                     <div class="ts-range-labels"><span>25% Secco</span><span>55% Liquido</span></div>
                 </div>
 
                 <div class="ts-field">
-                    <label>Mix Farine (% Semola) · <span class="ts-val" id="tw-semola-val">30</span><span class="ts-unit">%</span></label>
+                    <label for="tw-semola">Mix Farine (% Semola) · <span class="ts-val" id="tw-semola-val">30</span><span class="ts-unit">%</span></label>
                     <div class="ts-sweet-spot" style="margin-left: 30%;"></div>
                     <input type="range" id="tw-semola" min="0" max="100" value="30" step="5">
                     <div class="ts-range-labels"><span>0% solo 00</span><span>100% semola</span></div>
                 </div>
 
                 <div class="ts-field">
-                    <label>Temperatura · <span class="ts-val" id="tw-temperature-val">22</span><span class="ts-unit">°C</span></label>
+                    <label for="tw-temperature">Temperatura · <span class="ts-val" id="tw-temperature-val">22</span><span class="ts-unit">°C</span></label>
                     <input type="range" id="tw-temperature" min="4" max="40" value="22" step="1">
                     <div class="ts-range-labels"><span>4°C Frigo</span><span>40°C Caldo</span></div>
                 </div>

@@ -30,7 +30,7 @@ And when I want to do something, I do the only thing I know how to do: I break i
 <br>
 > I've screwed up enough to know how to cook my own peace of mind.
 
-<img src="/assets/gnocchi2.jpg" alt="Gnocchi" width="960" height="1280" style="border-radius: 16px; width: 100%; height: auto;" />
+<img src="/assets/gnocchi2.webp" alt="Gnocchi" width="960" height="1280" style="border-radius: 16px; width: 100%; height: auto;" />
 
 Let's start:
 
@@ -427,7 +427,7 @@ The percentage of ingredients refers to the weight of the **cooked** potatoes. M
     <div class="gs-body">
         <div class="gs-controls">
             <div class="gs-field">
-                <label>Raw material</label>
+                <label for="sim-patata">Raw material</label>
                 <select id="sim-patata">
                     <option value="1">Old white potato — ideal</option>
                     <option value="2">Yellow potato — average</option>
@@ -436,7 +436,7 @@ The percentage of ingredients refers to the weight of the **cooked** potatoes. M
             </div>
 
             <div class="gs-field">
-                <label>Cooking method</label>
+                <label for="sim-cottura">Cooking method</label>
                 <select id="sim-cottura">
                     <option value="0.5">Microwave — dehydration</option>
                     <option value="1.5">Oven / Steam — neutral</option>
@@ -445,13 +445,13 @@ The percentage of ingredients refers to the weight of the **cooked** potatoes. M
             </div>
 
             <div class="gs-field">
-                <label>Added flour · <span class="gs-val" id="val-farina">20</span><span class="gs-unit">% weight</span></label>
+                <label for="sim-farina">Added flour · <span class="gs-val" id="val-farina">20</span><span class="gs-unit">% weight</span></label>
                 <input type="range" id="sim-farina" min="10" max="60" value="20">
                 <div class="gs-hint" id="farina-hint">min. required: ~15%</div>
             </div>
 
             <div class="gs-field">
-                <label>Kneading time · <span class="gs-val" id="val-tempo">2</span><span class="gs-unit"> min</span></label>
+                <label for="sim-tempo">Kneading time · <span class="gs-val" id="val-tempo">2</span><span class="gs-unit"> min</span></label>
                 <input type="range" id="sim-tempo" min="1" max="15" value="2">
                 <div class="gs-hint">gluten + starch damage ∝ 1 − e<sup style="font-size:9px">−t/τ</sup></div>
             </div>

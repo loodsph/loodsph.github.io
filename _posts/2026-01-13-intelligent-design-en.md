@@ -63,7 +63,7 @@ Press play. Wait a few thousand iterations (it's quick).
 
             <!-- Steps Slider -->
             <div class="bg-gray-700/50 p-3 rounded border border-gray-600">
-                <label class="block text-sm mb-2">Steps per frame: <span id="gs-val-steps">20</span></label>
+                <label for="gs-slider-steps" class="block text-sm mb-2">Steps per frame: <span id="gs-val-steps">20</span></label>
                 <input type="range" id="gs-slider-steps" min="1" max="100" value="20" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
 
@@ -77,10 +77,10 @@ Press play. Wait a few thousand iterations (it's quick).
 
             <!-- F and K Sliders -->
             <div class="bg-gray-700/50 p-3 rounded border border-gray-600">
-                <label class="block text-sm mb-1">f (feed): <span id="gs-val-f">0.037</span></label>
+                <label for="gs-slider-f" class="block text-sm mb-1">f (feed): <span id="gs-val-f">0.037</span></label>
                 <input type="range" id="gs-slider-f" min="0.01" max="0.1" step="0.001" value="0.037" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer mb-3">
                 
-                <label class="block text-sm mb-1">k (kill): <span id="gs-val-k">0.065</span></label>
+                <label for="gs-slider-k" class="block text-sm mb-1">k (kill): <span id="gs-val-k">0.065</span></label>
                 <input type="range" id="gs-slider-k" min="0.03" max="0.07" step="0.001" value="0.065" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
 

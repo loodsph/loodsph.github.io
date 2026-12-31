@@ -504,6 +504,7 @@ Racemic ketamine contains equal parts of two enantiomers: molecules made of the 
 <div class="ket-enantiomers-wrap">
   <style>
     .ket-enantiomers-wrap {
+      --reading-accent: #F3967D; /* link chiari: il riquadro è scuro in tutti e due i temi */
       margin: 1.75rem 0;
       border: 1px solid #28415c;
       border-radius: 16px;
